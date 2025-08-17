@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Poppins', sans-serif;
+      }
+    </style>
+    <title>SIGMA-Admin | Manage Classes</title>
+</head>
+<body class="bg-[#FEFCFF]">
+  <div class="flex">
+    @include('admin.template.sidebar')
+
+    <main class="flex-1 p-6 ml-64">
+        <div class="container mx-auto px-4 py-8">
+            <div class="bg-white rounded-xl shadow p-6">
+                <h2 class="text-xl font-bold text-[#081F5C] mb-6">{{ isset($class) ? 'Edit' : 'Create' }} Class</h2>
+
+                <form method="POST" 
+                      action="{{ isset($class) ? route('admin.classes.update', ['id' => $admin->id_admin, 'id_class' => $class->id_class]) : route('admin.classes.store', ['id' => $admin->id_admin]) }}" 
+                      enctype="multipart/form-data">
+                    @csrf
+                    @if(isset($class)) @method('PUT') @endif
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Title -->
+                        <div class="col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Title*</label>
+                            <input type="text" name="title" value="{{ old('title', $class->title ?? '') }}" 
+                                   class="w-full border rounded-lg px-3 py-2" required>
+                            @error('title') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                        </div>
+
+                        <!-- Description -->
+                        <div class="col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                            <textarea name="description" rows="3" 
+                                      class="w-full border rounded-lg px-3 py-2">{{ old('description', $class->description ?? '') }}</textarea>
+                            @error('description') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                        </div>
+
+                        <!-- Price -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Price*</label>
+                            <input type="number" name="price" value="{{ old('price', $class->price ?? 0) }}" 
+                                   class="w-full border rounded-lg px-3 py-2" required>
+                            @error('price') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                        </div>
+
+                        <!-- Image -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Image</label>
+                            <input type="file" name="image" class="w-full border rounded-lg px-3 py-2">
+                            @error('image') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                            @if(isset($class) && $class->img)
+                                <div class="mt-2">
+                                    <img src="{{ asset('storage/'.$class->img) }}" alt="Current Image" class="h-20">
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex justify-end gap-3">
+                        <a href="{{ route('admin.classes.index', ['id' => $admin->id_admin]) }}" 
+                           class="bg-gray-200 text-[#081F5C] px-4 py-2 rounded-lg">
+                            Cancel
+                        </a>
+                        <button type="submit" class="bg-[#00189D] text-white px-4 py-2 rounded-lg">
+                            {{ isset($class) ? 'Update' : 'Create' }} Class
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+  </div>
+</body>
+</html>

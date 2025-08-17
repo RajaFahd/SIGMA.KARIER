@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>SIGMA-Company</title>
+</head>
+<body class="bg-[#FEFCFF] font-['Poppins']">
+  <div class="flex">
+    @include('company.template.sidebar')
+
+    <main class="flex-1 p-6 ml-64">
+      @include('company.template.navbar')
+
+      <h1 class="text-2xl font-semibold text-[#081F5C] my-6">Applications</h1>
+
+      @forelse($jobListings as $job)
+        <div class="mb-8">
+          <h2 class="text-lg font-semibold text-[#081F5C] mb-2">{{ $job->title }} ({{ $job->location }})</h2>
+          <div class="overflow-x-auto rounded-lg border border-gray-200">
+            <table class="min-w-full bg-white text-sm">
+              <thead class="bg-[#081F5C] text-white">
+                  <tr>
+                      <th class="w-[25%] px-4 py-2 text-left">Student Name</th>
+                      <th class="w-[25%] px-4 py-2 text-left">University</th>
+                      <th class="w-[15%] px-4 py-2 text-left">Major</th>
+                      <th class="w-[10%] px-4 py-2 text-left">Applied At</th>
+                      <th class="w-[10%] px-4 py-2 text-left">Status</th>
+                      <th class="w-[15%] px-4 py-2 text-left">Action</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  @forelse($job->job_application as $application)
+                      <tr class="border-t hover:bg-gray-100">
+                          <td 
+                              class="px-4 py-2 cursor-pointer hover:bg-gray-100"
+                              onclick="window.location='{{ route('companies.showDetail', ['id' => $company->id_company, 'studentId' => $application->student->id_student]) }}'"
+                          >
+                              {{ $application->student->full_name }}
+                          </td>
+                          <td 
+                              class="px-4 py-2 cursor-pointer hover:bg-gray-100"
+                              onclick="window.location='{{ route('companies.showDetail', ['id' => $company->id_company, 'studentId' => $application->student->id_student]) }}'"
+                          >
+                              {{ $application->student->university }}
+                          </td>
+                          <td 
+                              class="px-4 py-2 cursor-pointer hover:bg-gray-100"
+                              onclick="window.location='{{ route('companies.showDetail', ['id' => $company->id_company, 'studentId' => $application->student->id_student]) }}'"
+                          >
+                              {{ $application->student->major }}
+                          </td>
+                          <td 
+                              class="px-4 py-2 cursor-pointer hover:bg-gray-100"
+                              onclick="window.location='{{ route('companies.showDetail', ['id' => $company->id_company, 'studentId' => $application->student->id_student]) }}'"
+                          >
+                              {{ \Carbon\Carbon::parse($application->applied_at)->translatedFormat('d-m-Y') }}
+                          </td>
+                          <td 
+                              class="px-4 py-2 cursor-pointer hover:bg-gray-100"
+                              onclick="window.location='{{ route('companies.showDetail', ['id' => $company->id_company, 'studentId' => $application->student->id_student]) }}'"
+                          >
+                              <span class="px-3 py-1 rounded-full text-xs font-semibold 
+                                  {{ $application->status === 'accepted' ? 'bg-green-100 text-green-700' : 
+                                      ($application->status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-yellow-100 text-yellow-700') }}">
+                                  {{ ucfirst($application->status) }}
+                              </span>
+                          </td>
+                          <td class="px-4 py-2 flex gap-2 cursor-default">
+                              <form action="{{ route('companies.updateApplication', ['id' => $company->id_company, 'id_application' => $application->id_application]) }}" method="POST">
+                                  @csrf
+                                  @method('PUT')
+                                  <input type="hidden" name="status" value="accepted">
+                                  <button type="submit" class="px-3 py-1 bg-green-500 text-white rounded text-xs hover:bg-green-600">
+                                      Accept
+                                  </button>
+                              </form>
+                              <form action="{{ route('companies.updateApplication', ['id' => $company->id_company, 'id_application' => $application->id_application]) }}" method="POST">
+                                  @csrf
+                                  @method('PUT')
+                                  <input type="hidden" name="status" value="rejected">
+                                  <button type="submit" class="px-3 py-1 bg-red-500 text-white rounded text-xs hover:bg-red-600">
+                                      Reject
+                                  </button>
+                              </form>
+                          </td>
+                      </tr>
+                  @empty
+                      <tr>
+                          <td colspan="6" class="text-center py-4 text-gray-500">No applications for this job.</td>
+                      </tr>
+                  @endforelse
+              </tbody>
+            </table>
+          </div>
+        </div>
+      @empty
+        <p class="text-gray-500 text-sm">No job listings found for this company.</p>
+      @endforelse
+    </main>
+  </div>
+</body>
+</html>

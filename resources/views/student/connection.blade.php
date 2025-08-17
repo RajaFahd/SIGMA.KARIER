@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Poppins', sans-serif;
+      }
+    </style>
+    <title>SIGMA-Student</title>
+</head>
+<body class="bg-[#FEFCFF] font-['Poppins']">
+    <div class="flex">
+        @include('student.template.sidebar')
+        <main class="flex-1 p-6 ml-64">
+            @include('student.template.navbar')
+
+            <!-- Alert Container -->
+            <div id="alertContainer" class="fixed top-4 right-4 z-50 w-full max-w-xs"></div>
+
+            <section class="flex justify-between mt-8">
+                <div>
+                    <h1 class="text-2xl font-bold">Connection</h1>
+                    <h2 class="text-xl font-medium">View all your connections</h2>
+                </div>
+                <form method="GET" id="search-form">
+                    <div class="flex gap-4">
+                        <input 
+                            type="text" 
+                            name="search" 
+                            value="{{ request('search') }}" 
+                            placeholder="Search company..." 
+                            class="h-12 border-2 border-[#081F5C] rounded-full px-4 py-2 my-auto" 
+                            id="search-input"
+                        />
+                        <button type="submit" class="text-[#081F5C] text-4xl">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>                    
+                    </div>
+                </form>
+            </section>
+            <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+                @foreach ($companies as $company)
+                    <div class="bg-[#FEFCFF] rounded-2xl shadow-lg p-6 flex flex-col justify-between">
+                        <div>
+                            @if($company->first() && $company->first()->img)
+                                <img src="{{ asset('profile_images/' . ($job->company->img ?? 'default-img.png')) }}" alt="Company Logo" class="h-10 w-auto mb-2">
+                            @else
+                                <div class="h-10 w-auto rounded-md bg-gray-200 flex items-center justify-center mb-2">
+                                    <i class="fas fa-font-awesome text-gray-500"></i>
+                                </div>
+                            @endif
+
+                            <h3 class="text-2xl font-semibold text-[#081F5C] mb-1">
+                                {{ $company->name ?? 'No Company' }}
+                            </h3>
+                            <span class="inline-block text-xs bg-[#081F5C] text-[#FEFCFF] px-3 py-1 rounded-full mb-1">
+                                {{ $company->industry }}
+                            </span>
+                            
+                            <p class="text-md text-[#081F5C] mb-2 gap-2 flex">
+                                <i class="fa-solid fa-location-dot my-auto"></i>
+                                {{ $company->address }}
+                            </p>
+
+                            <p class="text-sm text-[#081F5C] mb-2">
+                                {{ $company->desc }}
+                            </p>
+                        </div>
+
+                        <div class="mt-4">
+                            <form method="POST" action="{{ route('students.createConnection', ['id' => $student->id_student, 'companyId' => $company->id_company]) }}" 
+                                  class="connection-form" 
+                                  data-company-id="{{ $company->id_company }}">
+                                @csrf
+                                <input type="hidden" name="requested_by" value="student">
+                                <button 
+                                    type="submit"
+                                    class="w-full bg-[#081F5C] text-[#FEFCFF] py-2 px-4 rounded-full hover:bg-[#0a2c7c] transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                                >
+                                    <span class="submit-text">Add Connection</span>
+                                    <span class="loading-text hidden items-center justify-center">
+                                        <i class="fas fa-spinner fa-spin mr-2"></i> Processing...
+                                    </span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                @endforeach
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const alertContainer = document.getElementById('alertContainer');
+            
+            // Handle form submissions
+            document.querySelectorAll('.connection-form').forEach(form => {
+                form.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const companyId = this.dataset.companyId;
+                    const button = this.querySelector('button[type="submit"]');
+                    const submitText = this.querySelector('.submit-text');
+                    const loadingText = this.querySelector('.loading-text');
+                    
+                    // Show loading state
+                    button.disabled = true;
+                    submitText.classList.add('hidden');
+                    loadingText.classList.remove('hidden');
+                    
+                    try {
+                        const response = await fetch(this.action, {
+                            method: 'POST',
+                            headers: {
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': this.querySelector('input[name="_token"]').value
+                            },
+                            body: new FormData(this)
+                        });
+                        
+                        const data = await response.json();
+                        
+                        if (response.ok) {
+                            showAlert('success', data.message || 'Connection request sent successfully');
+                        } else {
+                            throw new Error(data.message || 'Failed to add connection');
+                        }
+                    } catch (error) {
+                        showAlert('error', error.message);
+                    } finally {
+                        // Reset button state
+                        button.disabled = false;
+                        submitText.classList.remove('hidden');
+                        loadingText.classList.add('hidden');
+                    }
+                });
+            });
+            
+            function showAlert(type, message) {
+                const alert = document.createElement('div');
+                alert.className = `alert flex justify-between items-start mb-4 p-4 rounded-lg shadow-lg ${
+                    type === 'success' 
+                        ? 'bg-green-100 border border-green-400 text-green-700' 
+                        : 'bg-red-100 border border-red-400 text-red-700'
+                }`;
+                
+                alert.innerHTML = `
+                    <div class="flex-1">
+                        <strong class="font-semibold">${type === 'success' ? 'Success!' : 'Error!'}</strong>
+                        <span class="block sm:inline">${message}</span>
+                    </div>
+                    <button class="ml-4 ${type === 'success' ? 'text-green-500 hover:text-green-700' : 'text-red-500 hover:text-red-700'}">
+                        <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                    </button>
+                `;
+                
+                // Add animation
+                alert.style.animation = 'slideIn 0.3s ease-out';
+                
+                // Add close button functionality
+                alert.querySelector('button').addEventListener('click', () => {
+                    alert.style.animation = 'fadeOut 0.3s ease-out';
+                    setTimeout(() => alert.remove(), 300);
+                });
+                
+                alertContainer.appendChild(alert);
+                
+                // Auto-remove after 5 seconds
+                setTimeout(() => {
+                    if (alert.parentNode) {
+                        alert.style.animation = 'fadeOut 0.3s ease-out';
+                        setTimeout(() => alert.remove(), 300);
+                    }
+                }, 5000);
+            }
+        });
+    </script>
+
+    <style>
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+    </style>
+</body>
+</html>

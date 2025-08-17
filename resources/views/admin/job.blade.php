@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Poppins', sans-serif;
+      }
+    </style>
+    <title>SIGMA-Admin</title>
+</head>
+<body class="bg-[#FEFCFF]">
+  <div class="flex">
+    @include('admin.template.sidebar')
+
+    <main class="flex-1 p-6 ml-64">
+      <div class="flex justify-between">
+        <div class="mb-6">
+          <h1 class="text-2xl font-bold text-[#081F5C]">Manage Job Listings</h1>
+          <p class="text-sm text-gray-600">Filter & control job postings</p>
+        </div>
+        <div>
+          @include('admin.template.navbar')
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <form method="GET" class="bg-white p-4 rounded-xl shadow mb-6 grid grid-cols-1 md:grid-cols-6 gap-4">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Title</label>
+          <input type="text" name="title" value="{{ request('title') }}" placeholder="Job title" class="w-full border rounded-lg px-3 py-2 text-sm"/>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Location</label>
+          <input type="text" name="location" value="{{ request('location') }}" placeholder="Location" class="w-full border rounded-lg px-3 py-2 text-sm"/>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Type Work</label>
+          <select name="type_work" class="w-full border rounded-lg px-3 py-2 text-sm">
+            <option value="">All</option>
+            <option value="remote" {{ request('type_work')==='remote'? 'selected':'' }}>Remote</option>
+            <option value="onsite" {{ request('type_work')==='onsite'? 'selected':'' }}>Onsite</option>
+            <option value="hybrid" {{ request('type_work')==='hybrid'? 'selected':'' }}>Hybrid</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Type Paid</label>
+          <select name="type_paid" class="w-full border rounded-lg px-3 py-2 text-sm">
+            <option value="">All</option>
+            <option value="paid" {{ request('type_paid')==='paid'? 'selected':'' }}>Paid</option>
+            <option value="unpaid" {{ request('type_paid')==='unpaid'? 'selected':'' }}>Unpaid</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Quota</label>
+          <input type="number" name="quota" value="{{ request('quota') }}" placeholder="Quota" class="w-full border rounded-lg px-3 py-2 text-sm" min="0"/>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Status / Deadline</label>
+          <div class="flex gap-2">
+            <select name="status" class="w-1/2 border rounded-lg px-3 py-2 text-sm">
+              <option value="">Status</option>
+              <option value="verified" {{ request('status')==='verified'? 'selected':'' }}>Verified</option>
+              <option value="pending" {{ request('status')==='pending'? 'selected':'' }}>Pending</option>
+            </select>
+            <input type="date" name="deadline" value="{{ request('deadline') }}" class="w-1/2 border rounded-lg px-3 py-2 text-sm"/>
+          </div>
+        </div>
+        <div class="md:col-span-6 flex gap-2 mt-2">
+          <button type="submit" class="bg-[#00189D] text-white px-4 py-2 rounded-lg text-sm flex items-center gap-2">
+            <i class="fa-solid fa-filter"></i> Apply
+          </button>
+          <a href="{{ route('admin.jobs.index', ['id' => $admin->id_admin]) }}" class="bg-gray-200 text-[#081F5C] px-4 py-2 rounded-lg text-sm">Reset</a>
+        </div>
+      </form>
+
+      <!-- Job Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @forelse($jobs as $job)
+          <div class="bg-white rounded-xl shadow-md p-5 flex flex-col">
+            <div class="flex justify-between mb-3">
+              <div>
+                <p class="font-bold text-[#081F5C]">{{ $job->title }}</p>
+                <p class="text-xs text-gray-500">Job ID: {{ $job->id_job }} | Company: {{ $job->id_company }}</p>
+              </div>
+              <div class="flex gap-2">
+                <form action="{{ route('admin.jobs.toggleStatus', ['id' => $admin->id_admin, 'id_job' => $job->id_job]) }}" method="POST" onsubmit="return confirm('Ubah status job?')">
+                  @csrf
+                  @method('PATCH')
+                  <button class="text-xs px-3 py-1 rounded-full font-semibold {{ $job->status === 'verified' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' }}">
+                    {{ ucfirst($job->status) }}
+                  </button>
+                </form>
+              </div>
+            </div>
+            <div class="text-sm text-[#081F5C] space-y-1 mb-3">
+              <p><strong>Location:</strong> {{ $job->location }}</p>
+              <p><strong>Work:</strong> {{ ucfirst($job->type_work) }}</p>
+              <p><strong>Paid:</strong> {{ ucfirst($job->type_paid) }}</p>
+              <p><strong>Quota:</strong> {{ $job->quota ?? '-' }}</p>
+              <p><strong>Deadline:</strong> {{ \Carbon\Carbon::parse($job->deadline)->format('d M Y H:i') }}</p>
+            </div>
+            <div class="mt-auto flex justify-between items-center">
+              <a href="{{ route('admin.jobs.show', ['id' => $admin->id_admin, 'id_job' => $job->id_job]) }}" class="text-sm text-[#00189D] font-semibold hover:underline">Detail</a>
+              <form action="{{ route('admin.jobs.destroy', ['id' => $admin->id_admin, 'id_job' => $job->id_job]) }}" method="POST" onsubmit="return confirm('Hapus job listing ini?')">
+                @csrf
+                @method('DELETE')
+                <button class="text-xs bg-red-100 px-3 py-1 rounded-md">Delete</button>
+              </form>
+            </div>
+          </div>
+        @empty
+          <div class="col-span-full text-center text-gray-500">Tidak ada job sesuai filter.</div>
+        @endforelse
+      </div>
+
+      <!-- Pagination -->
+      <div class="mt-6">
+        {{ $jobs->withQueryString()->links() }}
+      </div>
+    </main>
+  </div>
+</body>
+</html>

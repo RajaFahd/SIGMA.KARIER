@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Poppins', sans-serif;
+      }
+    </style>
+    <title>SIGMA-Company</title>
+</head>
+<body class="bg-[#FEFCFF]">
+    <div class="flex">
+        @include('company.template.sidebar')
+        <!-- Main Content -->
+        <main class="flex-1 p-6 ml-64">
+            @include('company.template.navbar')
+            <!-- Hero Section -->
+            <section class="w-full bg-[#FEFCFF] text-[#081F5C] px-8 py-6">
+                <div class="flex justify-between items-center w-full">
+                    <div class="max-w-2xl">
+                        <h1 class="text-4xl font-medium leading-snug">
+                            Rekrut <span class="font-bold">Talenta Magang</span><br>
+                            Terlatih yang Telah Melalui<br>
+                            <span class="font-bold">Kurasi</span> dan <span class="font-bold">Pembekalan</span><br>
+                            <span class="font-bold">Kompetensi</span> Bersama <span class="font-bold">Sigma</span>.
+                        </h1>
+                    </div>
+                    <div>
+                        <img src="{{ asset('homepage/foto_aji.png') }}" alt="Foto Aji" class="w-64">
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
