@@ -16,7 +16,13 @@ class ClassModel extends Model
         'price',
         'img'
     ];
-
+    protected static function booted()
+    {
+        static::deleting(function ($class) {
+            // Hapus semua cart yang terkait dengan class ini
+            $class->cart()->delete();
+        });
+    }
     public function mentor(): BelongsToMany
     {
         return $this->belongsToMany(Mentor::class, 'class_mentor', 'id_class', 'id_mentor');
@@ -25,7 +31,7 @@ class ClassModel extends Model
     public function student(): BelongsToMany
     {
         return $this->belongsToMany(Student::class, 'class_student', 'id_class', 'id_student')
-                    ->withPivot('id_payment')
+                    ->withPivot('id_history')
                     ->withTimestamps();
     }
     public function cart()

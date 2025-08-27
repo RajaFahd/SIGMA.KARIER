@@ -244,7 +244,7 @@ class CompanyController extends Controller
             'desc' => 'required|string',
             'address' => 'required|string',
             'website' => 'required|string|max:150',
-            'phone' => 'required|string|max:20',
+            'phone' => 'required|string|max:20|regex:/^8[1-9][0-9]{6,11}$/',
             'img' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
@@ -286,7 +286,7 @@ class CompanyController extends Controller
             'desc' => 'required|string',
             'address' => 'required|string',
             'website' => 'required|string|max:150',
-            'phone' => 'required|string|max:20',
+            'phone' => 'required|string|max:20|regex:/^8[1-9][0-9]{6,11}$/',
             'img' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
         

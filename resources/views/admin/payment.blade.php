@@ -19,19 +19,17 @@
   <div class="flex">
     @include('admin.template.sidebar')
 
-    <main class="flex-1 p-6 ml-64">
-      <div class="flex justify-between items-center mb-6">
+    <main class="flex-1 pb-6 ml-0 lg:ml-64">
+      @include('admin.template.navbar')
+      <div class="flex justify-between items-center mb-6 px-6">
         <div>
           <h1 class="text-2xl font-bold text-[#081F5C]">Manage Payments</h1>
           <p class="text-sm text-gray-600">Overview & manage all student payments</p>
         </div>
-        <div>
-          @include('admin.template.navbar')
-        </div>
       </div>
 
       <!-- Filters -->
-      <form method="GET" class="bg-white p-4 rounded-xl shadow mb-6 grid grid-cols-1 md:grid-cols-4 gap-4">
+      <form method="GET" class="bg-white p-4 rounded-xl shadow mb-6 grid grid-cols-1 md:grid-cols-4 gap-4 px-6 mx-6">
         <div>
           <label class="block text-xs font-semibold mb-1">Student Name</label>
           <input type="text" name="student" value="{{ request('student') }}" placeholder="Search by student" class="w-full border rounded-lg px-3 py-2 text-sm"/>
@@ -58,7 +56,7 @@
       </form>
 
       <!-- Payments List -->
-      <div class="bg-white rounded-xl shadow overflow-hidden">
+      <div class="bg-white rounded-xl shadow overflow-hidden mx-6">
         <div class="overflow-x-auto">
           <table class="min-w-full divide-y divide-gray-200">
             <thead class="bg-gray-50">
@@ -80,7 +78,7 @@
                 <td class="px-6 py-4 whitespace-nowrap">
                   <div class="flex items-center">
                     <div class="text-sm font-medium text-[#081F5C]">
-                      {{ $payment->student->user->fullname }}
+                      {{ $payment->student->user->full_name }}
                     </div>
                   </div>
                   <div class="text-xs text-gray-500">ID: {{ $payment->student->id_student }}</div>
@@ -166,6 +164,63 @@
       <div class="mt-6">
         {{ $payments->withQueryString()->links() }}
       </div>
+      <div class="mt-8 lg:mt-10 bg-white rounded-lg overflow-hidden mx-6">
+          <h2 class="text-lg lg:text-xl font-bold p-4 border-b">Riwayat Transaksi</h2>
+                                  
+          <!-- Desktop Table -->
+          <div class="rounded-lg">
+              <table class="w-full table-auto">
+                  <thead class="bg-gray-200">
+                      <tr>
+                          <th class="w-[10%] p-3 text-center">ID</th>
+                          <th class="w-[10%] p-3 text-center">ID Student</th>
+                          <th class="w-[30%] p-3 text-left">Items</th>
+                          <th class="w-[15%] p-3 text-left">Total Price</th>
+                          <th class="w-[15%] p-3 text-left">Status</th>
+                          <th class="w-[10%] p-3 text-left">Metode</th>
+                          <th class="w-[10%] p-3 text-left">Aksi</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      @forelse($histories as $history)
+                          <tr class="border-b bg-gray-50">
+                              <td class="p-3 text-center">#{{ $history->id_history }}</td>
+                              <td class="p-3 text-center">#{{ $history->id_student }}</td>
+                              <td class="p-3">
+                                  <div class="text-sm text-gray-500 max-w-xs">
+                                      @foreach(explode(',', $history->name_item) as $item)
+                                          • {{ trim($item) }}<br>
+                                      @endforeach
+                                  </div>
+                              </td>
+                              <td class="p-3">Rp {{ number_format($history->total_payment, 0, ',', '.') }}</td>
+                              <td class="p-3">
+                                  <div class="font-semibold py-2 px-4 rounded-full w-min text-sm
+                                      {{ $history->status === 'pending' ? 'bg-yellow-200 text-yellow-800' : '' }}
+                                      {{ $history->status === 'paid' ? 'bg-green-200 text-green-800' : '' }}
+                                      {{ $history->status === 'failed' ? 'bg-red-200 text-red-800' : '' }}
+                                  ">
+                                      {{ ucfirst($history->status) }}
+                                  </div>
+                              </td>
+                              <td class="p-3">{{ $history->methode }}</td>
+                              <td class="p-3">
+                                  <form action="{{ route('admin.payment.history.destroy', ['id' => $admin->id_admin, 'id_history' => $history->id_history]) }}" method="POST" onsubmit="return confirm('Yakin mau hapus riwayat ini?')">
+                                      @csrf
+                                      @method('DELETE')
+                                      <button type="submit" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">Hapus</button>
+                                  </form>
+                              </td>
+                          </tr>
+                      @empty
+                          <tr>
+                              <td colspan="5" class="p-3 text-center text-gray-500">Tidak ada riwayat transaksi.</td>
+                          </tr>
+                      @endforelse
+                  </tbody>
+              </table>
+          </div>
+        </div>
     </main>
   </div>
 </body>

@@ -62,14 +62,14 @@ class Student extends Model
     public function mentorship(): BelongsToMany
     {
         return $this->belongsToMany(Mentorship::class, 'mentorship_student', 'id_student', 'id_mentorship')
-                    ->withPivot('id_payment')
+                    ->withPivot('id_history')
                     ->withTimestamps();
     }
 
     public function class(): BelongsToMany
     {
         return $this->belongsToMany(ClassModel::class, 'class_student', 'id_student', 'id_class')
-                    ->withPivot('id_payment')
+                    ->withPivot('id_history')
                     ->withTimestamps();
     }
 

@@ -26,7 +26,13 @@ class Mentorship extends Model
         'start_time' => 'datetime:H:i',
         'end_time' => 'datetime:H:i'
     ];
-
+    protected static function booted()
+    {
+        static::deleting(function ($mentorship) {
+            // Hapus semua cart yang terkait dengan class ini
+            $mentorship->cart()->delete();
+        });
+    }
     public function mentor(): BelongsToMany
     {
         return $this->belongsToMany(Mentor::class, 'mentorship_mentor', 'id_mentorship', 'id_mentor');
@@ -35,7 +41,7 @@ class Mentorship extends Model
     public function student(): BelongsToMany
     {
         return $this->belongsToMany(Student::class, 'mentorship_student', 'id_mentorship', 'id_student')
-                    ->withPivot('id_payment')
+                    ->withPivot('id_history')
                     ->withTimestamps();
     }
     public function cart()

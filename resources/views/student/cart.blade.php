@@ -18,7 +18,7 @@
 <body class="bg-[#FEFCFF] font-['Poppins']">
     <div class="flex">
         @include('student.template.sidebar')
-        <main class="flex-1 p-6 ml-64">
+        <main class="flex-1 pb-6 ml-0 lg:ml-64">
             
             {{-- Alert untuk pembayaran tertunda --}}
             @if($hasPendingPayment)
@@ -51,7 +51,7 @@
 
             @include('student.template.navbar')
 
-            <div class="container mx-auto px-4 py-8">
+            <div class="container mx-auto px-6 py-8">
                 <h1 class="text-3xl font-bold text-[#081F5C] mb-8">Your Cart</h1>
             
                 @if($cartItems->isEmpty())

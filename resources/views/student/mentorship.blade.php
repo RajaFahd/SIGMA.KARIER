@@ -19,26 +19,25 @@
     <div class="flex">
         @include('student.template.sidebar')
 
-        <main class="flex-1 p-6 ml-64 bg-[#FEFCFF] min-h-screen">
+        <main class="flex-1 pb-6 ml-0 lg:ml-64 bg-[#FEFCFF] min-h-screen">
             @include('student.template.navbar')
             
             <!-- Alert Container -->
             <div id="alertContainer" class="fixed top-4 right-4 z-50 w-full max-w-xs"></div>
 
             <!-- Mentorship Section -->
-            <div class="my-6">
-                <div class="flex justify-between">
-                    <div class="flex justify-between items-center my-6">
-                        <h2 class="text-2xl font-bold text-[#081F5C]">Available Mentorships</h2>
+            <div class="my-6 px-6">
+                <div class="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4 my-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-lg lg:text-2xl font-bold text-[#081F5C]">Available Mentorships</h2>
                     </div>
-
                     <!-- Search Form -->
-                    <div class="my-6">
+                    <div class="w-full lg:w-auto">
                         <form method="GET" action="{{ route('students.showMentorship', ['id' => $student->id_student]) }}">
                             <div class="relative flex gap-4">
                                 <input type="text" name="search" value="{{ request('search') }}" 
                                        placeholder="Search by mentorship, topic or mentor name..." 
-                                       class="w-full px-4 py-3 border-2 border-[#081F5C] rounded-full focus:outline-none focus:ring-2 focus:ring-[#081F5C]">
+                                       class="w-full px-4 py-3 border-2 border-[#081F5C] rounded-full focus:outline-none focus:ring-1 focus:ring-[#081F5C]">
                                 <button type="submit" class="text-3xl text-[#081F5C]">
                                     <i class="fas fa-search"></i>
                                 </button>

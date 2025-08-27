@@ -19,17 +19,17 @@
     <div class="flex">
         @include('mentor.template.sidebar')
 
-        <main class="flex-1 p-6 ml-64">
+        <main class="flex-1 pb-6 ml-0 lg:ml-64">
             @include('mentor.template.navbar')
 
             <!-- Greeting -->
-            <div class="bg-[#081F5C] text-white p-6 rounded-xl my-6">
+            <div class="bg-[#081F5C] text-white p-6 rounded-xl m-6">
                 <h2 class="text-2xl font-bold">Hallo, {{ $mentor->full_name }}!</h2>
                 <p class="text-sm mt-1">Ready to guide future talents through mentorship with Sigma ?</p>
             </div>
 
             <!-- Mentorship Count & Profile -->
-            <div class="flex gap-8 items-start mb-8">
+            <div class="flex flex-col lg:flex-row gap-8 items-center lg:items-start mb-8 px-6">
                 <!-- Profile Image -->
                 <div class="w-36 h-36 rounded-full overflow-hidden bg-gray-200 flex justify-center items-center">
                     @if($mentor->first() && $mentor->first()->img)
@@ -51,7 +51,7 @@
             </div>
 
             <!-- Personal Info -->
-            <div class="bg-white rounded-lg py-6 grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#081F5C] mb-6">
+            <div class="bg-white rounded-lg p-6 grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#081F5C] mb-6">
                 <div>
                     <h5 class="font-bold mb-1">Nama Lengkap</h5>
                     <p>{{ $mentor->full_name }}</p>
@@ -71,8 +71,6 @@
                     </div>
                 </div>
             </div>
-
-
         </main>
     </div>
 </body>

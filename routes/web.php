@@ -17,14 +17,14 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
 
-Route::get('/', function () {
-    return view('homepage');
-});
+Route::get('/', [AdminController::class, 'indexHomepage'])->name('index');
+
+
 Route::get('/signin', [UserController::class, 'showSignIn'])->name('login');
 Route::post('/signin', [UserController::class, 'createSignIn']);
 
 //KHUSUS ADMIN
-Route::get('/signup/private', [UserController::class, 'showSignUpPrivate'])->name('signupPrivate');
+Route::get('/signup/private/kodenuklirkhususdeveloper193^_+_99w8eq87dhkcnhovdwd', [UserController::class, 'showSignUpPrivate'])->name('signupPrivate');
 Route::post('/signup/private', [UserController::class, 'createSignUpPrivate']);
 
 //SELAIN ADMIN
@@ -43,23 +43,27 @@ Route::middleware('guest')->group(function () {
     // Proses update password
     Route::post('/reset-password', [UserController::class, 'resetPassword'])->name('password.update');
 });
-// Hanya untuk development/testing
-if (app()->environment('local')) {
-    Route::get('/reset-password-test', function () {
-        return view('log.reset', ['token' => 'tes-token-123']);
-    });
-}
-// Hanya untuk development/testing
-if (app()->environment('local')) {
-    Route::get('student/{id}/profile/create', function () {
-        return view('student.profile.create', ['id' => '30']);
-    });
-}
+// // Hanya untuk development/testing
+// if (app()->environment('local')) {
+//     Route::get('/reset-password-test', function () {
+//         return view('log.reset', ['token' => 'tes-token-123']);
+//     });
+// }
+// // Hanya untuk development/testing
+// if (app()->environment('local')) {
+//     Route::get('student/{id}/profile/create', function () {
+//         return view('student.profile.create', ['id' => '30']);
+//     });
+// }
 
 //ADMIN
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 //HOME
     Route::get('{id}/home', [AdminController::class, 'showHome'])->name('home');
+//MANAGE BANNER
+    Route::post('{id}/manage-banner', [AdminController::class, 'storeManageBanner'])->name('homepage.store');
+    Route::put('{id}/manage-banner/{id_homepage}', [AdminController::class, 'updateManageBanner'])->name('homepage.update');
+    Route::delete('{id}/manage-banner/{id_homepage}', [AdminController::class, 'destroyManageBanner'])->name('homepage.delete');
 //MANAGE STUDENT
     Route::get('{id}/manage-student', [AdminController::class, 'indexManageStudent'])->name('students.index');
     Route::get('{id}/manage-student/{id_student}', [AdminController::class, 'showManageStudent'])->name('students.show');
@@ -92,6 +96,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::patch('{id}/manage-payment/status/{id_payment}', [AdminController::class, 'updatePaymentStatus'])->name('payment.updateStatus');
     Route::patch('{id}/manage-payment/date/{id_payment}', [AdminController::class, 'updatePaymentDate'])->name('payment.updateDate');
     Route::delete('{id}/manage-payment/{id_payment}', [AdminController::class, 'destroyPayment'])->name('payment.destroy');
+    Route::delete('{id}/manage-payment/history/{id_history}', [AdminController::class, 'destroyHistory'])->name('payment.history.destroy');
 // MANAGE HONOR
     Route::get('{id}/manage-honor', [AdminController::class, 'indexManageHonor'])->name('honors.index');
     Route::get('{id}/manage-honor/create', [AdminController::class, 'createManageHonor'])->name('honors.create');
@@ -104,10 +109,14 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('{id}/manage-mentorship/{id_mentorship}', [AdminController::class, 'showManageMentorship'])->name('mentorships.show');
     Route::patch('{id}/manage-mentorship/{id_mentorship}/toggle-status', [AdminController::class, 'toggleStatusManageMentorship'])->name('mentorships.toggleStatus');
     Route::delete('{id}/manage-mentorship/{id_mentorship}', [AdminController::class, 'destroyManageMentorship'])->name('mentorships.destroy');
+    Route::post('{id}/manage-mentorship/{id_mentorship}/student', [AdminController::class, 'storeOrUpdateStudent'])->name('mentorships.student.store');
 // MANAGE CART
     Route::get('{id}/manage-cart', [AdminController::class, 'showCart'])->name('cart.show');
     Route::delete('{id}/manage-cart/{item}/{id_student}', [AdminController::class, 'destroyCart'])->name('cart.destroy');
     Route::delete('{id}/manage-cart/bulk-delete', [AdminController::class, 'bulkDelete'])->name('cart.bulkDelete');
+// MANAGE ADMIN
+    Route::get('{id}/manage-admin', [AdminController::class, 'showAdmin'])->name('admin.show');
+    Route::delete('{id}/manage-admin/{id_admin}', [AdminController::class, 'destroyAdmin'])->name('admin.destroy');
 });
 
 
@@ -154,8 +163,10 @@ Route::prefix('student')->name('students.')->middleware('auth')->group(function 
 //CONNECTION
     Route::get('{id}/connection',[StudentController::class, 'showConnection'])->name('showConnection');
     Route::post('{id}/connection/{companyId}',[StudentController::class, 'createConnection'])->name('createConnection');
+    Route::get('{id}/connection/{id_company}', [StudentController::class, 'showDetailCompany'])->name('showDetailCompany');
 //Class
     Route::get('{id}/class', [StudentController::class, 'showClass'])->name('showClass');
+    Route::get('{id}/class/{id_class}', [StudentController::class, 'showDetailClass'])->name('showDetailClass');
 //Cart
     Route::get('{id}/cart', [StudentController::class, 'showCart'])->name('showCart');
     Route::post('{id}/cart/add', [StudentController::class, 'addCart'])->name('addCart');
@@ -185,6 +196,7 @@ Route::prefix('mentor')->name('mentors.')->middleware('auth')->group(function ()
     Route::get('{id}/home', [MentorController::class, 'showHome'])->name('showHome');
 //MENTORSHIP
     Route::get('{id}/mentorship', [MentorController::class, 'showMentorship'])->name('showMentorship');
+    Route::get('{id}/mentorship/detail/{id_mentorship}', [MentorController::class, 'showDetailMentorship'])->name('showDetailMentorship');
     Route::get('{id}/mentorship/create', [MentorController::class, 'createMentorship'])->name('createMentorship');
     Route::post('{id}/mentorship/store', [MentorController::class, 'storeMentorship'])->name('storeMentorship');
     Route::get('{id}/mentorship/edit/{id_mentorship}', [MentorController::class, 'editMentorship'])->name('editMentorship');

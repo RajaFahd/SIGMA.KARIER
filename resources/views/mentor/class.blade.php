@@ -20,10 +20,10 @@
         @include('mentor.template.sidebar')
 
         <!-- Main Content -->
-        <main class="flex-1 p-6 ml-64">
+        <main class="flex-1 pb-6 ml-0 lg:ml-64">
             @include('mentor.template.navbar')
 
-            <div class="my-8">
+            <div class="my-8 px-6">
                 <h1 class="text-2xl font-semibold text-[#081F5C]">Class</h1>
                 <p class="text-sm text-[#081F5C]">Welcome on board! Let's light up the session!</p>
             </div>

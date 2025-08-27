@@ -41,12 +41,12 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('id_student');
             $table->unsignedBigInteger('id_mentorship');
-            $table->unsignedBigInteger('id_payment');
+            $table->unsignedBigInteger('id_history');
             $table->timestamps();
 
             $table->foreign('id_student')->references('id_student')->on('students')->onDelete('cascade');
             $table->foreign('id_mentorship')->references('id_mentorship')->on('mentorships')->onDelete('cascade');
-            $table->foreign('id_payment')->references('id_payment')->on('payments')->onDelete('cascade');
+            $table->foreign('id_history')->references('id_history')->on('transaction_histories')->onDelete('cascade');
         });
 
         // =========================
@@ -56,12 +56,12 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('id_student');
             $table->unsignedBigInteger('id_class');
-            $table->unsignedBigInteger('id_payment');
+            $table->unsignedBigInteger('id_history');
             $table->timestamps();
 
             $table->foreign('id_student')->references('id_student')->on('students')->onDelete('cascade');
             $table->foreign('id_class')->references('id_class')->on('class_models')->onDelete('cascade');
-            $table->foreign('id_payment')->references('id_payment')->on('payments')->onDelete('cascade');
+            $table->foreign('id_history')->references('id_history')->on('transaction_histories')->onDelete('cascade');
         });
     }
 

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -18,63 +18,75 @@
 <body class="bg-[#FEFCFF] font-['Poppins']">
     <div class="flex">
         @include('student.template.sidebar')
-        <main class="flex-1 p-6 ml-64">
+        <main class="flex-1 pb-6 ml-0 lg:ml-64">
             @include('student.template.navbar')
 
             <!-- Alert Container -->
             <div id="alertContainer" class="fixed top-4 right-4 z-50 w-full max-w-xs"></div>
 
-            <section class="flex justify-between mt-8">
-                <div>
-                    <h1 class="text-2xl font-bold">Connection</h1>
-                    <h2 class="text-xl font-medium">View all your connections</h2>
+            <section class="flex flex-col lg:flex-row lg:justify-between gap-4 mt-8 px-6">
+                <!-- Title Section -->
+                <div class="text-center lg:text-left">
+                    <h1 class="text-2xl font-bold text-[#081F5C]">Connection</h1>
+                    <h2 class="text-xl font-medium text-[#081F5C]">View all your connections</h2>
                 </div>
-                <form method="GET" id="search-form">
-                    <div class="flex gap-4">
+
+                <!-- Search Form -->
+                <form method="GET" id="search-form" class="w-full lg:w-auto text-center">
+                    <div class="flex gap-2 lg:gap-4">
                         <input 
                             type="text" 
                             name="search" 
                             value="{{ request('search') }}" 
                             placeholder="Search company..." 
-                            class="h-12 border-2 border-[#081F5C] rounded-full px-4 py-2 my-auto" 
+                            class="flex h-10 lg:h-12 border-2 border-[#081F5C] rounded-full px-4 py-2 text-sm lg:text-base" 
                             id="search-input"
                         />
-                        <button type="submit" class="text-[#081F5C] text-4xl">
+                        <button type="submit" class="text-[#081F5C] text-2xl lg:text-4xl my-auto">
                             <i class="fa-solid fa-magnifying-glass"></i>
                         </button>                    
                     </div>
                 </form>
             </section>
-            <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
-                @foreach ($companies as $company)
-                    <div class="bg-[#FEFCFF] rounded-2xl shadow-lg p-6 flex flex-col justify-between">
-                        <div>
-                            @if($company->first() && $company->first()->img)
-                                <img src="{{ asset('profile_images/' . ($job->company->img ?? 'default-img.png')) }}" alt="Company Logo" class="h-10 w-auto mb-2">
-                            @else
-                                <div class="h-10 w-auto rounded-md bg-gray-200 flex items-center justify-center mb-2">
-                                    <i class="fas fa-font-awesome text-gray-500"></i>
-                                </div>
-                            @endif
 
-                            <h3 class="text-2xl font-semibold text-[#081F5C] mb-1">
-                                {{ $company->name ?? 'No Company' }}
-                            </h3>
-                            <span class="inline-block text-xs bg-[#081F5C] text-[#FEFCFF] px-3 py-1 rounded-full mb-1">
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 mt-6 px-6">
+                @foreach ($companies as $company)
+                    <div class="bg-[#FEFCFF] rounded-2xl shadow-lg p-4 lg:p-6 flex flex-col justify-between">
+                        <div>
+                            <!-- Company Logo -->
+                            <div class="flex items-center gap-3 mb-3">
+                                @if($company->img)
+                                    <img src="{{ asset('storage/' . ($company->img ?? 'default-img.png')) }}" alt="Company Logo" class="h-8 lg:h-10 w-auto">
+                                @else
+                                    <div class="h-8 lg:h-10 w-8 lg:w-10 rounded-md bg-gray-200 flex items-center justify-center">
+                                        <i class="fas fa-building text-gray-500 text-sm lg:text-base"></i>
+                                    </div>
+                                @endif
+                                <h3 class="text-lg lg:text-2xl font-semibold text-[#081F5C]">
+                                    {{ $company->name ?? 'No Company' }}
+                                </h3>
+                            </div>
+
+                            <!-- Industry Tag -->
+                            <span class="inline-block text-xs bg-[#081F5C] text-[#FEFCFF] px-2 lg:px-3 py-1 rounded-full mb-2">
                                 {{ $company->industry }}
                             </span>
-                            
-                            <p class="text-md text-[#081F5C] mb-2 gap-2 flex">
-                                <i class="fa-solid fa-location-dot my-auto"></i>
-                                {{ $company->address }}
+
+                            <!-- Location -->
+                            <p class="text-sm lg:text-md text-[#081F5C] mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-location-dot text-xs lg:text-sm"></i>
+                                <span class="truncate">{{ $company->address }}</span>
                             </p>
 
-                            <p class="text-sm text-[#081F5C] mb-2">
-                                {{ $company->desc }}
+                            <!-- Description -->
+                            <p class="text-xs lg:text-sm text-[#081F5C] mb-3 line-clamp-3">
+                                {{ Str::limit($company->desc, 120) }}
                             </p>
                         </div>
-
-                        <div class="mt-4">
+                        
+                        <!-- Add Connection Button -->
+                        <div class="mt-3 lg:mt-4">
+                            <a href="{{ route('students.showDetailCompany', ['id' => $student->id_student, 'id_company' => $company->id_company]) }}" class="text-blue-600 text-sm underline">Detail</a>
                             <form method="POST" action="{{ route('students.createConnection', ['id' => $student->id_student, 'companyId' => $company->id_company]) }}" 
                                   class="connection-form" 
                                   data-company-id="{{ $company->id_company }}">
@@ -82,11 +94,11 @@
                                 <input type="hidden" name="requested_by" value="student">
                                 <button 
                                     type="submit"
-                                    class="w-full bg-[#081F5C] text-[#FEFCFF] py-2 px-4 rounded-full hover:bg-[#0a2c7c] transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                                    class="w-full bg-[#081F5C] text-[#FEFCFF] py-2 px-3 lg:px-4 rounded-full hover:bg-[#0a2c7c] transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-sm lg:text-base mt-4"
                                 >
                                     <span class="submit-text">Add Connection</span>
                                     <span class="loading-text hidden items-center justify-center">
-                                        <i class="fas fa-spinner fa-spin mr-2"></i> Processing...
+                                        <i class="fas fa-spinner fa-spin mr-1 lg:mr-2"></i> Processing...
                                     </span>
                                 </button>
                             </form>

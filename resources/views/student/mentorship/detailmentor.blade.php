@@ -19,55 +19,60 @@
     <div class="flex">
         @include('student.template.sidebar')
 
-        <main class="flex-1 p-6 ml-64">
+        <main class="flex-1 pb-6 ml-0 lg:ml-64">
             @include('student.template.navbar')
 
             <!-- Greeting -->
-            <div class="bg-[#081F5C] text-white p-6 rounded-xl my-6">
-                <h2 class="text-2xl font-bold">{{ $mentor->full_name }}</h2>
+            <div class="bg-[#081F5C] text-white rounded-xl mx-4 lg:m-6 p-4 lg:p-6">
+                <h2 class="text-xl lg:text-2xl font-bold">{{ $mentor->full_name }}</h2>
             </div>
-
+            
             <!-- Mentorship Count & Profile -->
-            <div class="flex gap-8 items-start mb-8">
+            <div class="flex flex-col lg:flex-row gap-6 items-center lg:items-start mb-6 lg:mb-8 p-6">
                 <!-- Profile Image -->
-                <div class="w-36 h-36 rounded-full overflow-hidden bg-gray-200 flex justify-center items-center">
+                <div class="w-24 h-24 lg:w-36 lg:h-36 rounded-full overflow-hidden bg-gray-200 flex justify-center items-center mx-auto lg:mx-0">
                     @if ($mentor->img)
                         <img src="{{ asset('storage/' . $mentor->img) }}" alt="Profile Image" class="w-full h-full object-cover">
                     @else
-                        <span class="text-sm text-gray-500">No Image</span>
+                        <span class="text-xs lg:text-sm text-gray-500">No Image</span>
                     @endif
-
                 </div>
-
+            
                 <!-- Info -->
-                <div class="flex-1">
-                    <h4 class="font-semibold text-[#081F5C] mb-2">PROFIL</h4>
-                    <p class="text-sm text-[#081F5C] text-justify leading-relaxed">
+                <div class="flex-1 text-center lg:text-left">
+                    <h4 class="font-semibold text-[#081F5C] mb-2 text-sm lg:text-base">PROFIL</h4>
+                    <p class="text-xs lg:text-sm text-[#081F5C] text-justify leading-relaxed">
                         {{ $mentor->bio }}
                     </p>
                 </div>
             </div>
-
+            
             <!-- Personal Info -->
-            <div class="bg-white rounded-lg p-6 grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#081F5C] mb-6">
-                <div>
-                    <h5 class="font-bold mb-1">Nama Lengkap</h5>
-                    <p>{{ $mentor->full_name }}</p>
-
-                    <h5 class="font-bold mt-4 mb-1">Email</h5>
-                    <p>{{ $mentor->user->email ?? '-' }}</p>
-
-                    <h5 class="font-bold mt-4 mb-1">Nomor Handphone</h5>
-                    <p>(+62){{ $mentor->phone }}</p>
+            <div class="bg-white rounded-lg px-6 grid grid-cols-1 gap-4 lg:gap-6 text-xs lg:text-sm text-[#081F5C] mb-6">
+                <!-- Column 1 -->
+                <div class="space-y-3">
+                    <div>
+                        <h5 class="font-bold mb-1 text-sm lg:text-base">Nama Lengkap</h5>
+                        <p class="text-xs lg:text-sm">{{ $mentor->full_name }}</p>
+                    </div>
+            
+                    <div>
+                        <h5 class="font-bold mb-1 text-sm lg:text-base">Email</h5>
+                        <p class="text-xs lg:text-sm">{{ $mentor->user->email ?? '-' }}</p>
+                    </div>
+            
+                    <div>
+                        <h5 class="font-bold mb-1 text-sm lg:text-base">Nomor Handphone</h5>
+                        <p class="text-xs lg:text-sm">(+62){{ $mentor->phone }}</p>
+                    </div>
                 </div>
-
+            
+                <!-- Column 2 -->
                 <div>
-                    <h5 class="font-bold mb-1">Keahlian</h5>
-                    <p>{{ $mentor->expertise ?? '-' }}</p>
+                    <h5 class="font-bold mb-1 text-sm lg:text-base">Keahlian</h5>
+                    <p class="text-xs lg:text-sm">{{ $mentor->expertise ?? '-' }}</p>
                 </div>
             </div>
-
-
         </main>
     </div>
 </body>

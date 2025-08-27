@@ -20,33 +20,36 @@
         @include('company.template.sidebar')
         
         <!-- Main Content -->
-        <main class="flex-1 p-6 ml-64">
+        <main class="flex-1 pb-6 ml-0 lg:ml-64">
             @include('company.template.navbar')
             
             <!-- Alert Container -->
             <div id="alertContainer" class="fixed top-4 right-4 z-50 w-full max-w-xs"></div>
 
-            <section class="flex justify-between mt-4">
-                <div>
+            <section class="flex flex-col lg:flex-row lg:items-center lg:justify-between mt-4 px-4 lg:px-6 gap-4">
+                <!-- Title Section -->
+                <div class="text-center lg:text-left">
                     <h1 class="text-2xl font-bold">Connection</h1>
-                    <h2 class="text-xl font-medium">View all your connections</h2>
+                    <h2 class="text-lg lg:text-xl font-medium">View all your connections</h2>
                 </div>
-                <div class="flex gap-4">
-                    <form method="GET" action="" id="search-form" class="flex gap-4">
-                        <input 
-                            type="text" 
-                            name="search" 
-                            placeholder="Search student..." 
-                            class="h-12 border-2 border-[#081F5C] rounded-full px-4 py-2 my-auto"
-                            value="{{ request('search') }}"
-                        />
-                        <button type="submit" class="text-[#081F5C] text-4xl">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                        </button>
-                    </form>
-                </div>
+            
+                <!-- Search Form -->
+                <form method="GET" action="" id="search-form" class="flex w-full lg:w-auto gap-2">
+                    <input 
+                        type="text" 
+                        name="search" 
+                        placeholder="Search student..." 
+                        value="{{ request('search') }}"
+                        class="flex-1 lg:flex-none h-10 lg:h-12 border-2 border-[#081F5C] rounded-full px-4 py-2 text-sm lg:text-base"
+                    />
+                    <button 
+                        type="submit" 
+                        class="text-[#081F5C] text-2xl lg:text-3xl my-auto"
+                    >
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </form>
             </section>
-
             @if(session('success'))
                 <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
                     {{ session('success') }}
@@ -59,7 +62,7 @@
                 </div>
             @endif
 
-            <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+            <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6 px-6">
                 @forelse ($students as $student)
                     <div class="bg-white rounded-2xl shadow-lg p-6 flex flex-col justify-between">
                         <div>

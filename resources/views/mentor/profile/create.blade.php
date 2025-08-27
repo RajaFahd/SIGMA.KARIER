@@ -55,12 +55,14 @@
                               class="flex-1 px-3 py-2 outline-none" 
                               placeholder="81234567890" 
                               required
+                              pattern="^8[1-9][0-9]{6,11}$"
+                              title="Masukkan nomor HP Indonesia yang valid, contoh: 81234567890"
                           >
                       </div>
                   </div>
                   
                   <div class="mb-4">
-                      <label for="img" class="block font-semibold">Your Profile</label>
+                      <label for="img" class="block font-semibold">Profile Picture<span class="text-xs text-gray-600">(max.2MB)</span></label>
                       <input type="file" name="img" id="img" class="w-full border rounded px-3 py-2">
                   </div>
                   
@@ -71,5 +73,14 @@
             </div>
         </main>
     </div>
+    <script>
+    document.getElementById('img').addEventListener('change', function () {
+        const file = this.files[0];
+        if (file && file.size > 2 * 1024 * 1024) { // 2MB
+            alert("File size must be less than 2MB!");
+            this.value = ""; // reset input
+        }
+    });
+    </script>
 </body>
 </html>

@@ -18,14 +18,14 @@
   <div class="flex">
     @include('admin.template.sidebar')
 
-    <main class="flex-1 p-6 ml-64">
-      <div class="flex justify-between items-center mb-6">
+    <main class="flex-1 pb-6 ml-0 lg:ml-64">
+      <div class="flex justify-between items-center mb-6 p-6">
         <div>
           <h1 class="text-2xl font-bold text-[#081F5C]">Edit Class</h1>
           <p class="text-sm text-gray-600">Update class information</p>
         </div>
         <a href="{{ route('admin.classes.index', ['id' => $admin->id_admin]) }}" 
-           class="bg-gray-200 text-[#081F5C] px-4 py-2 rounded-lg text-sm">
+           class="bg-gray-200 text-[#081F5C] px-4 py-2 rounded-lg text-sm relative z-50">
           <i class="fas fa-arrow-left mr-1"></i> Back to List
         </a>
       </div>
@@ -55,15 +55,16 @@
           @csrf
           @method('PUT')
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-50">
             <!-- Title -->
             <div class="col-span-2">
               <label class="block text-sm font-medium text-gray-700 mb-1">Title*</label>
-              <input type="text" name="title" value="{{ old('title', $class->title) }}" 
+              <input type="text" name="title" value="{{ old('title', isset($class) ? str_replace('CLS#' . $class->id_class . '-', '', $class->title) : '') }}" 
                      class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-[#00189D] focus:border-transparent" required>
               @error('title') 
                 <span class="text-red-500 text-xs mt-1">{{ $message }}</span> 
               @enderror
+              <p class="text-xs text-gray-500 mt-1">Title akan otomatis mengandung kode class</p>
             </div>
 
             <!-- Description -->
@@ -77,7 +78,7 @@
             </div>
 
             <!-- Price -->
-            <div>
+            <div class="col-span-2 md:col-span-1">
               <label class="block text-sm font-medium text-gray-700 mb-1">Price*</label>
               <div class="relative">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">Rp</span>
@@ -90,7 +91,7 @@
             </div>
 
             <!-- Image -->
-            <div>
+            <div class="col-span-2 md:col-span-1">
               <label class="block text-sm font-medium text-gray-700 mb-1">Image</label>
               <div class="flex items-center gap-4">
                 @if($class->img)
@@ -105,9 +106,9 @@
                     <span class="text-red-500 text-xs mt-1">{{ $message }}</span> 
                   @enderror
                   @if($class->img)
-                  <div class="mt-2 flex items-center">
+                  <div class="mt-2 flex items-center relative z-50">
                     <input type="checkbox" name="remove_image" id="remove_image" class="mr-2">
-                    <label for="remove_image" class="text-sm text-gray-600">Remove current image</label>
+                    <label for="remove_image" class="text-sm text-gray-600 relative z-50">Remove current image</label>
                   </div>
                   @endif
                 </div>
@@ -115,7 +116,7 @@
             </div>
           </div>
 
-          <div class="mt-8 flex justify-end gap-3">
+          <div class="mt-8 flex justify-end gap-3 relative z-50">
             <button type="reset" class="bg-gray-200 text-[#081F5C] px-4 py-2 rounded-lg hover:bg-gray-300 transition">
               Reset
             </button>

@@ -14,7 +14,6 @@ return new class extends Migration
         Schema::create('transaction_histories', function (Blueprint $table) {
             $table->bigIncrements('id_history');
             $table->unsignedBigInteger('id_student');
-            $table->unsignedBigInteger('id_payment')->nullable();
             $table->string('name_item'); // Bisa simpan dalam bentuk string dipisah koma
             $table->decimal('total_payment', 15, 2);
             $table->enum('methode', ['bank', 'e-wallet', 'qris']);

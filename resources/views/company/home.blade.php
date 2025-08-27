@@ -19,13 +19,13 @@
     <div class="flex">
         @include('company.template.sidebar')
         <!-- Main Content -->
-        <main class="flex-1 p-6 ml-64">
+        <main class="flex-1 pb-6 ml-0 lg:ml-64">
             @include('company.template.navbar')
             <!-- Hero Section -->
-            <section class="w-full bg-[#FEFCFF] text-[#081F5C] px-8 py-6">
-                <div class="flex justify-between items-center w-full">
+            <section class="w-full bg-[#FEFCFF] text-[#081F5C] px-8">
+                <div class="flex flex-col-reverse lg:flex-row justify-between items-center w-full">
                     <div class="max-w-2xl">
-                        <h1 class="text-4xl font-medium leading-snug">
+                        <h1 class="text-xl lg:text-4xl font-medium leading-snug text-center lg:text-left">
                             Rekrut <span class="font-bold">Talenta Magang</span><br>
                             Terlatih yang Telah Melalui<br>
                             <span class="font-bold">Kurasi</span> dan <span class="font-bold">Pembekalan</span><br>
@@ -33,7 +33,7 @@
                         </h1>
                     </div>
                     <div>
-                        <img src="{{ asset('homepage/foto_aji.png') }}" alt="Foto Aji" class="w-64">
+                        <img src="{{ asset('homepage/foto_aji.png') }}" alt="Foto Aji" class="w-64 lg:w-96">
                     </div>
                 </div>
             </section>

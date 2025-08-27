@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -18,18 +19,16 @@
   <div class="flex">
     @include('admin.template.sidebar')
 
-    <main class="flex-1 p-6 ml-64">
-      <div class="flex justify-between">
+    <main class="flex-1 pb-6 ml-0 lg:ml-64">
+      @include('admin.template.navbar')
+      <div class="flex justify-between px-6">
         <div class="mb-6">
           <h1 class="text-2xl font-bold text-[#081F5C]">Manage Companies</h1>
           <p class="text-sm text-gray-600">Overview & filter company data</p>
         </div>
-        <div>
-          @include('admin.template.navbar')
-        </div>
       </div>
       <!-- Filters -->
-      <form method="GET" class="bg-white p-4 rounded-xl shadow mb-6 grid grid-cols-1 md:grid-cols-5 gap-4">
+      <form method="GET" class="bg-white p-4 rounded-xl shadow mb-6 grid grid-cols-1 md:grid-cols-5 gap-4 px-6 mx-6">
         <div>
           <label class="block text-xs font-semibold mb-1">Name</label>
           <input type="text" name="name" value="{{ request('name') }}" placeholder="Company name" class="w-full border rounded-lg px-3 py-2 text-sm"/>
@@ -59,7 +58,7 @@
       </form>
 
       <!-- Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-6">
         @forelse($companies as $company)
           <div class="bg-white rounded-xl shadow-md p-5 flex flex-col">
             <div class="flex justify-between items-start mb-3">

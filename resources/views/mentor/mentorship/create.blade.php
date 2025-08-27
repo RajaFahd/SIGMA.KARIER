@@ -19,18 +19,18 @@
     <div class="flex">
         @include('mentor.template.sidebar')
 
-        <main class="flex-1 p-6 ml-64 bg-[#FEFCFF] min-h-screen">
+        <main class="flex-1 pb-6 ml-0 lg:ml-64 bg-[#FEFCFF] min-h-screen">
             @include('mentor.template.navbar')
             
             <!-- Alert Container -->
             <div id="alertContainer" class="fixed top-4 right-4 z-50 w-full max-w-xs"></div>
 
-            <div class="max-w-4xl mx-auto">
+            <div class="max-w-4xl mx-auto px-6">
                 <div class="flex justify-between items-center my-8">
                     <h2 class="text-2xl font-bold text-[#081F5C]">Create New Mentorship</h2>
                     <a href="{{ route('mentors.showMentorship', ['id' => $mentor->id_mentor]) }}" 
-                       class="text-[#081F5C] hover:text-[#0a2c7c]">
-                        <i class="fas fa-arrow-left mr-2"></i> Back
+                       class="w-1/4 text-right text-[#081F5C] hover:text-[#0a2c7c] flex-row">
+                        <i class="fas fa-arrow-left mr-2"></i>Back
                     </a>
                 </div>
 
@@ -44,6 +44,7 @@
                                 <label for="topic" class="block text-sm font-medium text-gray-700 mb-2">Mentorship topic</label>
                                 <input type="text" id="topic" name="topic" required
                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-[#081F5C] focus:border-[#081F5C]">
+                                <p class="text-xs text-gray-500 mt-1">Topic akan otomatis mengandung kode class</p>
                             </div>
 
                             <div class="mb-6">
@@ -55,10 +56,10 @@
 
                         <!-- Kolom Kanan -->
                         <div>
-                            <div class="mb-6">
+                            <div class="mb-11">
                                 <label for="date" class="block text-sm font-medium text-gray-700 mb-2">Date</label>
                                 <input type="date" id="date" name="date" required
-                                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-[#081F5C] focus:border-[#081F5C]">
+                                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-[#081F5C] focus:border-[#081F5C]" min="{{ date('Y-m-d') }}">
                             </div>
 
                             <div class="grid grid-cols-2 gap-4 mb-6">

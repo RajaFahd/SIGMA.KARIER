@@ -19,17 +19,17 @@
     <div class="flex">
         @include('company.template.sidebar')
         
-        <main class="flex-1 p-6 ml-64">
+        <main class="flex-1 pb-6 ml-0 lg:ml-64">
             @include('company.template.navbar')
-            <div class="max-w-4xl mx-auto my-6">
+            <div class="max-w-4xl mx-auto my-6 px-6">
                 <div class="flex justify-between items-center mb-6">
                     <div>
-                        <h1 class="text-2xl font-bold text-gray-800">Create New Vacancy</h1>
-                        <p class="text-gray-600">Fill in the form to post a new job</p>
+                        <h1 class="text-lg lg:text-2xl font-bold text-gray-800">Create New Vacancy</h1>
+                        <p class="text-gray-600 text-sm lg:text-lg">Fill in the form to post a new job</p>
                     </div>
                     <a href="{{ route('companies.showVacancy', $company->id_company) }}" 
                        class="text-gray-600 hover:text-gray-900">
-                        ← Back to vacancies
+                        ←Back
                     </a>
                 </div>
 
@@ -40,35 +40,35 @@
                         <div class="grid grid-cols-1 gap-6">
                             <!-- Title -->
                             <div>
-                                <label for="title" class="block text-sm font-medium text-gray-700">Job Title *</label>
+                                <label for="title" class="block text-sm font-medium text-gray-700">Job Title<span class="text-red-600">*</span></label>
                                 <input type="text" name="title" id="title" required
                                        class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500">
                             </div>
 
                             <!-- Description -->
                             <div>
-                                <label for="desc" class="block text-sm font-medium text-gray-700">Description *</label>
+                                <label for="desc" class="block text-sm font-medium text-gray-700">Description<span class="text-red-600">*</span></label>
                                 <textarea name="desc" id="desc" rows="4" required
                                           class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500"></textarea>
                             </div>
 
                             <!-- Requirements -->
                             <div>
-                                <label for="requirement" class="block text-sm font-medium text-gray-700">Requirements *</label>
+                                <label for="requirement" class="block text-sm font-medium text-gray-700">Requirements<span class="text-red-600">*</span></label>
                                 <textarea name="requirement" id="requirement" rows="4" required
                                           class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500"></textarea>
                             </div>
 
                             <!-- Location -->
                             <div>
-                                <label for="location" class="block text-sm font-medium text-gray-700">Location *</label>
+                                <label for="location" class="block text-sm font-medium text-gray-700">Location<span class="text-red-600">*</span></label>
                                 <input type="text" name="location" id="location" required
                                        class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500">
                             </div>
 
                             <!-- Work Type -->
                             <div>
-                                <label class="block text-sm font-medium text-gray-700">Work Type *</label>
+                                <label class="block text-sm font-medium text-gray-700">Work Type<span class="text-red-600">*</span></label>
                                 <div class="mt-1 grid grid-cols-3 gap-3">
                                     @foreach(['remote', 'onsite', 'hybrid'] as $type)
                                     <label class="inline-flex items-center">
@@ -82,7 +82,7 @@
 
                             <!-- Paid Type -->
                             <div>
-                                <label class="block text-sm font-medium text-gray-700">Payment Type *</label>
+                                <label class="block text-sm font-medium text-gray-700">Payment Type<span class="text-red-600">*</span></label>
                                 <div class="mt-1 grid grid-cols-2 gap-3">
                                     @foreach(['paid', 'unpaid'] as $type)
                                     <label class="inline-flex items-center">
@@ -103,7 +103,7 @@
 
                             <!-- Deadline -->
                             <div>
-                                <label for="deadline" class="block text-sm font-medium text-gray-700">Deadline *</label>
+                                <label for="deadline" class="block text-sm font-medium text-gray-700">Deadline<span class="text-red-600">*</span></label>
                                 <input type="date" name="deadline" id="deadline" required
                                        class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500">
                             </div>

@@ -20,19 +20,19 @@
     <div class="flex">
         @include('mentor.template.sidebar')
 
-        <main class="flex-1 p-6 ml-64 bg-[#FEFCFF] min-h-screen">
+        <main class="flex-1 pb-6 ml-0 lg:ml-64 bg-[#FEFCFF] min-h-screen">
             @include('mentor.template.navbar')
             
             <!-- Alert Container -->
             <div id="alertContainer" class="fixed top-4 right-4 z-50 w-full max-w-xs"></div>
 
             <!-- Mentorship Section -->
-            <div class="mb-6">
+            <div class="mb-6 px-6">
                 <div class="flex justify-between items-center my-6">
                     <h2 class="text-2xl font-bold text-[#081F5C]">My Mentorship</h2>
                     <a href="{{ route('mentors.createMentorship', ['id' => $mentor->id_mentor]) }}" 
-                       class="bg-[#081F5C] text-white px-4 py-2 rounded-full hover:bg-[#0a2c7c] transition">
-                        <i class="fas fa-plus mr-2"></i>Add New Mentorship
+                       class="bg-[#081F5C] text-white px-4 py-2 rounded-full hover:bg-[#0a2c7c] transition text-xs lg:text-md">
+                        <i class="fas fa-plus mr-2"></i>Add New
                     </a>
                 </div>
 
@@ -74,7 +74,7 @@
                             </div>
                             
                             <div class="flex justify-between items-center mt-4">
-                                <div class="flex space-x-2">
+                                <div class="flex space-x-4">
                                     <button onclick="editMentorship('{{ $mentorship->id_mentorship }}')" 
                                             class="text-blue-600 hover:text-blue-800">
                                         <i class="fas fa-edit"></i>
@@ -83,6 +83,9 @@
                                             class="text-red-600 hover:text-red-800">
                                         <i class="fas fa-trash"></i>
                                     </button>
+                                </div>
+                                <div>
+                                    <a href="{{ route('mentors.showDetailMentorship', ['id' => $mentor->id_mentor, 'id_mentorship' => $mentorship->id_mentorship]) }}" class="text-blue-600 text-xs underline">Detail</a>
                                 </div>
                             </div>
                         </div>

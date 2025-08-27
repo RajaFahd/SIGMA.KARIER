@@ -29,4 +29,8 @@ class Payment extends Model
     {
         return $this->belongsTo(Student::class, 'id_student');
     }
+    public function transactionHistory()
+    {
+        return $this->hasMany(TransactionHistory::class, 'id_payment', 'id_payment');
+    }
 }

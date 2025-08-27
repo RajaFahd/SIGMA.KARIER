@@ -73,19 +73,24 @@ class StudentController extends Controller
         $student = Student::with('user')->where('id_user', auth()->user()->id_user)->first();
         
         // Check if student has already applied
-        $hasApplied = Job_application::where('id_student', $student)
+        $hasApplied = Job_application::where('id_student', $student->id_student)
             ->where('id_job', $id_job)
             ->exists();
-        
         // Get application date if exists
         $applicationDate = null;
         if ($hasApplied) {
-            $applicationDate = Job_application::where('id_student', $student)
+            $applicationDate = Job_application::where('id_student', $student->id_student)
                 ->where('id_job', $id_job)
                 ->value('applied_at');
         }
 
-        return view('student.home.detail_job', compact('student','job', 'hasApplied', 'applicationDate'));
+        return view('student.home.detail_job', [
+            'student' => $student,
+            'job' => $job, 
+            'hasApplied' => $hasApplied,
+            'applicationDate' => $applicationDate,
+            'success' => session('success')
+        ]);
     }
     public function applyJob(Request $request, $id, $id_job)
     {
@@ -108,7 +113,7 @@ class StudentController extends Controller
             'applied_at' => now(),
         ]);
 
-        return redirect()->back()->with('success', true);
+        return redirect()->back()->with('success', 'Application submitted successfully!');
     }
     public function destroyJob($id, $id_job)
     {
@@ -134,6 +139,7 @@ class StudentController extends Controller
         }
         $student = Student::with('user')->where('id_user', auth()->user()->id_user)->first();
         $mentorships = Mentorship::with(['mentor'])
+            ->whereHas('mentor')
             ->when($request->search, function($query) use ($request) {
                 return $query->where(function($q) use ($request) {
                     $q->where('topic', 'like', '%'.$request->search.'%')
@@ -181,6 +187,18 @@ class StudentController extends Controller
     
         return view('student.connection', compact('student', 'companies'));
     }
+    public function showDetailCompany($id, $id_company)
+    {
+        // Verify company ownership
+        if (auth()->user()->student->id_student != $id) {
+            abort(403, 'Unauthorized access');
+        }
+
+        $student = Student::with('user')->where('id_user', auth()->user()->id_user)->first();
+        $company = Company::findOrFail($id_company);
+
+        return view('student.connection.detailcompany', compact('student', 'company'));
+    }
 
     // MEMBERSHIP
     public function showClass($id)
@@ -193,6 +211,18 @@ class StudentController extends Controller
         $classes = ClassModel::paginate(9);
 
         return view('student.class', compact('student', 'classes'));
+    }
+    public function showDetailClass($id, $id_class)
+    {
+        // Verify company ownership
+        if (auth()->user()->student->id_student != $id) {
+            abort(403, 'Unauthorized access');
+        }
+
+        $student = Student::with('user')->where('id_user', auth()->user()->id_user)->first();
+        $class = ClassModel::findOrFail($id_class);
+
+        return view('student.class.detail', compact('student', 'class'));
     }
     public function showCart($id)
     {
@@ -289,7 +319,15 @@ class StudentController extends Controller
                 'quantity' => 1,
                 'price' => $item->price
             ]);
-
+            // 🔹 Update payment kalau ada yang pending
+            $payment = Payment::where('id_student', $student->id_student)
+                ->where('status', 'pending')
+                ->first();
+            
+            if ($payment) {
+                $payment->amount += $item->price;
+                $payment->save();
+            }
             return response()->json([
                 'success' => true,
                 'message' => 'Item added to cart successfully',
@@ -317,7 +355,7 @@ class StudentController extends Controller
         $payment = Payment::where('id_student', $student->id_student)
             ->where('status', 'pending')
             ->first();
-        
+
         if ($payment) {
             // Kurangi total sesuai harga item
             $payment->amount -= $cartItem->item->price;
@@ -436,7 +474,7 @@ class StudentController extends Controller
             'id_payment'     => $payment->id_payment,
             'name_item'      => $name_item,
             'total_payment'  => $payment->amount,
-            'methode'  => $payment->methode,
+            'methode'        => $payment->methode,
             'status'         => $payment->status,
         ]);
         $payment->delete();
@@ -504,21 +542,21 @@ class StudentController extends Controller
             'desc' => 'required|string',
             'university' => 'required|string|max:255',
             'major' => 'required|string',
-            'phone' => 'required|string|max:20',
+            'phone' => 'required|string|max:20|regex:/^8[1-9][0-9]{6,11}$/',
             'address' => 'required|string',
             'sosmed' => 'nullable|string',
             'experience' => 'required|string',
             'position' => 'required|string|max:100',
             'skill' => 'required|string',
-            'birth_date' => 'required|date',
+            'birth_date' => 'required|date|before:today',
             'gender' => 'required|in:male,female',
             'cv' => 'nullable|file|mimes:pdf,doc,docx',
             'portfolio' => 'nullable|file|mimes:pdf,doc,docx',
             'img' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
-        $cvPath = $request->hasFile('cv') ? $request->file('cv')->store('cvs') : null;
-        $portfolioPath = $request->hasFile('portfolio') ? $request->file('portfolio')->store('portfolios') : null;
+        $cvPath = $request->hasFile('cv') ? $request->file('cv')->store('cvs', 'public') : null;
+        $portfolioPath = $request->hasFile('portfolio') ? $request->file('portfolio')->store('portfolios', 'public') : null;
         $imgPath = $request->hasFile('img')  ? $request->file('img')->store('profile_images', 'public') : null;
 
         $student = Student::create([
@@ -571,13 +609,13 @@ class StudentController extends Controller
             'desc' => 'required|string',
             'university' => 'required|string|max:255',
             'major' => 'required|string',
-            'phone' => 'required|string|max:20',
+            'phone' => 'required|string|max:20|regex:/^8[1-9][0-9]{6,11}$/',
             'address' => 'required|string',
             'sosmed' => 'nullable|string',
             'experience' => 'required|string',
             'position' => 'required|string|max:100',
             'skill' => 'required|string',
-            'birth_date' => 'required|date',
+            'birth_date' => 'required|date|before:today',
             'gender' => 'required|in:male,female',
             'cv' => 'nullable|file|mimes:pdf,doc,docx',
             'portfolio' => 'nullable|file|mimes:pdf,doc,docx',
@@ -591,7 +629,7 @@ class StudentController extends Controller
             if ($student->cv) {
                 Storage::delete('public/cvs/' . $student->cv);
             }
-            $cvPath = $request->file('cv')->store('public/cvs');
+            $cvPath = $request->file('cv')->store('cvs', 'public');
             $student->cv = str_replace('public/cvs/', '', $cvPath);
         }
 
@@ -599,7 +637,7 @@ class StudentController extends Controller
             if ($student->portfolio) {
                 Storage::delete('public/portfolios/' . $student->portfolio);
             }
-            $portfolioPath = $request->file('portfolio')->store('public/portfolios');
+            $portfolioPath = $request->file('portfolio')->store('portfolios', 'public');
             $student->portfolio = str_replace('public/portfolios/', '', $portfolioPath);
         }
 
@@ -650,15 +688,20 @@ class StudentController extends Controller
 
     public function showMentorshipProfile($id)
     {
+        // Pastikan student login sesuai
         if (auth()->user()->student->id_student != $id) {
             abort(403, 'Unauthorized access');
         }
-
-        $student = Student::with('mentorship.mentor.user')->findOrFail($id);
-        $mentorships = $student->mentorship;
-
+    
+        // Ambil data student + mentorship (via pivot)
+        $student = Student::with(['mentorship.mentor.user'])->findOrFail($id);
+    
+        // Ambil mentorships dari relasi pivot
+        $mentorships = $student->mentorship ?? collect();
+    
         return view('student.profile.mentorship', compact('student', 'mentorships'));
     }
+
     public function showConnectionProfile($id)
     {
         // Verify the authenticated student matches the requested profile

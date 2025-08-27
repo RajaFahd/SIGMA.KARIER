@@ -1,221 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-      body {
-        font-family: 'Poppins', sans-serif;
-      }
-    </style>
-    <title>SIGMA</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+  </style>
+  <title>SIGMA</title>
 </head>
-<body>
-    @include('template.navbar')
-    <section class="w-full h-screen bg-[#FEFCFF] text-[#081F5C] px-16 py-4 flex flex-col justify-center items-center">
-        <div class="text-[#081F5C] flex justify-between items-center py-4 w-full max-w-7xl">
-            <div class="max-w-2xl">
-                <h1 class="text-5xl mb-8">
-                    Sistem Layanan 
-                    <span class="font-bold">Magang dan Mentoring</span> 
-                    Andalan
-                </h1>
-                <h2 class="text-3xl mb-24">
-                    Satu 
-                    <span class="font-bold">Klik</span>
-                    Langsung 
-                    <span class="font-bold">Praktik</span> 
-                </h2>
-                <a href="signin" class="text-xl font-semibold text-[#FEFCFF] bg-[#081F5C] rounded-4xl px-8 py-4">Get Started for Free</a>
-            </div>
-            <div>
-                <img src="{{ asset('homepage/foto_aji.png') }}" alt="" class="justify-end w-96">
-            </div>
-        </div>
-    </section>
-    <section class="w-full h-screen bg-[#FEFCFF] text-[#081F5C] px-16 py-4 flex flex-col justify-center items-center">
-        <div class="text-[#081F5C] flex justify-between items-center py-4">
-            <div class="">
-                <img src="{{ asset('homepage/foto_bersama.png') }}" alt="" class="w-3/4">
-            </div>
-            <div>
-                <h1 class="font-bold text-6xl mb-8">Why SIGMA?</h1>
-                <p class="text-2xl">Bukan cuma cari tempat magang, kami bantu kamu jadi kandidat yang dicari perusahaan. Dengan mentoring, pelatihan, dan koneksi industri, SIGMA buka jalanmu menuju karier yang sesungguhnya.</p>
-            </div>
-        </div>
-    </section>
-    <section class="w-full min-h-screen bg-[#FEFCFF] text-[#FEFCFF] px-16 py-4 flex flex-col items-center gap-12">
-      <!-- VISI -->
-      <div class="relative max-w-4xl bg-[#081F5C] border-2 rounded-2xl p-6 pt-12">
-        <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-[#051133] border-2 border-[#FEFCFF] px-6 py-2 rounded-xl font-bold text-[#FEFCFF] text-xl">
-          Visi
-        </div>
-        <p class="text-[#FEFCFF] text-lg leading-relaxed text-justify">
-          Menjadi platform unggulan dan mitra strategis dalam pengembangan karier, menciptakan ekosistem magang yang terintegrasi dan berkelanjutan di Indonesia.
-        </p>
+<body class="bg-[#FEFCFF] text-[#081F5C]">
+
+  @include('template.navbar')
+
+  <!-- HERO -->
+  <section class="w-full px-4 sm:px-8 lg:px-16 flex flex-col lg:flex-row justify-center items-center gap-8 py-8">
+    <div data-aos="fade-up" data-aos-duration="2000" class="max-w-2xl text-center lg:text-left mt-40 lg:mt-0 ">
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl mb-6">
+        Sistem Layanan <span class="font-bold">Magang dan Mentoring</span> Andalan
+      </h1>
+      <h2 class="text-xl sm:text-2xl lg:text-3xl mb-12">
+        Satu <span class="font-bold">Klik</span> Langsung <span class="font-bold">Praktik</span>
+      </h2>
+      <a href="signin" class="inline-block text-base sm:text-lg lg:text-xl font-semibold text-[#FEFCFF] bg-[#081F5C] rounded-full px-6 sm:px-8 py-3 sm:py-4">
+        Get Started for Free
+      </a>
+    </div>
+    <div data-aos="fade-up" data-aos-duration="2000" class="w-full max-w-xs sm:max-w-sm lg:max-w-md">
+      <img src="{{ asset('homepage/foto_aji.png') }}" alt="Hero Image" class="w-full">
+    </div>
+  </section>
+
+  <!-- WHY SIGMA -->
+  <section class="w-full px-4 sm:px-8 lg:px-16 py-8 flex flex-col-reverse lg:flex-row justify-center items-center gap-8">
+    <div data-aos="fade-up" data-aos-duration="2000" class="w-full lg:w-1/4">
+      <img src="{{ asset('homepage/foto_bersama.png') }}" alt="" class="w-full">
+    </div>
+    <div data-aos="fade-up" data-aos-duration="2000" class="w-full lg:w-1/2 text-center lg:text-left">
+      <h1 class="font-bold text-3xl sm:text-4xl lg:text-6xl mb-6">Why SIGMA?</h1>
+      <p class="text-base sm:text-lg lg:text-2xl leading-relaxed">
+        Bukan cuma cari tempat magang, kami bantu kamu jadi kandidat yang dicari perusahaan. Dengan mentoring, pelatihan, dan koneksi industri, SIGMA buka jalanmu menuju karier yang sesungguhnya.
+      </p>
+    </div>
+  </section>
+
+  <!-- VISI & MISI -->
+  <section class="w-full min-h-screen px-4 sm:px-8 lg:px-16 py-8 flex flex-col items-center gap-12">
+    <div data-aos="fade-up" data-aos-duration="2000" class="relative max-w-4xl bg-[#081F5C] border-2 rounded-2xl p-6 pt-12">
+      <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-[#051133] border-2 border-[#FEFCFF] px-6 py-2 rounded-xl font-bold text-[#FEFCFF] text-lg sm:text-xl">
+        Visi
       </div>
-
-      <!-- MISI -->
-      <div class="relative max-w-4xl bg-[#081F5C] border-2 rounded-2xl p-6 pt-12">
-        <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-[#051133] border-2 border-[#FEFCFF] px-6 py-2 rounded-xl font-bold text-[#FEFCFF] text-xl">
-          Misi
-        </div>
-        <ol class="list-decimal list-inside text-[#FEFCFF] text-lg leading-relaxed space-y-2">
-          <li>Memberdayakan mahasiswa dan <em>fresh graduate</em> Indonesia agar siap menghadapi dunia kerja yang dinamis</li>
-          <li>Menyediakan informasi lowongan magang yang akurat dan cepat</li>
-          <li>Memperluas kemitraan dengan universitas, lembaga pendidikan dan perusahaan</li>
-          <li>Membekali mahasiswa dengan bimbingan komprehensif dan pelatihan relevan agar menjadi talenta unggul dan berdaya saing tinggi</li>
-        </ol>
+      <p class="text-[#FEFCFF] text-base sm:text-lg leading-relaxed text-justify">
+        Menjadi platform unggulan dan mitra strategis dalam pengembangan karier, menciptakan ekosistem magang yang terintegrasi dan berkelanjutan di Indonesia.
+      </p>
+    </div>
+    <div data-aos="fade-up" data-aos-duration="2000" class="relative max-w-4xl bg-[#081F5C] border-2 rounded-2xl p-6 pt-12">
+      <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-[#051133] border-2 border-[#FEFCFF] px-6 py-2 rounded-xl font-bold text-[#FEFCFF] text-lg sm:text-xl">
+        Misi
       </div>
-    </section>
-    <section class="w-full bg-[#FEFCFF] text-[#081F5C] px-16 py-8 flex justify-center items-center">
-      <div class="flex flex-col lg:flex-row gap-8 items-center justify-between w-full max-w-7xl">
+      <ol class="list-decimal list-inside text-[#FEFCFF] text-base sm:text-lg leading-relaxed space-y-2">
+        <li>Memberdayakan mahasiswa dan <em>fresh graduate</em> Indonesia agar siap menghadapi dunia kerja yang dinamis</li>
+        <li>Menyediakan informasi lowongan magang yang akurat dan cepat</li>
+        <li>Memperluas kemitraan dengan universitas, lembaga pendidikan dan perusahaan</li>
+        <li>Membekali mahasiswa dengan bimbingan komprehensif dan pelatihan relevan agar menjadi talenta unggul dan berdaya saing tinggi</li>
+      </ol>
+    </div>
+  </section>
 
-        <!-- Bagian Teks -->
-        <div class="text-left lg:w-1/3 space-y-4">
-          <h1 class="text-3xl lg:text-4xl font-medium">
-            Belajar Langsung dari <span class="font-bold">Para Praktisi</span>.
-          </h1>
-          <h2 class="text-3xl lg:text-4xl italic">
-            <span class="font-bold">Mentoring</span> Nyata, Bukan Sekadar <span class="font-bold italic">Teori</span>.
-          </h2>
+  <!-- MENTORING -->
+  <section class="w-full px-4 sm:px-8 lg:px-16 py-12 flex flex-col lg:flex-row gap-8 items-center max-w-7xl mx-auto">
+    <div class="text-center lg:text-left lg:w-1/3 space-y-4">
+      <h1 data-aos="fade-right" data-aos-duration="2000" class="text-2xl sm:text-3xl lg:text-4xl font-medium">
+        Belajar Langsung dari <span class="font-bold">Para Praktisi</span>.
+      </h1>
+      <h2 data-aos="fade-left" data-aos-duration="2000" class="text-2xl sm:text-3xl lg:text-4xl italic">
+        <span class="font-bold">Mentoring</span> Nyata, Bukan Sekadar <span class="font-bold italic">Teori</span>.
+      </h2>
+    </div>
+    <div class="flex flex-wrap justify-center gap-6 lg:w-2/3">
+      @forelse($banners as $banner)
+        <div data-aos="fade-up" data-aos-duration="2000" class="rounded-xl shadow-md flex flex-col items-center">
+          <img src="{{ asset('storage/'.$banner->img) }}" alt="Banner" class="rounded-md w-48 h-72 object-cover" />
         </div>
+      @empty
+        <div data-aos="fade-up" data-aos-duration="2000" class="rounded-md w-48 h-72 bg-gray-200 flex items-center justify-center text-gray-600 font-bold">
+          Empty
+        </div>
+      @endforelse
+    </div>
+  </section>
 
-        <!-- Bagian Card Mentor -->
-        <div class="flex flex-wrap justify-center gap-6 lg:w-2/3">
-          <!-- Card 1 -->
-          <div class="bg-[#081F5C] text-[#FEFCFF] rounded-xl shadow-md p-4 w-48 flex flex-col items-center">
-            <img src="nadiarahmawati.png" alt="Nadia" class="rounded-md mb-4 w-32 h-64 object-cover" />
-          </div>
+  <!-- TESTIMONI -->
+  <section data-aos="fade-up" data-aos-duration="2000" class="w-full px-4 sm:px-8 lg:px-16 py-12">
+    <div class="text-center mb-8">
+      <h1 class="text-2xl sm:text-3xl font-medium">
+        Apa Kata Mereka Tentang <span class="font-bold">SIGMA?</span>
+      </h1>
+    </div>
+    <div class="flex flex-wrap gap-4 justify-center items-center">
+      @forelse($ratings as $rating)
+        <img src="{{ asset('storage/'.$rating->img) }}" alt="Rating" class="w-96 h-52 rounded-xl object-cover">
+      @empty
+        <div class="w-96 h-52 bg-gray-200 flex items-center justify-center text-gray-600 font-bold rounded-xl">
+          Empty
+        </div>
+      @endforelse
+    </div>
+  </section>
 
-          <!-- Card 2 -->
-          <div class="bg-[#081F5C] text-[#FEFCFF] rounded-xl shadow-md p-4 w-48 flex flex-col items-center">
-            <img src="arifsetiawan.png" alt="Arif" class="rounded-md mb-4 w-32 h-64 object-cover" />
-          </div>
-
-          <!-- Card 3 -->
-          <div class="bg-[#081F5C] text-[#FEFCFF] rounded-xl shadow-md p-4 w-48 flex flex-col items-center">
-            <img src="dinaparamitha.png" alt="Dina" class="rounded-md mb-4 w-32 h-64 object-cover" />
+  <!-- FAQ -->
+  <section class="py-12 px-4 sm:px-8 lg:px-16">
+    <div data-aos="fade-up" data-aos-duration="2000" class="max-w-4xl mx-auto">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-center mb-8">FAQ</h2>
+      <div class="space-y-4">
+        <!-- FAQ Item -->
+        <div class="border-b pb-4">
+          <button onclick="toggleFaq(1)" class="flex justify-between items-center w-full text-left">
+            <p class="text-sm sm:text-base font-bold">Apa itu Sigma?</p>
+            <span id="icon-1">▼</span>
+          </button>
+          <div id="answer-1" class="mt-2 text-sm sm:text-base hidden">
+            SIGMA adalah platform yang menghubungkan mahasiswa dan mentor profesional dalam program magang dan mentoring.
           </div>
         </div>
-
+        <div class="border-b pb-4">
+          <button onclick="toggleFaq(2)" class="flex justify-between items-center w-full text-left">
+            <p class="text-sm sm:text-base font-bold">Apa itu Sigma?</p>
+            <span id="icon-2">▼</span>
+          </button>
+          <div id="answer-2" class="mt-2 text-sm sm:text-base hidden">
+            SIGMA adalah platform yang menghubungkan mahasiswa dan mentor profesional dalam program magang dan mentoring.
+          </div>
+        </div>
+        <div class="border-b pb-4">
+          <button onclick="toggleFaq(3)" class="flex justify-between items-center w-full text-left">
+            <p class="text-sm sm:text-base font-bold">Apa itu Sigma?</p>
+            <span id="icon-3">▼</span>
+          </button>
+          <div id="answer-3" class="mt-2 text-sm sm:text-base hidden">
+            SIGMA adalah platform yang menghubungkan mahasiswa dan mentor profesional dalam program magang dan mentoring.
+          </div>
+        </div>
+        <div class="border-b pb-4">
+          <button onclick="toggleFaq(4)" class="flex justify-between items-center w-full text-left">
+            <p class="text-sm sm:text-base font-bold">Apa itu Sigma?</p>
+            <span id="icon-4">▼</span>
+          </button>
+          <div id="answer-4" class="mt-2 text-sm sm:text-base hidden">
+            SIGMA adalah platform yang menghubungkan mahasiswa dan mentor profesional dalam program magang dan mentoring.
+          </div>
+        </div>
+        <div class="border-b pb-4">
+          <button onclick="toggleFaq(5)" class="flex justify-between items-center w-full text-left">
+            <p class="text-sm sm:text-base font-bold">Apa itu Sigma?</p>
+            <span id="icon-5">▼</span>
+          </button>
+          <div id="answer-5" class="mt-2 text-sm sm:text-base hidden">
+            SIGMA adalah platform yang menghubungkan mahasiswa dan mentor profesional dalam program magang dan mentoring.
+          </div>
+        </div>
+        <!-- Tambahin FAQ lainnya sama kaya sebelumnya -->
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="w-full bg-[#FEFCFF] text-[#081F5C] px-16 py-16 flex justify-center items-center">
-      <div class="min-w-4/5 px-4">
-        <!-- Judul -->
-        <div class="text-center mb-10">
-          <h1 class="text-3xl font-medium text-[#081F5C]">
-            Apa Kata Mereka Tentang <span class="font-bold text-primary">SIGMA?</span>
-          </h1>
-        </div>
-    
-        <!-- Testimoni Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start justify-between">
-            <img src="foto1.png" alt="Foto1" class="w-24 h-24 rounded-xl object-cover mb-4">
-            <img src="foto1.png" alt="Foto2" class="w-24 h-24 rounded-xl object-cover mb-4">
-            <img src="foto1.png" alt="Foto3" class="w-24 h-24 rounded-xl object-cover mb-4">
-            <img src="foto1.png" alt="Foto4" class="w-24 h-24 rounded-xl object-cover mb-4">
-            <img src="foto1.png" alt="Foto5" class="w-24 h-24 rounded-xl object-cover mb-4">
-            <img src="foto1.png" alt="Foto6" class="w-24 h-24 rounded-xl object-cover mb-4">
-        </div>
+  <!-- MITRA -->
+  <section data-aos="fade-up" data-aos-duration="2000" class="py-12 px-4 sm:px-8 lg:px-16">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-center mb-8">
+        MITRA PERUSAHAAN
+      </h2>
+      <div class="flex flex-wrap justify-center items-center gap-4">
+        @forelse($mitras as $mitra)
+          <img src="{{ asset('storage/'.$mitra->img) }}" alt="Mitra Logo" class="h-10 sm:h-12 md:h-14">
+        @empty
+          <div class="h-10 sm:h-12 md:h-14 w-40 bg-gray-200 flex items-center justify-center text-gray-600 font-bold rounded-md">
+            Empty
+          </div>
+        @endforelse
       </div>
-    </section>
-    <section class="py-16 bg-[#FEFCFF]">
-      <div class="max-w-4xl mx-auto px-4">
-        <h2 class="text-3xl font-extrabold text-center text-[#081F5C] mb-10">FAQ</h2>
-        <div class="space-y-4">
+    </div>
+  </section>
 
-          <!-- FAQ 1 -->
-          <div class="border-b pb-4">
-            <button onclick="toggleFaq(1)" class="flex justify-between items-center w-full text-left">
-              <p class="text-sm font-bold text-[#081F5C]">Apa itu Sigma?</p>
-              <span id="icon-1">▼</span>
-            </button>
-            <div id="answer-1" class="mt-2 text-sm text-[#081F5C] hidden">
-              SIGMA adalah platform yang menghubungkan mahasiswa dan mentor profesional dalam program magang dan mentoring.
-            </div>
-          </div>
+  @include('template.footer')
 
-          <!-- FAQ 2 -->
-          <div class="border-b pb-4">
-            <button onclick="toggleFaq(2)" class="flex justify-between items-center w-full text-left">
-              <p class="text-sm font-bold text-[#081F5C]">Apa saja layanan utama yang ditawarkan oleh SIGMA?</p>
-              <span id="icon-2">▼</span>
-            </button>
-            <div id="answer-2" class="mt-2 text-sm text-[#081F5C] hidden">
-              SIGMA menawarkan program mentoring, lowongan magang, koneksi profesional, dan pelatihan keterampilan.
-            </div>
-          </div>
-
-          <!-- FAQ 3 -->
-          <div class="border-b pb-4">
-            <button onclick="toggleFaq(3)" class="flex justify-between items-center w-full text-left">
-              <p class="text-sm font-bold text-[#081F5C]">Apakah mengikuti program SIGMA berbayar?</p>
-              <span id="icon-3">▼</span>
-            </button>
-            <div id="answer-3" class="mt-2 text-sm text-[#081F5C] hidden">
-              Sebagian layanan SIGMA gratis, namun beberapa program intensif atau eksklusif mungkin berbayar.
-            </div>
-          </div>
-
-          <!-- FAQ 4 -->
-          <div class="border-b pb-4">
-            <button onclick="toggleFaq(4)" class="flex justify-between items-center w-full text-left">
-              <p class="text-sm font-bold text-[#081F5C]">Bagaimana cara kerja platform SIGMA dalam membimbing peserta?</p>
-              <span id="icon-4">▼</span>
-            </button>
-            <div id="answer-4" class="mt-2 text-sm text-[#081F5C] hidden">
-              SIGMA mempertemukan peserta dengan mentor, menyediakan proyek nyata, feedback berkala, dan pelacakan perkembangan.
-            </div>
-          </div>
-
-          <!-- FAQ 5 -->
-          <div class="border-b pb-4">
-            <button onclick="toggleFaq(5)" class="flex justify-between items-center w-full text-left">
-              <p class="text-sm font-bold text-[#081F5C]">Jenis pelatihan atau skill apa saja yang akan diberikan?</p>
-              <span id="icon-5">▼</span>
-            </button>
-            <div id="answer-5" class="mt-2 text-sm text-[#081F5C] hidden">
-              Soft skill, hard skill, komunikasi profesional, manajemen proyek, dan keterampilan teknologi seperti web dev, UI/UX, dan lainnya.
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <section class="py-16 bg-[#FEFCFF]">
-      <div class="max-w-6xl mx-auto px-4">
-        <h2 class="text-2xl md:text-3xl font-extrabold text-center text-[#081F5C] mb-8">
-          MITRA PERUSAHAAN
-        </h2>
-        <div class="flex flex-wrap justify-center items-center gap-6">
-          <img src="/logo1.png" alt="Logo 1" class="h-12">
-          <img src="/logo2.png" alt="Logo 2" class="h-12">
-          <img src="/logo3.png" alt="Logo 3" class="h-12">
-          <img src="/logo4.png" alt="Logo 4" class="h-12">
-          <img src="/logo5.png" alt="Logo 5" class="h-12">
-          <img src="/logo6.png" alt="Logo 6" class="h-12">
-          <img src="/logo7.png" alt="Logo 7" class="h-12">
-          <img src="/logo8.png" alt="Logo 8" class="h-12">
-        </div>
-      </div>
-    </section>
-    @include('template.footer')
-    <script>
-      function toggleFaq(index) {
-        const answer = document.getElementById('answer-' + index);
-        const icon = document.getElementById('icon-' + index);
-        const isHidden = answer.classList.contains('hidden');
-        answer.classList.toggle('hidden');
-        icon.textContent = isHidden ? '▲' : '▼';
-      }
-    </script>
+  <script>
+    function toggleFaq(index) {
+      const answer = document.getElementById('answer-' + index);
+      const icon = document.getElementById('icon-' + index);
+      const isHidden = answer.classList.contains('hidden');
+      answer.classList.toggle('hidden');
+      icon.textContent = isHidden ? '▲' : '▼';
+    }
+  </script>
+  <script>
+    AOS.init();
+  </script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 </body>
 </html>

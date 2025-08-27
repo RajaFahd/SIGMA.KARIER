@@ -19,127 +19,210 @@
   <div class="flex">
     @include('student.template.sidebar')
 
-    <main class="flex-1 p-6 ml-64" x-data="{ 
-      showAlert: {{ session('success') ? 'true' : 'false' }},
-      showWarning: {{ $hasApplied ? 'true' : 'false' }}
-    }">
+    <main class="flex-1 pb-6 ml-0 lg:ml-64">
       <div class="p-6 space-y-6">
 
-        {{-- Success Alert --}}
-        <div x-data="{ 
-            showAlert: {{ session('success') ? 'true' : 'false' }},
+        <!-- Alert System -->
+        <div x-data="{
+            showAlert: false,
+            alertMessage: '',
+            alertType: '',
             init() {
-                if (this.showAlert) {
-                    setTimeout(() => {
-                        this.showAlert = false;
-                    }, 3000);
-                }
+                // Check for success message
+                @if(session('success'))
+                    this.showAlert('success', '{{ session('success') }}');
+                @endif
+                
+                // Check for error message
+                @if(session('error'))
+                    this.showAlert('error', '{{ session('error') }}');
+                @endif
+            },
+            showAlert(type, message) {
+                this.alertType = type;
+                this.alertMessage = message;
+                this.showAlert = true;
+                setTimeout(() => {
+                    this.showAlert = false;
+                }, 3000);
             }
-        }" 
-        x-show="showAlert"
-        x-transition:enter="transition ease-out duration-300"
-        x-transition:enter-start="opacity-0 transform translate-y-2"
-        x-transition:enter-end="opacity-100 transform translate-y-0"
-        x-transition:leave="transition ease-in duration-200"
-        x-transition:leave-start="opacity-100 transform translate-y-0"
-        x-transition:leave-end="opacity-0 transform translate-y-2"
-        class="fixed top-4 right-4 z-50 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg shadow-lg w-full max-w-xs"
-        >
-            <div class="flex justify-between items-start">
-                <div class="flex-1">
-                    <strong class="font-semibold">Berhasil!</strong>
-                    <span class="block sm:inline">Anda berhasil apply magang.</span>
+        }">
+            <!-- Success Alert -->
+            <div x-show="showAlert && alertType === 'success'"
+                 x-transition:enter="transition ease-out duration-300"
+                 x-transition:enter-start="opacity-0 translate-y-2"
+                 x-transition:enter-end="opacity-100 translate-y-0"
+                 x-transition:leave="transition ease-in duration-200"
+                 x-transition:leave-start="opacity-100 translate-y-0"
+                 x-transition:leave-end="opacity-0 translate-y-2"
+                 class="fixed top-4 right-4 z-50 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg shadow-lg w-full max-w-xs">
+                <div class="flex justify-between items-start">
+                    <div class="flex-1">
+                        <strong class="font-semibold">Success!</strong>
+                        <span x-text="alertMessage" class="block sm:inline"></span>
+                    </div>
+                    <button @click="showAlert = false" class="ml-4 text-green-500 hover:text-green-700">
+                        <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                    </button>
                 </div>
-                <button @click="showAlert = false" class="ml-4 text-green-500 hover:text-green-700">
-                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
-                    </svg>
-                </button>
             </div>
-        </div>
-        
-        {{-- Warning Alert --}}
-        <div x-data="{ 
-            showWarning: {{ $hasApplied ? 'true' : 'false' }},
-            init() {
-                if (this.showWarning) {
-                    setTimeout(() => {
-                        this.showWarning = false;
-                    }, 3000);
-                }
-            }
-        }" 
-        x-show="showWarning"
-        x-transition:enter="transition ease-out duration-300"
-        x-transition:enter-start="opacity-0 transform translate-y-2"
-        x-transition:enter-end="opacity-100 transform translate-y-0"
-        x-transition:leave="transition ease-in duration-200"
-        x-transition:leave-start="opacity-100 transform translate-y-0"
-        x-transition:leave-end="opacity-0 transform translate-y-2"
-        class="fixed top-4 right-4 z-50 bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded-lg shadow-lg w-full max-w-xs"
-        >
-            <div class="flex justify-between items-start">
-                <div class="flex-1">
-                    <strong class="font-semibold">Perhatian!</strong>
-                    <span class="block sm:inline">Anda sudah melakukan apply untuk pekerjaan ini.</span>
+            
+            <!-- Error Alert -->
+            <div x-show="showAlert && alertType === 'error'"
+                 x-transition:enter="transition ease-out duration-300"
+                 x-transition:enter-start="opacity-0 translate-y-2"
+                 x-transition:enter-end="opacity-100 translate-y-0"
+                 x-transition:leave="transition ease-in duration-200"
+                 x-transition:leave-start="opacity-100 translate-y-0"
+                 x-transition:leave-end="opacity-0 translate-y-2"
+                 class="fixed top-4 right-4 z-50 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg shadow-lg w-full max-w-xs">
+                <div class="flex justify-between items-start">
+                    <div class="flex-1">
+                        <strong class="font-semibold">Error!</strong>
+                        <span x-text="alertMessage" class="block sm:inline"></span>
+                    </div>
+                    <button @click="showAlert = false" class="ml-4 text-red-500 hover:text-red-700">
+                        <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                    </button>
                 </div>
-                <button @click="showWarning = false" class="ml-4 text-yellow-500 hover:text-yellow-700">
-                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
-                    </svg>
-                </button>
             </div>
         </div>
 
+        <script>
+          function alertSystem() {
+            return {
+              showSuccess: false,
+              showWarning: false,
+              initAlerts() {
+                // Set success alert if exists in session
+                this.showSuccess = {{ session('success') ? 'true' : 'false' }};
+                if (this.showSuccess) {
+                  setTimeout(() => {
+                    this.showSuccess = false;
+                  }, 3000);
+                }
+                
+                // Set warning alert if already applied
+                this.showWarning = {{ $hasApplied ? 'true' : 'false' }};
+                if (this.showWarning) {
+                  setTimeout(() => {
+                    this.showWarning = false;
+                  }, 3000);
+                }
+              }
+            }
+          }
+        </script>
+
         {{-- Header --}}
-        <div class="flex justify-between items-center">
-          <div>
-            <h1 class="text-3xl font-semibold text-[#081F5C]">Job Detail</h1>
-            <p class="text-sm text-gray-600">ID: {{ $job->id_job }}</p>
-          </div>
-          <a href="{{ route('students.showHome', ['id'=>$student->id_student]) }}" class="text-sm px-4 py-2 bg-gray-200 rounded-md hover:bg-gray-300">← Back</a>
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+            <div>
+                <h1 class="text-xl lg:text-3xl font-semibold text-[#081F5C]">Job Detail</h1>
+                <p class="text-sm text-gray-600">ID: {{ $job->id_job }}</p>
+            </div>
+            <a href="{{ route('students.showHome', ['id'=>$student->id_student]) }}" class="text-sm px-4 py-2 bg-gray-200 rounded-md hover:bg-gray-300 w-full sm:w-auto text-center">
+                ← Back
+            </a>
         </div>
 
         {{-- Detail Card --}}
-        <div class="bg-white rounded-xl shadow-md p-6 grid grid-cols-1 md:grid-cols-2 gap-6 text-[#081F5C]">
-          <div class="space-y-4 text-sm leading-relaxed">
-            <p><span class="font-semibold">Title:</span> {{ $job->title }}</p>
-            <p><span class="font-semibold">Company:</span> {{ $job->company->name ?? '-' }}</p>
-            <p><span class="font-semibold">Location:</span> {{ $job->location }}</p>
-            <p><span class="font-semibold">Work Type:</span> {{ ucfirst($job->type_work) }}</p>
-            <p><span class="font-semibold">Paid Type:</span> {{ ucfirst($job->type_paid) }}</p>
-            <p><span class="font-semibold">Quota:</span> {{ $job->quota ?? '-' }}</p>
-            <p><span class="font-semibold">Deadline:</span> {{ \Carbon\Carbon::parse($job->deadline)->format('d M Y H:i') }}</p>
-            <p><span class="font-semibold">Created At:</span> {{ \Carbon\Carbon::parse($job->created_at)->format('d M Y H:i') }}</p>
-          </div>
+        <div class="bg-white rounded-xl shadow-md p-4 lg:p-6 grid grid-cols-1 gap-6 text-[#081F5C]">
+            <!-- Company Info -->
+            <div class="flex items-center gap-3 mb-4">
+                @if($job->company->img)
+                    <img src="{{ asset('storage/' . ($job->company->img ?? 'default-img.png')) }}" alt="Company Logo" class="h-8 lg:h-10 w-auto">
+                @else
+                    <div class="h-8 lg:h-10 w-8 lg:w-10 rounded-md bg-gray-200 flex items-center justify-center">
+                        <i class="fas fa-building text-gray-500 text-sm lg:text-base"></i>
+                    </div>
+                @endif
+                <h3 class="font-semibold text-lg lg:text-2xl text-[#081F5C]">{{ $job->company->name ?? 'No Company' }}</h3>
+            </div>
 
-          <div class="space-y-6 text-sm leading-relaxed">
-            <div>
-              <h2 class="text-lg font-semibold mb-1">Description</h2>
-              <p class="text-gray-800 whitespace-pre-line">{{ $job->desc }}</p>
+            <!-- Job Details Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6">
+                <!-- Left Column - Basic Info -->
+                <div class="space-y-3 text-sm lg:text-base">
+                    <div>
+                        <p class="font-semibold text-[#081F5C]">Title:</p>
+                        <p class="text-gray-800">{{ $job->title }}</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-[#081F5C]">Company:</p>
+                        <p class="text-gray-800">{{ $job->company->name ?? '-' }}</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-[#081F5C]">Location:</p>
+                        <p class="text-gray-800">{{ $job->location }}</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-[#081F5C]">Work Type:</p>
+                        <p class="text-gray-800">{{ ucfirst($job->type_work) }}</p>
+                    </div>
+                </div>
+
+                <!-- Right Column - Additional Info -->
+                <div class="space-y-3 text-sm lg:text-base">
+                    <div>
+                        <p class="font-semibold text-[#081F5C]">Paid Type:</p>
+                        <p class="text-gray-800">{{ ucfirst($job->type_paid) }}</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-[#081F5C]">Quota:</p>
+                        <p class="text-gray-800">{{ $job->quota ?? '-' }}</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-[#081F5C]">Deadline:</p>
+                        <p class="text-gray-800">{{ \Carbon\Carbon::parse($job->deadline)->format('d M Y H:i') }}</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-[#081F5C]">Created At:</p>
+                        <p class="text-gray-800">{{ \Carbon\Carbon::parse($job->created_at)->format('d M Y H:i') }}</p>
+                    </div>
+                </div>
             </div>
-            <div>
-              <h2 class="text-lg font-semibold mb-1">Requirements</h2>
-              <p class="text-gray-800 whitespace-pre-line">{{ $job->requirement }}</p>
+
+            <!-- Description and Requirements -->
+            <div class="space-y-6 text-sm lg:text-base">
+                <div>
+                    <h2 class="text-lg lg:text-xl font-semibold mb-2 text-[#081F5C]">Description</h2>
+                    <p class="text-gray-800 whitespace-pre-line leading-relaxed text-sm lg:text-base">
+                        {{ $job->desc }}
+                    </p>
+                </div>
+                <div>
+                    <h2 class="text-lg lg:text-xl font-semibold mb-2 text-[#081F5C]">Requirements</h2>
+                    <p class="text-gray-800 whitespace-pre-line leading-relaxed text-sm lg:text-base">
+                        {{ $job->requirement }}
+                    </p>
+                </div>
             </div>
-          </div>
         </div>
 
-        {{-- Apply Button --}}
-        @if($hasApplied)
-          <button disabled class="bg-gray-400 text-white px-6 py-2 rounded-lg text-sm font-medium cursor-not-allowed">
-            Sudah Apply
-          </button>
-          <p class="text-sm text-gray-600">Anda sudah mengajukan lamaran untuk pekerjaan ini pada {{ $applicationDate->format('d M Y H:i') }}</p>
-        @else
-          <form action="{{ route('students.applyJob', ['id' => auth()->user()->student->id_student, 'id_job' => $job->id_job]) }}" method="POST">
-            @csrf
-            <button type="submit" class="bg-[#081F5C] hover:bg-[#0a2a85] text-white px-6 py-2 rounded-lg text-sm font-medium">
-              Apply
-            </button>
-          </form>
-        @endif
-
+        {{-- Apply Button Section --}}
+        <div class="mt-6 px-0">
+            @if($hasApplied)
+                <div class="space-y-3 bg-blue-50 p-4 rounded-lg">
+                    <button disabled class="bg-gray-400 text-white px-6 py-3 rounded-lg text-sm font-medium cursor-not-allowed w-full flex items-center justify-center">
+                        <i class="fas fa-check-circle mr-2"></i> Sudah Apply
+                    </button>
+                    <p class="text-sm text-gray-600 text-center">
+                        Anda sudah mengajukan lamaran untuk pekerjaan ini pada {{ $applicationDate->format('d M Y H:i') }}
+                    </p>
+                </div>
+            @else
+                <form action="{{ route('students.applyJob', ['id' => auth()->user()->student->id_student, 'id_job' => $job->id_job]) }}" method="POST">
+                    @csrf
+                    <button type="submit" class="bg-[#081F5C] hover:bg-[#0a2a85] text-white px-6 py-3 rounded-lg text-sm font-medium flex items-center justify-center w-full">
+                        <i class="fas fa-paper-plane mr-2"></i> Apply Sekarang
+                    </button>
+                </form>
+            @endif
+        </div>
       </div>
     </main>
   </div>

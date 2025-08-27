@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-      <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -19,15 +19,15 @@
     <div class="flex">
         @include('student.template.sidebar')
         <!-- Main Content -->
-        <main class="flex-1 p-6 ml-64">
+        <main class="flex-1 pb-6 w-screen ml-0 lg:ml-64">
             <!-- Navbar -->
             @include('student.template.navbar')
             
             <!-- Hero Section -->
-            <section class="w-full bg-[#FEFCFF] text-[#081F5C] px-8 py-6">
+            <section class="w-auto lg:w-full bg-[#FEFCFF] text-[#081F5C] px-6 py-6">
                 <div class="flex justify-between items-center w-full">
                     <div class="max-w-2xl">
-                        <h1 class="text-4xl font-medium leading-snug">
+                        <h1 class="text-lg lg:text-4xl font-medium leading-snug">
                             Mulai Perjalanan <span class="font-bold">Profesionalmu</span><br>
                             Lewat <span class="font-bold">Layanan Magang</span> dan<br>
                             <span class="font-bold">Mentoring</span> di <span class="font-bold">Sigma</span>.
@@ -40,53 +40,57 @@
             </section>
 
             <!-- Filter and Search -->
-            <form method="GET" id="filter-form" class="flex justify-between items-center px-8 mb-6">
-              <input type="hidden" name="filters" id="filters-input" />
-                <div></div> <!-- Spacer if needed -->
-                <div class="flex items-center gap-4">       
-                    <div class="flex items-center space-x-2 flex-wrap" id="filter-container">
-                      <!-- Filter tags will be added here -->
+            <form method="GET" id="filter-form" class="w-auto flex justify-end items-start px-6 mb-6">
+                <input type="hidden" name="filters" id="filters-input" />
+                <div class="flex flex-col items-end gap-3 w-full">
+                    <!-- Filter dan Search Bar (sejajar di kanan) -->
+                    <div class="flex items-center gap-4 justify-end w-full">
+                        <div class="relative">
+                            <!-- Filter Button -->
+                            <button type="button" id="filter-button" class="inline-flex justify-center text-2xl lg:text-4xl py-2 text-[#081F5C] focus:outline-none">
+                                <i class="fa-solid fa-filter"></i>
+                            </button>
+
+                            <!-- Filter Dropdown -->
+                            <div id="filter-dropdown" class="w-64 text-lg lg:text-xl fixed lg:absolute left-1/2 transform -translate-x-1/2 lg:left-0 lg:transform-none mt-2 bg-[#FEFCFF] border border-[#081F5C] rounded-lg shadow-lg p-4 hidden z-50 lg:z-10">
+                                <label class="block mb-2">Choose Filter:</label>
+                                <select name="type" id="filter-select" class="w-full border px-2 py-1 rounded mb-2 bg-[#FEFCFF] text-[#081F5C]">
+                                    <option disabled selected value="">-- Choose Filter --</option>
+                                    <option value="paid">Paid</option>
+                                    <option value="unpaid">Unpaid</option>
+                                    <option value="remote">Remote</option>
+                                    <option value="onsite">Onsite</option>
+                                    <option value="hybrid">Hybrid</option>
+                                </select>
+
+                                <input name="location" id="custom-location" class="w-full border px-2 py-1 rounded mb-2" type="text" placeholder="Location"/>
+                                <button type="button" id="apply-filter" class="bg-[#081F5C] text-[#FEFCFF] px-3 py-1 rounded w-full">Apply</button>
+                            </div>
+                        </div>
+
+                        <!-- Search Bar -->
+                        <div class="flex items-center gap-2">
+                            <input type="text" name="search" value="{{ request('search') }}" placeholder="Search..." class="w-32 lg:w-full border-2 border-[#081F5C] rounded-full px-3 py-2 lg:px-4 lg:py-2 text-sm lg:text-base" />
+                            <button type="button" id="search-button" class="text-[#081F5C] text-2xl lg:text-4xl">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </button>
+                        </div>
                     </div>
 
-                    <div class="relative">
-                      <!-- Filter Button -->
-                      <button type="button" id="filter-button" class="inline-flex justify-center text-4xl px-4 py-2 text-[#081F5C] focus:outline-none">
-                        <i class="fa-solid fa-filter"></i>
-                      </button>
-
-                      <!-- Filter Dropdown -->
-                      <div id="filter-dropdown" class="w-64 absolute mt-2 bg-[#FEFCFF] border border-[#081F5C] rounded-lg shadow-lg p-4 hidden z-10">
-                        <label class="block mb-2">Choose Filter:</label>
-                        <select name="type" id="filter-select" class="w-full border px-2 py-1 rounded mb-2 bg-[#FEFCFF] text-[#081F5C]">
-                          <option disabled selected value="">-- Choose Filter --</option>
-                          <option value="paid">Paid</option>
-                          <option value="unpaid">Unpaid</option>
-                          <option value="remote">Remote</option>
-                          <option value="onsite">Onsite</option>
-                          <option value="hybrid">Hybrid</option>
-                        </select>
-
-                        <input name="location" id="custom-location" class="w-full border px-2 py-1 rounded mb-2" type="text" placeholder="Location"/>
-                        <button type="submit" id="apply-filter" class="bg-[#081F5C] text-[#FEFCFF] px-3 py-1 rounded w-full">Apply</button>
-                      </div>
+                    <!-- Filter Tags (ditempatkan di bawah, full width) -->
+                    <div class="flex flex-wrap justify-end gap-2 w-full" id="filter-container">
+                        <!-- Filter tags will be added here -->
                     </div>
-
-                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Search..." class="border-2 border-[#081F5C] rounded-full px-4 py-2" />
-                    <button type="button" id="search-button" class="text-[#081F5C] text-4xl">
-                      <i class="fa-solid fa-magnifying-glass"></i>
-                    </button>
                 </div>
             </form>
-
-
-            <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-8">
+            <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-6">
                 @foreach ($job_listings as $job)
                 <div class="bg-[#FEFCFF] rounded-2xl shadow-md p-6 flex flex-col h-full">
                     <!-- Div 1 - Always at the top -->
                     <div class="mb-4">
                         <div class="items-center gap-3 mb-2">
-                            @if($job->company->first() && $job->company->first()->img)
-                                <img src="{{ asset('profile_images/' . ($job->company->img ?? 'default-img.png')) }}" alt="Company Logo" class="h-10 w-auto mb-2">
+                            @if($job->company->img)
+                                <img src="{{ asset('storage/' . ($job->company->img ?? 'default-img.png')) }}" alt="Company Logo" class="h-10 w-auto mb-2">
                             @else
                                 <div class="h-10 w-auto rounded-md bg-gray-200 flex items-center justify-center mb-2">
                                     <i class="fas fa-font-awesome text-gray-500"></i>
@@ -131,7 +135,6 @@
       const filtersInput = document.getElementById('filters-input');
       const searchButton = document.getElementById('search-button');
       const filterForm = document.getElementById('filter-form');
-        
       // Toggle dropdown
       filterButton.addEventListener('click', () => {
         filterDropdown.classList.toggle('hidden');
@@ -162,7 +165,7 @@
         filtersInput.value = tags.join(',');
         filterForm.submit();
       });
-    
+
       // Add filter tag to DOM
       function addFilterTag(text) {
         const tag = document.createElement('div');
@@ -180,6 +183,15 @@
       function isTagAlreadyAdded(text) {
         return Array.from(filterContainer.querySelectorAll('span')).some(span => span.textContent === text);
       }
+      // Inisialisasi Alpine.js untuk sidebar (jika diperlukan)
+      document.addEventListener('alpine:init', () => {
+          Alpine.data('sidebar', () => ({
+              open: window.innerWidth >= 1024, // Sesuai dengan breakpoint lg
+              toggleSidebar() {
+                  this.open = !this.open;
+              }
+          }));
+      });
     </script>
 </body>
 </html>

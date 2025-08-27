@@ -33,7 +33,7 @@ class UserController extends Controller
         $request->session()->invalidate(); // Menghapus semua data session
         $request->session()->regenerateToken(); // Regenerasi CSRF token
 
-        return redirect()->route('login')->with('success', 'Berhasil signout!');
+        return redirect()->route('index')->with('success', 'Berhasil signout!');
     }
 
     public function createSignIn(Request $request)
@@ -183,6 +183,7 @@ class UserController extends Controller
             'password' => Hash::make($request->password),
             'role' => $request->role,
             'is_active' => true,
+            'created_at' => now(),
         ]);
         return redirect('/signin')->with('success', 'User created successfully. Please sign in.');
         // return $this->sendResponse($user, 'User created successfully.', 201);

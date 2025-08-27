@@ -18,7 +18,7 @@
 <div class="flex">
     @include('admin.template.sidebar')
 
-    <main class="flex-1 p-6 ml-64">
+    <main class="flex-1 p-6 ml-0 lg:ml-64">
         <h1 class="text-2xl font-bold mb-6">Edit Honor</h1>
         <form action="{{ route('admin.honors.update', ['id' => $admin->id_admin, 'id_honor' => $honor->id_honor]) }}" method="POST" class="bg-white p-6 rounded-lg shadow">
             @csrf
@@ -43,7 +43,7 @@
                 <label class="block mb-1">Date Awarded</label>
                 <input type="date" name="date_awarded" value="{{ \Carbon\Carbon::parse($honor->date_awarded)->format('Y-m-d') }}" class="border rounded w-full px-3 py-2" required>
             </div>
-            <div class="flex justify-between">
+            <div class="flex justify-between relative z-50">
                 <button class="bg-[#00189D] text-white px-4 py-2 rounded">Update</button>
                 <a href="{{ route('admin.honors.index', ['id' => $admin->id_admin]) }}" class="text-blue-600 my-auto"><-Back to list</a>
             </div>

@@ -67,7 +67,7 @@ class MentorController extends Controller
         // Validasi
         $validator = Validator::make($request->all(), [
             'topic' => 'required|string|max:255',
-            'date' => 'required|date',
+            'date' => 'required|date|after:today',
             'start_time' => 'required|date_format:H:i',
             'end_time' => 'required|date_format:H:i|after:start_time',
             'price' => 'required|numeric|min:0',
@@ -86,7 +86,9 @@ class MentorController extends Controller
             'price' => $request->price,
             'status' => 'pending', // Default status
         ]);
-
+        // Update title dengan kode yang benar setelah dapat ID
+        $mentorship->topic = 'MNT#' . $mentorship->id_mentorship . '-' . $request->topic;
+        $mentorship->save();
         // Attach ke mentor
         $mentor->mentorship()->attach($mentorship->id_mentorship);
 
@@ -124,7 +126,7 @@ class MentorController extends Controller
         // Validasi
         $validator = Validator::make($request->all(), [
             'topic' => 'required|string|max:255',
-            'date' => 'required|date',
+            'date' => 'required|date|after:today',
             'start_time' => 'required|date_format:H:i',
             'end_time' => 'required|date_format:H:i|after:start_time',
             'price' => 'required|numeric|min:0',
@@ -133,10 +135,10 @@ class MentorController extends Controller
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput();
         }
-
+        $formattedTopic = 'MNT#' . $mentorship->id_mentorship . '-' . $request->topic;
         // Update mentorship
         $mentorship->update([
-            'topic' => $request->topic,
+            'topic' => $formattedTopic,
             'date' => $request->date,
             'start_time' => $request->start_time,
             'end_time' => $request->end_time,
@@ -177,6 +179,16 @@ class MentorController extends Controller
             'success' => true,
             'message' => 'Mentorship berhasil dihapus'
         ]);
+    }
+    public function showDetailMentorship($id, $id_mentorship)
+    {
+        // Verify the authenticated admin matches the requested profile
+        if (auth()->user()->mentor->id_mentor != $id) {
+            abort(403, 'Unauthorized access');
+        }
+        $mentor = Mentor::with('user')->where('id_user', auth()->user()->id_user)->first();
+        $mentorship = Mentorship::with(['mentor', 'student'])->findOrFail($id_mentorship);
+        return view('mentor.mentorship.detail', compact('mentorship', 'mentor'));
     }
     public function showClass($id)
     {
@@ -233,7 +245,7 @@ class MentorController extends Controller
             'full_name' => 'required|string|max:100',
             'expertise' => 'required|string',
             'bio' => 'required|string',
-            'phone' => 'required|string|max:20',
+            'phone' => 'required|string|max:20|regex:/^8[1-9][0-9]{6,11}$/',
             'img' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
@@ -272,7 +284,7 @@ class MentorController extends Controller
             'full_name' => 'required|string|max:100',
             'expertise' => 'required|string',
             'bio' => 'required|string',
-            'phone' => 'required|string|max:20',
+            'phone' => 'required|string|max:20|regex:/^8[1-9][0-9]{6,11}$/',
             'img' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
         

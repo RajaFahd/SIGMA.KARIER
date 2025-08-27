@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -18,19 +19,17 @@
   <div class="flex">
     @include('admin.template.sidebar')
 
-    <main class="flex-1 p-6 ml-64">
-      <div class="flex justify-between">
+    <main class="flex-1 pb-6 ml-0 lg:ml-64">
+      @include('admin.template.navbar')
+      <div class="flex justify-between px-6">
         <div class="mb-6">
           <h1 class="text-2xl font-bold text-[#081F5C]">Manage Mentorships</h1>
           <p class="text-sm text-gray-600">Overview & filter mentorship sessions</p>
         </div>
-        <div>
-          @include('admin.template.navbar')
-        </div>
       </div>
 
       <!-- Filters -->
-      <form method="GET" class="bg-white p-4 rounded-xl shadow mb-6 grid grid-cols-1 md:grid-cols-4 gap-4">
+      <form method="GET" class="bg-white p-4 rounded-xl shadow mb-6 grid grid-cols-1 md:grid-cols-4 gap-4 px-6 mx-6">
         <div>
           <label class="block text-xs font-semibold mb-1">Topic</label>
           <input type="text" name="topic" value="{{ request('topic') }}" placeholder="Search by topic" class="w-full border rounded-lg px-3 py-2 text-sm"/>
@@ -58,7 +57,7 @@
       </form>
 
       <!-- Mentorship Sessions -->
-      <div class="bg-white rounded-xl shadow overflow-hidden">
+      <div class="bg-white rounded-xl shadow overflow-hidden mx-6">
         <div class="overflow-x-auto">
           <table class="min-w-full divide-y divide-gray-200">
             <thead class="bg-gray-50">
@@ -103,7 +102,7 @@
                   </form>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                  <a href="#" class="text-[#00189D] hover:text-[#0a2c7c] mr-3">
+                  <a href="{{ route('admin.mentorships.show', ['id' => $admin->id_admin, 'id_mentorship' => $mentorship->id_mentorship]) }}" class="text-[#00189D] hover:text-[#0a2c7c] mr-3">
                     <i class="fas fa-eye"></i> View
                   </a>
                   <form action="{{ route('admin.mentorships.destroy', ['id' => $admin->id_admin, 'id_mentorship' => $mentorship->id_mentorship]) }}" method="POST" class="inline">

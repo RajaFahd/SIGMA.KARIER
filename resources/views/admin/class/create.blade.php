@@ -18,8 +18,8 @@
   <div class="flex">
     @include('admin.template.sidebar')
 
-    <main class="flex-1 p-6 ml-64">
-        <div class="container mx-auto px-4 py-8">
+    <main class="flex-1 pb-6 ml-0 lg:ml-64">
+        <div class="container mx-auto p-6">
             <div class="bg-white rounded-xl shadow p-6">
                 <h2 class="text-xl font-bold text-[#081F5C] mb-6">{{ isset($class) ? 'Edit' : 'Create' }} Class</h2>
 
@@ -29,13 +29,14 @@
                     @csrf
                     @if(isset($class)) @method('PUT') @endif
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-50">
                         <!-- Title -->
                         <div class="col-span-2">
                             <label class="block text-sm font-medium text-gray-700 mb-1">Title*</label>
                             <input type="text" name="title" value="{{ old('title', $class->title ?? '') }}" 
                                    class="w-full border rounded-lg px-3 py-2" required>
                             @error('title') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                            <p class="text-xs text-gray-500 mt-1">Title akan otomatis mengandung kode class</p>
                         </div>
 
                         <!-- Description -->
@@ -47,7 +48,7 @@
                         </div>
 
                         <!-- Price -->
-                        <div>
+                        <div class="col-span-2 md:col-span-1">
                             <label class="block text-sm font-medium text-gray-700 mb-1">Price*</label>
                             <input type="number" name="price" value="{{ old('price', $class->price ?? 0) }}" 
                                    class="w-full border rounded-lg px-3 py-2" required>
@@ -55,7 +56,7 @@
                         </div>
 
                         <!-- Image -->
-                        <div>
+                        <div class="col-span-2 md:col-span-1">
                             <label class="block text-sm font-medium text-gray-700 mb-1">Image</label>
                             <input type="file" name="image" class="w-full border rounded-lg px-3 py-2">
                             @error('image') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
@@ -67,7 +68,7 @@
                         </div>
                     </div>
 
-                    <div class="mt-8 flex justify-end gap-3">
+                    <div class="mt-8 flex justify-end gap-3 relative z-50">
                         <a href="{{ route('admin.classes.index', ['id' => $admin->id_admin]) }}" 
                            class="bg-gray-200 text-[#081F5C] px-4 py-2 rounded-lg">
                             Cancel

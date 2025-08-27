@@ -14,6 +14,7 @@ use App\Models\Payment;
 use App\Models\Honor;
 use App\Models\TransactionHistory;
 use App\Models\ClassModel;
+use App\Models\Homepage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -23,7 +24,16 @@ use Illuminate\Support\Facades\Log;
 
 class AdminController extends Controller
 {
-//ADMIN HOME
+//HOMEPAGE
+    public function indexHomepage()
+    {
+        $banners = Homepage::where('type', 'banner')->get();
+        $ratings = Homepage::where('type', 'rating')->get();
+        $mitras  = Homepage::where('type', 'logo_mitra')->get();
+        
+        return view('homepage', compact('banners', 'ratings', 'mitras'));
+    }
+//ADMIN HOME    
     public function showHome($id)
     {
         // Verify the authenticated admin matches the requested profile
@@ -36,10 +46,88 @@ class AdminController extends Controller
         $totalCompanies = Company::count();
         $totalJob = Job_listing::count();
         $totalMentorship = Mentorship::count();
+        $homepages = Homepage::all();
         
-        return view('admin.home', compact('admin', 'totalStudents', 'totalMentors', 'totalCompanies', 'totalJob', 'totalMentorship'));
+        return view('admin.home', compact('admin', 'totalStudents', 'totalMentors', 'totalCompanies', 'totalJob', 'totalMentorship', 'homepages'));
+    }
+//MANAGE BANNER
+    public function storeManageBanner(Request $request, $id)
+    {
+        if (Auth::user()->admin->id_admin != $id) {
+            abort(403, 'Unauthorized access');
+        }
+        $admin = Admin::with('user')->where('id_admin', $id)->where('id_user', auth()->id())->firstOrFail();
+        $request->validate([
+            'type' => 'required|in:banner,rating,logo_mitra',
+            'img' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048'
+        ]);
+
+        try {
+            $imagePath = $request->file('img')->store('homepage', 'public');
+            
+            Homepage::create([
+                'type' => $request->type,
+                'img' => $imagePath
+            ]);
+
+            return redirect()->route('admin.home', ['id' => $admin -> id_admin])->with('success', 'Added successfully!');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Failed to add banner: ' . $e->getMessage());
+        }
     }
 
+    public function updateManageBanner(Request $request, $id, $id_homepage)
+    {
+        if (Auth::user()->admin->id_admin != $id) {
+            abort(403, 'Unauthorized access');
+        }
+        $admin = Admin::with('user')->where('id_admin', $id)->where('id_user', auth()->id())->firstOrFail();
+        $request->validate([
+            'type' => 'required|in:banner,rating,logo_mitra',
+            'img' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
+        ]);
+
+        try {
+            $homepage = Homepage::findOrFail($id_homepage);
+            $data = ['type' => $request->type];
+
+            if ($request->hasFile('img')) {
+                // Delete old image
+                if ($homepage->img) {
+                    Storage::disk('public')->delete($homepage->img);
+                }
+                $data['img'] = $request->file('img')->store('homepage', 'public');
+            }
+
+            $homepage->update($data);
+
+            return redirect()->route('admin.home', ['id' => $admin -> id_admin])->with('success', 'Banner updated successfully!');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Failed to update banner: ' . $e->getMessage());
+        }
+    }
+
+    public function destroyManageBanner($id, $id_homepage)
+    {
+        if (Auth::user()->admin->id_admin != $id) {
+            abort(403, 'Unauthorized access');
+        }
+        $admin = Admin::with('user')->where('id_admin', $id)->where('id_user', auth()->id())->firstOrFail();
+        try {
+            $homepage = Homepage::findOrFail($id_homepage);
+            
+            // Delete image from storage
+            if ($homepage->img) {
+                Storage::disk('public')->delete($homepage->img);
+            }
+            
+            $homepage->delete();
+
+            return redirect()->route('admin.home', ['id' => $admin -> id_admin])->with('success', 'Banner deleted successfully!');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Failed to delete banner: ' . $e->getMessage());
+        }
+    }
 //MANAGE STUDENT
     public function indexManageStudent(Request $request, $id)
     {
@@ -175,10 +263,31 @@ class AdminController extends Controller
         if (Auth::user()->admin->id_admin != $id) {
             abort(403, 'Unauthorized access');
         }
-        $admin = Admin::with('user')->where('id_admin', $id)->where('id_user', auth()->id())->firstOrFail();
+
+        $admin = Admin::with('user')->where('id_admin', $id)
+            ->where('id_user', auth()->id())
+            ->firstOrFail();
+
         $mentor = Mentor::findOrFail($id_mentor);
+
+        // Ambil dulu semua mentorship yg terkait mentor ini
+        $mentorships = $mentor->mentorship()->get();
+
+        // Lepas pivot
+        $mentor->mentorship()->detach();
+
+        // Cek setiap mentorship
+        foreach ($mentorships as $mentorship) {
+            // Kalau mentorship ini sudah tidak punya mentor lain → hapus
+            if ($mentorship->mentor()->count() === 0) {
+                $mentorship->delete();
+            }
+        }
+
+        // Hapus mentor
         $mentor->delete();
-        return redirect()->back()->with('success', 'Mentor dihapus.');
+
+        return redirect()->back()->with('success', 'Mentor dan mentorship terkait berhasil dihapus.');
     }
 
 //MANAGE COMPANY
@@ -355,8 +464,47 @@ class AdminController extends Controller
             abort(403, 'Unauthorized access');
         }
         $admin = Admin::with('user')->where('id_admin', $id)->where('id_user', auth()->id())->firstOrFail();
-        $mentorship = Mentorship::with(['mentor.user', 'student.user', 'calendar'])->findOrFail($id_mentorship);
-        return view('admin.mentorship.show', compact('mentorship', 'admin'));
+        $mentorship = Mentorship::with(['mentor', 'student'])->findOrFail($id_mentorship);
+        // ambil semua transaction_histories yang punya payment
+        $histories = TransactionHistory::with(['student'])->get();
+        return view('admin.mentorship.show', compact('mentorship', 'admin', 'histories'));
+    }
+    public function storeOrUpdateStudent(Request $request, $id, $id_mentorship)
+    {
+        if (Auth::user()->admin->id_admin != $id) {
+            abort(403, 'Unauthorized access');
+        }
+
+        $admin = Admin::with('user')->where('id_admin', $id)->where('id_user', auth()->id())->firstOrFail();
+
+        $request->validate([
+            'id_history' => 'required|exists:transaction_histories,id_history',
+        ]);
+
+        $mentorship = Mentorship::findOrFail($id_mentorship);
+
+        // PERBAIKAN: Gunakan where + firstOrFail
+        $history = TransactionHistory::with(['student'])->where('status', 'paid')->where('id_history', $request->id_history)->firstOrFail();
+
+        // Langsung gunakan data student dari transaction history
+        if (!$history->id_student) {
+            return back()->with('error','Transaksi tidak memiliki student valid.');
+        }
+        // Cari student berdasarkan ID yang disimpan di history
+        $student = Student::find($history->id_student);
+        
+        if (!$student) {
+            return back()->with('error','Student tidak ditemukan.');
+        }
+        // hapus data lama di mentorship_student untuk mentorship ini
+        $mentorship->student()->detach();
+
+        // attach student dengan menyertakan id_history
+        $mentorship->student()->attach($history->student->id_student, [
+            'id_history' => $history->id_history // TAMBAHKAN INI
+        ]);
+
+        return back()->with('success', 'Student otomatis terhubung dari Payment & berhasil diperbarui.');
     }
 
     public function toggleStatusManageMentorship($id, $id_mentorship)
@@ -450,7 +598,9 @@ class AdminController extends Controller
         }
 
         $class->save();
-
+        // Update title dengan kode yang benar setelah dapat ID
+        $class->title = 'CLS#' . $class->id_class . '-' . str_replace('CLS#-', '', $validated['title']);
+        $class->save();
         return redirect()->route('admin.classes.index', compact('id'))
                         ->with('success', 'Class created successfully');
     }
@@ -484,7 +634,8 @@ class AdminController extends Controller
             'price' => 'required|numeric|min:0',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
         ]);
-
+        // Pastikan title tetap mengandung kode class yang benar
+        $validated['title'] = 'CLS#' . $class->id_class . '-' . str_replace('CLS#' . $class->id_class . '-', '', $validated['title']);
         $class->title = $validated['title'];
         $class->description = $validated['description'];
         $class->price = $validated['price'];
@@ -531,12 +682,16 @@ class AdminController extends Controller
             abort(403, 'Unauthorized access');
         }
 
-        $admin = Admin::with('user')->where('id_admin', $id)->where('id_user', auth()->id())->firstOrFail();
+        $admin = Admin::with('user')
+            ->where('id_admin', $id)
+            ->where('id_user', auth()->id())
+            ->firstOrFail();
 
+        // Payments untuk list + filter
         $payments = Payment::with(['student.user', 'student.cart.item'])
             ->when(request('student'), function($query) {
                 $query->whereHas('student.user', function($q) {
-                    $q->where('full_name', 'like', '%'.request('student').'%');
+                    $q->where('full_name', 'like', '%' . request('student') . '%');
                 });
             })
             ->when(request('payment_id'), function($query) {
@@ -545,12 +700,26 @@ class AdminController extends Controller
             ->when(request('status'), function($query) {
                 $query->where('status', request('status'));
             })
-            ->orderBy('payment_date', 'desc') // Ubah ini dari created_at ke payment_date
+            ->orderBy('payment_date', 'desc')
             ->paginate(10);
 
-        return view('admin.payment', compact('admin', 'payments'));
+        // Semua riwayat transaksi
+        $histories = TransactionHistory::with('student.user')->get();
+
+        return view('admin.payment', compact('admin', 'payments', 'histories'));
     }
 
+    public function destroyHistory($id, $id_history)
+    {
+        if (Auth::user()->admin->id_admin != $id) {
+            abort(403, 'Unauthorized access');
+        }
+
+        $history = TransactionHistory::findOrFail($id_history);
+        $history->delete();
+
+        return redirect()->back()->with('success', 'Riwayat transaksi berhasil dihapus.');
+    }
     public function updatePaymentStatus($id, $id_payment)
     {
         if (Auth::user()->admin->id_admin != $id) {
@@ -603,7 +772,6 @@ class AdminController extends Controller
         // Simpan ke transaction_histories
         TransactionHistory::create([
             'id_student'    => $payment->id_student,
-            'id_payment'    => $payment->id_payment,
             'name_item'     => $name_item,
             'total_payment' => $payment->amount,
             'methode'       => $payment->methode,
@@ -831,5 +999,37 @@ class AdminController extends Controller
 
         return redirect()->route('admin.cart.show', ['id' => auth()->user()->admin->id_admin])
             ->with('success', 'Item berhasil dihapus dari cart');
+    }
+    // AdminController.php
+    public function showAdmin($id)
+    {
+        // Authorization check
+        if (auth()->user()->admin->id_admin != $id) {
+            abort(403, 'Unauthorized access');
+        }
+        $admin = Admin::with('user')->where('id_admin', $id)->where('id_user', auth()->id())->firstOrFail();
+        $admins = Admin::paginate(10);
+
+        return view('admin.admin', compact('admin', 'admins'));
+    }
+
+    public function destroyAdmin($id, $id_admin)
+    {
+        // Authorization check
+        if (auth()->user()->admin->id_admin != $id) {
+            abort(403, 'Unauthorized access');
+        }
+        
+        // Prevent self-deletion
+        if ($id == $id_admin) {
+            return redirect()->route('admin.admin.show', ['id' => auth()->user()->admin->id_admin])
+                ->with('error', 'You cannot delete yourself');
+        }
+
+        $admin = Admin::findOrFail($id_admin);
+        $admin->delete();
+
+        return redirect()->route('admin.admin.show', ['id' => auth()->user()->admin->id_admin])
+            ->with('success', 'Admin deleted successfully');
     }
 }

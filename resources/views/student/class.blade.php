@@ -16,21 +16,21 @@
     <div class="flex">
         @include('student.template.sidebar')
         
-        <main class="flex-1 ml-64 p-6 bg-[#FEFCFF] min-h-screen">
+        <main class="flex-1 ml-0 lg:ml-64 pb-6 bg-[#FEFCFF] min-h-screen">
             @include('student.template.navbar')
 
             <!-- Alert Container -->
             <div id="alertContainer" class="fixed top-4 right-4 z-50 w-full max-w-xs"></div>
 
-            <h2 class="text-3xl font-bold text-[#002157] my-6">
+            <h2 class="text-3xl font-bold text-[#002157] my-6 px-6">
                 Available Classes
             </h2>
 
             <!-- Grid Card Class -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-6">
                 @forelse($classes as $class)
                     <div class="bg-white rounded-xl shadow-md p-4 flex flex-col">
-                        @if($class->first() && $class->first()->img)
+                        @if($class->img)
                             <img src="{{ $class->img ? asset('storage/' . $class->img) : 'https://via.placeholder.com/250x150' }}" alt="Class Image" class="w-full h-48 object-cover rounded-lg mb-3">
                         @else
                             <div class="text-6xl bg-gray-200 flex items-center justify-center w-full h-48 object-cover rounded-lg mb-3">
@@ -42,7 +42,7 @@
                         <p class="text-sm text-gray-600 flex-1">
                             {{ Str::limit($class->description, 100) }}
                         </p>
-
+                        <a href="{{ route('students.showDetailClass', ['id' => $student->id_student, 'id_class' => $class->id_class]) }}" class="text-blue-600 text-sm underline">Detail</a>
                         <div class="mt-4">
                             <p class="text-sm text-gray-600">
                                 <i class="fas fa-money-bill-wave mr-2"></i>
