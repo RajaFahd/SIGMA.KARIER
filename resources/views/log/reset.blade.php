@@ -59,7 +59,7 @@
             <p id="ruleLength" class="text-red-500">❌ Minimal 8 karakter</p>
             <p id="ruleUpper" class="text-red-500">❌ Minimal 1 huruf besar (A-Z)</p>
             <p id="ruleLower" class="text-red-500">❌ Minimal 1 huruf kecil (a-z)</p>
-            <p id="ruleSpecial" class="text-red-500">❌ Minimal 1 karakter khusus (!@#$%^&*)</p>
+            <p id="ruleSpecial" class="text-red-500">❌ Minimal 1 karakter khusus</p>
           </div>
         </div>
 
