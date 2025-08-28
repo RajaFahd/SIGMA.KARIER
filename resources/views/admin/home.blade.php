@@ -8,12 +8,13 @@
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="{{ asset('logo/logo_s.png') }}" type="image/png">
     <style>
         body {
             font-family: 'Poppins', sans-serif;
         }
     </style>
-    <title>SIGMA - Admin Dashboard</title>
+    <title>SIGMA-Admin</title>
 </head>
 <body class="bg-[#FEFCFF]">
     <div class="flex">

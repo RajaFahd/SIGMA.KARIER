@@ -25,7 +25,7 @@ Route::post('/signin', [UserController::class, 'createSignIn']);
 
 //KHUSUS ADMIN
 Route::get('/signup/private/kodenuklirkhususdeveloper193^_+_99w8eq87dhkcnhovdwd', [UserController::class, 'showSignUpPrivate'])->name('signupPrivate');
-Route::post('/signup/private', [UserController::class, 'createSignUpPrivate']);
+Route::post('/signup/private/admin', [UserController::class, 'createSignUpPrivate']);
 
 //SELAIN ADMIN
 Route::get('/signup', [UserController::class, 'showSignUp'])->name('signup');

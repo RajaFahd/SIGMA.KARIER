@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="icon" href="{{ asset('logo/logo_s.png') }}" type="image/png">
   <style>
     body { font-family: 'Poppins', sans-serif; }
   </style>
@@ -120,47 +121,47 @@
         <!-- FAQ Item -->
         <div class="border-b pb-4">
           <button onclick="toggleFaq(1)" class="flex justify-between items-center w-full text-left">
-            <p class="text-sm sm:text-base font-bold">Apa itu Sigma?</p>
+            <p class="text-sm sm:text-base font-bold">Apa itu SIGMA?</p>
             <span id="icon-1">▼</span>
           </button>
           <div id="answer-1" class="mt-2 text-sm sm:text-base hidden">
-            SIGMA adalah platform yang menghubungkan mahasiswa dan mentor profesional dalam program magang dan mentoring.
+            SIGMA (Sistem Layanan Magang dan Mentoring Andalan) adalah platform digital yang membantu mahasiswa dan fresh graduate dalam mencari peluang magang dan mempersiapkan diri untuk dunia kerja. Kami tidak hanya menyediakan lowongan magang, tapi juga bimbingan karier dan pelatihan lengkap.
           </div>
         </div>
         <div class="border-b pb-4">
           <button onclick="toggleFaq(2)" class="flex justify-between items-center w-full text-left">
-            <p class="text-sm sm:text-base font-bold">Apa itu Sigma?</p>
+            <p class="text-sm sm:text-base font-bold">Apakah layanan SIGMA berbayar?</p>
             <span id="icon-2">▼</span>
           </button>
           <div id="answer-2" class="mt-2 text-sm sm:text-base hidden">
-            SIGMA adalah platform yang menghubungkan mahasiswa dan mentor profesional dalam program magang dan mentoring.
+            Informasi lowongan magang dapat diakses secara gratis. Namun, untuk beberapa sesi class dan mentoring dengan mentor profesional, kami menyediakan pilihan layanan berbayar yang dirancang untuk memberikan nilai tambah maksimal bagi pengguna namun dengan harga pas di kantong mahasiswa.
           </div>
         </div>
         <div class="border-b pb-4">
           <button onclick="toggleFaq(3)" class="flex justify-between items-center w-full text-left">
-            <p class="text-sm sm:text-base font-bold">Apa itu Sigma?</p>
+            <p class="text-sm sm:text-base font-bold"> Apa bedanya SIGMA dengan Platform lainnya?</p>
             <span id="icon-3">▼</span>
           </button>
           <div id="answer-3" class="mt-2 text-sm sm:text-base hidden">
-            SIGMA adalah platform yang menghubungkan mahasiswa dan mentor profesional dalam program magang dan mentoring.
+            Fokus utama kami adalah pada pengembangan karier mahasiswa. Kami menyediakan layanan informasi magang dan menyediakan mentoring dengan profesional dan berbagai pelatihan khusus yang disesuaikan dengan kebutuhan mahasiswa. Ini membuat kami berbeda dari platform umum yang lebih berfokus pada lowongan kerja.
           </div>
         </div>
         <div class="border-b pb-4">
           <button onclick="toggleFaq(4)" class="flex justify-between items-center w-full text-left">
-            <p class="text-sm sm:text-base font-bold">Apa itu Sigma?</p>
+            <p class="text-sm sm:text-base font-bold">Apakah SIGMA terbuka untuk Mahasiswa di seluruh Indonesia?</p>
             <span id="icon-4">▼</span>
           </button>
           <div id="answer-4" class="mt-2 text-sm sm:text-base hidden">
-            SIGMA adalah platform yang menghubungkan mahasiswa dan mentor profesional dalam program magang dan mentoring.
+            SIGMA terbuka untuk mahasiswa dari berbagai jurusan dan fresh graduate yang ingin memulai karier atau mencari pengalaman magang di seluruh Indonesia
           </div>
         </div>
         <div class="border-b pb-4">
           <button onclick="toggleFaq(5)" class="flex justify-between items-center w-full text-left">
-            <p class="text-sm sm:text-base font-bold">Apa itu Sigma?</p>
+            <p class="text-sm sm:text-base font-bold">Apakah semua mentor di SIGMA terverifikasi?</p>
             <span id="icon-5">▼</span>
           </button>
           <div id="answer-5" class="mt-2 text-sm sm:text-base hidden">
-            SIGMA adalah platform yang menghubungkan mahasiswa dan mentor profesional dalam program magang dan mentoring.
+            Ya, semua mentor di SIGMA adalah profesional yang telah memiliki pengalaman kerja yang kuat dan memiliki pengalaman luas di bidangnya masing-masing dan berkomitmen untuk membimbing para mahasiswa.
           </div>
         </div>
         <!-- Tambahin FAQ lainnya sama kaya sebelumnya -->

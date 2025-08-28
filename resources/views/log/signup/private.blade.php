@@ -7,6 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="{{ asset('logo/logo_s.png') }}" type="image/png">
   <style>
     body {
       font-family: 'Poppins', sans-serif;
@@ -26,7 +27,7 @@
     <section class="min-h-screen flex items-center justify-center pb-24 px-4 text-[#081F5C]">
       <div class="max-w-md w-full bg-[#FEFCFF] rounded-2xl shadow-lg p-8">
         <h1 class="text-3xl font-bold mb-6 text-center">Sign Up to Admin SIGMA</h1>
-        <form method="POST" action="private" onsubmit="return validateForm()">
+        <form method="POST" action="admin" onsubmit="return validateForm()">
           @csrf
           <div class="mb-4">
             <label for="full_name" class="block text-sm font-medium mb-1">Full Name</label>
