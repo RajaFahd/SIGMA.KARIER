@@ -11,6 +11,7 @@ use App\Models\Connection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Storage;
 
 class CompanyController extends Controller
 {
@@ -245,7 +246,7 @@ class CompanyController extends Controller
             'address' => 'required|string',
             'website' => 'required|string|max:150',
             'phone' => 'required|string|max:20|regex:/^8[1-9][0-9]{6,11}$/',
-            'img' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'img' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
 
         $imgPath = $request->hasFile('img')  ? $request->file('img')->store('profile_images', 'public') : null;
@@ -287,7 +288,7 @@ class CompanyController extends Controller
             'address' => 'required|string',
             'website' => 'required|string|max:150',
             'phone' => 'required|string|max:20|regex:/^8[1-9][0-9]{6,11}$/',
-            'img' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'img' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
         
         $company = Company::with('user')->where('id_user', auth()->user()->id_user)->first();

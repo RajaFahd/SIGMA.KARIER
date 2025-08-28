@@ -27,11 +27,65 @@ class AdminController extends Controller
 //HOMEPAGE
     public function indexHomepage()
     {
+        // Kalau masih ada session login
+        if (Auth::check()) {
+            $user = Auth::user();      
+            return $this->redirectByRole($user);
+        }
         $banners = Homepage::where('type', 'banner')->get();
         $ratings = Homepage::where('type', 'rating')->get();
         $mitras  = Homepage::where('type', 'logo_mitra')->get();
         
         return view('homepage', compact('banners', 'ratings', 'mitras'));
+    }
+    private function redirectByRole($user)
+    {
+        switch ($user->role) {
+            case 'student':
+                $student = Student::where('id_user', $user->id_user)->first();
+                if (!$student) {
+                    return redirect()->route('students.createProfile', ['id' => $user->id_user]);
+                }
+                return redirect()->route('students.showHome', ['id' => $student->id_student]);
+            
+            case 'mentor':
+                $mentor = Mentor::where('id_user', $user->id_user)->first();
+                if (!$mentor) {
+                    return redirect()->route('mentors.createProfile', ['id' => $user->id_user]);
+                }
+                if ($mentor->status === 'pending') {
+                    Auth::logout();
+                    return redirect('/signin')->withErrors([
+                        'email' => 'Akun Anda non-aktif, harap segera hubungi admin untuk konfirmasi.'
+                    ]);
+                }
+                return redirect()->route('mentors.showHome', ['id' => $mentor->id_mentor]);
+            
+            case 'company':
+                $company = Company::where('id_user', $user->id_user)->first();
+                if (!$company) {
+                    return redirect()->route('companies.createProfile', ['id' => $user->id_user]);
+                }
+                if ($company->status === 'pending') {
+                    Auth::logout();
+                    return redirect('/signin')->withErrors([
+                        'email' => 'Akun Anda non-aktif, harap segera hubungi admin untuk konfirmasi.'
+                    ]);
+                }
+                return redirect()->route('companies.showHome', ['id' => $company->id_company]);
+            
+            case 'admin':
+                $admin = Admin::where('id_user', $user->id_user)->first();
+                if (!$admin) {
+                    Auth::logout();
+                    return redirect('/signin')->withErrors(['email' => 'Anda bukan admin']);
+                }
+                return redirect()->route('admin.home', ['id' => $admin->id_admin]);
+            
+            default:
+                Auth::logout();
+                return redirect('/signin')->withErrors(['email' => 'Role tidak dikenali.']);
+        }
     }
 //ADMIN HOME    
     public function showHome($id)

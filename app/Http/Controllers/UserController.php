@@ -38,6 +38,13 @@ class UserController extends Controller
 
     public function createSignIn(Request $request)
     {
+        // Jika user sudah login, jangan coba Auth::attempt() lagi
+        if (Auth::check()) {
+            $user = Auth::user();
+        
+            return $this->redirectByRole($user);
+        }
+    
         $credentials = $request->only('email', 'password');
     
         // Validasi input
@@ -59,64 +66,63 @@ class UserController extends Controller
                 return redirect('/signin')->withErrors(['email' => 'Akun tidak aktif.']);
             }
         
-            // Redirect sesuai role
-            switch ($user->role) {
-                case 'student':
-                    $student = Student::where('id_user', $user->id_user)->first();
-                
-                    if (!$student) {
-                        // Belum ada profil student, arahkan ke form create
-                        return redirect()->route('students.createProfile', ['id' => $user->id_user]);
-                    }
-                
-                    // Sudah ada profil student, arahkan ke home
-                    return redirect()->route('students.showHome', ['id' => $student->id_student]);
-                case 'mentor':
-                    $mentor = Mentor::where('id_user', $user->id_user)->first();
-                
-                    if (!$mentor) {
-                        // Belum ada profil student, arahkan ke form create
-                        return redirect()->route('mentors.createProfile', ['id' => $user->id_user]);
-                    }
-                    // Cek status mentor
-                    if ($mentor->status === 'pending') {
-                        Auth::logout();
-                        return redirect('/signin')->withErrors([
-                            'email' => 'Akun Anda non-aktif, harap segera hubungi admin untuk konfirmasi.'
-                        ]);
-                    }
-                    // Sudah ada profil student, arahkan ke home
-                    return redirect()->route('mentors.showHome', ['id' => $mentor->id_mentor]);
-                case 'company':
-                    $company = Company::where('id_user', $user->id_user)->first();
-                
-                    if (!$company) {
-                        // Belum ada profil student, arahkan ke form create
-                        return redirect()->route('companies.createProfile', ['id' => $user->id_user]);
-                    }
-                    // Cek status company
-                    if ($company->status === 'pending') {
-                        Auth::logout();
-                        return redirect('/signin')->withErrors([
-                            'email' => 'Akun Anda non-aktif, harap segera hubungi admin untuk konfirmasi.'
-                        ]);
-                    }
-                    // Sudah ada profil student, arahkan ke home
-                    return redirect()->route('companies.showHome', ['id' => $company->id_company]);
-                case 'admin':
-                    $admin = Admin::where('id_user', $user->id_user)->first();
-                    if (!$admin) {
-                        return redirect('/signin')->withErrors(['email' => 'Anda bukan admin']);
-                    }      
-                    return redirect()->route('admin.home', ['id' => $admin->id_admin]);
-                    // return redirect('/admin/home');
-                default:
-                    Auth::logout();
-                    return redirect('/signin')->withErrors(['email' => 'Role tidak dikenali.']);
-            }
+            return $this->redirectByRole($user);
         }
     
         return redirect('/signin')->withErrors(['email' => 'Email atau password salah.']);
+    }
+    
+    /**
+     * Redirect sesuai role user
+     */
+    private function redirectByRole($user)
+    {
+        switch ($user->role) {
+            case 'student':
+                $student = Student::where('id_user', $user->id_user)->first();
+                if (!$student) {
+                    return redirect()->route('students.createProfile', ['id' => $user->id_user]);
+                }
+                return redirect()->route('students.showHome', ['id' => $student->id_student]);
+            
+            case 'mentor':
+                $mentor = Mentor::where('id_user', $user->id_user)->first();
+                if (!$mentor) {
+                    return redirect()->route('mentors.createProfile', ['id' => $user->id_user]);
+                }
+                if ($mentor->status === 'pending') {
+                    Auth::logout();
+                    return redirect('/signin')->withErrors([
+                        'email' => 'Akun Anda non-aktif, harap segera hubungi admin untuk konfirmasi.'
+                    ]);
+                }
+                return redirect()->route('mentors.showHome', ['id' => $mentor->id_mentor]);
+            
+            case 'company':
+                $company = Company::where('id_user', $user->id_user)->first();
+                if (!$company) {
+                    return redirect()->route('companies.createProfile', ['id' => $user->id_user]);
+                }
+                if ($company->status === 'pending') {
+                    Auth::logout();
+                    return redirect('/signin')->withErrors([
+                        'email' => 'Akun Anda non-aktif, harap segera hubungi admin untuk konfirmasi.'
+                    ]);
+                }
+                return redirect()->route('companies.showHome', ['id' => $company->id_company]);
+            
+            case 'admin':
+                $admin = Admin::where('id_user', $user->id_user)->first();
+                if (!$admin) {
+                    Auth::logout();
+                    return redirect('/signin')->withErrors(['email' => 'Anda bukan admin']);
+                }
+                return redirect()->route('admin.home', ['id' => $admin->id_admin]);
+            
+            default:
+                Auth::logout();
+                return redirect('/signin')->withErrors(['email' => 'Role tidak dikenali.']);
+        }
     }
 
     public function createSignUpPrivate(Request $request)

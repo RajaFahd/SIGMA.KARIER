@@ -552,7 +552,7 @@ class StudentController extends Controller
             'gender' => 'required|in:male,female',
             'cv' => 'nullable|file|mimes:pdf,doc,docx',
             'portfolio' => 'nullable|file|mimes:pdf,doc,docx',
-            'img' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'img' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
 
         $cvPath = $request->hasFile('cv') ? $request->file('cv')->store('cvs', 'public') : null;
@@ -619,7 +619,7 @@ class StudentController extends Controller
             'gender' => 'required|in:male,female',
             'cv' => 'nullable|file|mimes:pdf,doc,docx',
             'portfolio' => 'nullable|file|mimes:pdf,doc,docx',
-            'img' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'img' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
         
         $student = Student::findOrFail($id);
