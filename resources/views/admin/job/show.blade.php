@@ -36,7 +36,7 @@
               </div>
           </div>
           
-          <div class="bg-white rounded-xl shadow-md p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-xl shadow-md p-6 grid grid-cols-1 md:grid-cols-2 gap-6 relative z-50">
               <div class="space-y-2 text-sm">
                   <p><strong>Title:</strong> {{ $job->title }}</p>
                   <p><strong>Company:</strong> {{ $job->company->name ?? '-' }}</p>
@@ -58,7 +58,7 @@
               <div class="space-y-4 text-sm">
                   <div>
                       <h2 class="font-semibold text-[#081F5C] mb-2">Description</h2>
-                      <p class="text-gray-800 whitespace-pre-line">{{ $job->desc }}</p>
+                      <p class="text-gray-800 whitespace-pre-line">{!! $job->desc !!}</p>
                   </div>
           
                   <div>

@@ -71,7 +71,12 @@ class StudentController extends Controller
 
         $job = Job_listing::with(['company'])->findOrFail($id_job);
         $student = Student::with('user')->where('id_user', auth()->user()->id_user)->first();
-        
+        // regex ubah URL jadi link <a>
+        $job->desc = preg_replace(
+            '/(https?:\/\/[^\s]+)/',
+            '<a href="$1" target="_blank" class="text-blue-600 underline">Visit Vacancies</a>',
+            e($job->desc) // escape dulu biar aman
+        );
         // Check if student has already applied
         $hasApplied = Job_application::where('id_student', $student->id_student)
             ->where('id_job', $id_job)

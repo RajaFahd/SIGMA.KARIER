@@ -458,6 +458,12 @@ class AdminController extends Controller
         }
         $admin = Admin::with('user')->where('id_admin', $id)->where('id_user', auth()->id())->firstOrFail();
         $job = Job_listing::with('company')->findOrFail($id_job);
+        // regex ubah URL jadi link <a>
+        $job->desc = preg_replace(
+            '/(https?:\/\/[^\s]+)/',
+            '<a href="$1" target="_blank" class="text-blue-600 underline">Visit Vacancies</a>',
+            e($job->desc) // escape dulu biar aman
+        );
         return view('admin.job.show', compact('job', 'admin'));
     }
 

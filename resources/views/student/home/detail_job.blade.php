@@ -192,7 +192,7 @@
                 <div>
                     <h2 class="text-lg lg:text-xl font-semibold mb-2 text-[#081F5C]">Description</h2>
                     <p class="text-gray-800 whitespace-pre-line leading-relaxed text-sm lg:text-base">
-                        {{ $job->desc }}
+                        {!! $job->desc !!}
                     </p>
                 </div>
                 <div>
