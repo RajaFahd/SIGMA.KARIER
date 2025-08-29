@@ -30,8 +30,8 @@ class StudentController extends Controller
     
         $student = Student::with('user')->where('id_user', auth()->user()->id_user)->first();
     
-        $job_listings = Job_listing::with('company')->where('status', 'verified');
-    
+        $job_listings = Job_listing::with('company')->where('status', 'verified')->paginate(9);
+
         // Search by title or description
         if ($request->filled('search')) {
             $job_listings->where(function ($query) use ($request) {
@@ -188,7 +188,7 @@ class StudentController extends Controller
             return $query->where('name', 'like', '%'.$search.'%')
                        ->orWhere('industry', 'like', '%'.$search.'%')
                        ->orWhere('address', 'like', '%'.$search.'%');
-        })->get();
+        })->paginate(9);
     
         return view('student.connection', compact('student', 'companies'));
     }

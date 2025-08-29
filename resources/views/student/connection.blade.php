@@ -107,6 +107,10 @@
                     </div>
                 @endforeach
             </section>
+            <!-- Pagination -->
+            <div class="mt-6">
+              {{ $companies->withQueryString()->links() }}
+            </div>
         </main>
     </div>
 

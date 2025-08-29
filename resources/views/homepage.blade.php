@@ -125,7 +125,7 @@
             <span id="icon-1">▼</span>
           </button>
           <div id="answer-1" class="mt-2 text-sm sm:text-base hidden">
-            SIGMA (Sistem Layanan Magang dan Mentoring Andalan) adalah platform digital yang membantu mahasiswa dan fresh graduate dalam mencari peluang magang dan mempersiapkan diri untuk dunia kerja. Kami tidak hanya menyediakan lowongan magang, tapi juga bimbingan karier dan pelatihan lengkap.
+            SIGMA (Sistem Layanan Magang dan Mentoring Andalan) merupakan platform digital yang  didukung oleh Kementrian Pendidikan Sains dan Teknologi melalui Program Kreativitas Mahasiswa (PKM) Tahun 2025. Dengan Tujuan membantu mahasiswa dan fresh graduate lebih mudah mencari peluang magang dan mempersiapkan diri untuk dunia kerja. Kami tidak hanya menyediakan lowongan magang, tetapi juga terdapat bimbingan karier dan pelatihan lengkap.
           </div>
         </div>
         <div class="border-b pb-4">

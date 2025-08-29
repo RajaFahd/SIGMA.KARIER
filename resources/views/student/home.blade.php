@@ -124,6 +124,10 @@
                 </div>
                 @endforeach
             </section>
+            <!-- Pagination -->
+            <div class="mt-6">
+              {{ $job_listings->withQueryString()->links() }}
+            </div>
         </main>
     </div>
     <script>
