@@ -30,7 +30,7 @@ class StudentController extends Controller
     
         $student = Student::with('user')->where('id_user', auth()->user()->id_user)->first();
     
-        $job_listings = Job_listing::with('company')->where('status', 'verified')->paginate(9);
+        $job_listings = Job_listing::with('company')->where('status', 'verified');
 
         // Search by title or description
         if ($request->filled('search')) {
@@ -58,7 +58,7 @@ class StudentController extends Controller
             });
         }
     
-        $job_listings = $job_listings->get();
+        $job_listings = $job_listings->paginate(9);
     
         return view('student.home', compact('student', 'job_listings'));
     }
