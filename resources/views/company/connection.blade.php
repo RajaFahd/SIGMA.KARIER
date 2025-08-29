@@ -84,15 +84,6 @@
                             <span class="inline-block text-xs bg-[#081F5C] text-white px-3 py-1 rounded-full mb-2">
                                 {{ $student->university }}
                             </span>
-                            
-                            @if($student->field->pluck('skill')->filter()->isNotEmpty())
-                                <div class="mt-2">
-                                    <span class="text-sm font-semibold">Skills: </span>
-                                    <span class="text-sm text-gray-600">
-                                        {{ $student->field->pluck('skill')->filter()->implode(', ') }}
-                                    </span>
-                                </div>
-                            @endif
 
                             @if($student->field && $student->field->isNotEmpty())
                                 <div class="mt-2">
@@ -102,10 +93,6 @@
                                     </span>
                                 </div>
                             @endif
-
-                            <p class="text-sm text-gray-600 mb-2 line-clamp-2">
-                                {{ $student->desc }}
-                            </p>
 
                             <div class="flex items-center text-sm text-[#081F5C] mb-2 gap-1">
                                 <i class="fa-solid fa-location-dot"></i>
