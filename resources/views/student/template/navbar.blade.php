@@ -25,7 +25,7 @@
 
     <div class="flex items-center gap-4 relative">
         <button @click="open = !open" class="focus:outline-none">
-            @if($student->first() && $student->first()->img)
+            @if($student && $student->img)
                 <img src="{{ $imgPath }}" alt="Foto {{ $fullName }}" class="w-8 h-8 lg:w-12 lg:h-12 rounded-full object-cover">
             @else
                 <div class="w-8 h-8 lg:w-12 lg:h-12 rounded-full bg-gray-200 flex items-center justify-center">
