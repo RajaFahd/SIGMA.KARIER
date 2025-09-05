@@ -135,6 +135,10 @@
                     </div>
                 @endforelse
             </section>
+            <!-- Pagination -->
+            <div class="m-6">
+              {{ $students->withQueryString()->links() }}
+            </div>
         </main>
     </div>
 

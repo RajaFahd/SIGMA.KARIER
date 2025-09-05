@@ -131,7 +131,7 @@
                 @endforeach
             </section>
             <!-- Pagination -->
-            <div class="mt-6">
+            <div class="m-6">
               {{ $job_listings->withQueryString()->links() }}
             </div>
         </main>
