@@ -96,7 +96,7 @@
   </section>
 
   <!-- TESTIMONI -->
-  <section data-aos="fade-up" data-aos-duration="2000" class="w-full sm:px-8 lg:px-16 py-12">
+  <section data-aos="fade-up" data-aos-duration="2000" class="w-full sm:px-8 lg:px-16 py-12 px-4">
     <div class="text-center mb-8">
       <h1 class="text-2xl sm:text-3xl font-medium">
         Apa Kata Mereka Tentang <span class="font-bold">SIGMA?</span>
@@ -104,7 +104,7 @@
     </div>
     <div class="flex flex-wrap gap-4 justify-center items-center">
       @forelse($ratings as $rating)
-        <img src="{{ asset('storage/'.$rating->img) }}" alt="Rating" class="w-96 h-52 rounded-xl object-cover">
+        <img src="{{ asset('storage/'.$rating->img) }}" alt="Rating" class="w-full md:w-3/4 lg:w-1/2 rounded-xl object-cover">
       @empty
         <div class="w-96 h-52 bg-gray-200 flex items-center justify-center text-gray-600 font-bold rounded-xl">
           Empty
