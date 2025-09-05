@@ -227,8 +227,8 @@
             @else
                 @php
                     // ambil link pertama dari desc
-                    preg_match('/(https?:\/\/[^\s]+)/', $job->desc, $matches);
-                    $applyLink = $matches[0] ?? '#';
+                    preg_match('/(https?:\/\/[^\s"<>]+)/', $job->desc, $matches);
+                    $applyLink = isset($matches[0]) ? rtrim($matches[0], '"') : '#';
                 @endphp
                 <a href="{{ $applyLink }}" target="_blank"
                    class="bg-[#081F5C] hover:bg-[#0a2a85] text-white px-6 py-3 rounded-lg text-sm font-medium flex items-center justify-center w-full text-center">
