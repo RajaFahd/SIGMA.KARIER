@@ -39,8 +39,8 @@
     <!-- Profile Info -->
     <div class="w-full md:w-1/4 text-center text-[#081F5C]">
         <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-gray-200 flex justify-center items-center mx-auto">
-            @if($student->first() && $student->first()->img)
-                <img src="{{ asset('storage/' . ($student->img ?? 'default.jpg')) }}" 
+            @if($student && $student->img)
+                <img src="{{ asset('storage/' . ($student->img ?? null)) }}" 
                      alt="Foto {{ $student->full_name }}" 
                      class="rounded-full w-24 h-24 sm:w-28 sm:h-28 mx-auto object-cover">
             @else

@@ -58,7 +58,14 @@ class StudentController extends Controller
             });
         }
     
-        $job_listings = $job_listings->paginate(9);
+        $job_listings = $job_listings
+            ->orderByRaw("CASE 
+                            WHEN status = 'verified' THEN 1 
+                            WHEN status = 'pending' THEN 2 
+                            ELSE 3 
+                          END")
+            ->orderBy('created_at', 'desc')
+            ->paginate(9);
     
         return view('student.home', compact('student', 'job_listings'));
     }

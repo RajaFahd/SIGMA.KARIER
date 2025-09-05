@@ -86,7 +86,7 @@
             </form>
             <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-6">
                 @foreach ($job_listings as $job)
-                <div class="bg-[#FEFCFF] rounded-2xl shadow-md p-6 flex flex-col h-full">
+                <div class="relative bg-[#FEFCFF] rounded-2xl shadow-md p-6 flex flex-col h-full">
                     <!-- Div 1 - Always at the top -->
                     <div class="mb-4">
                         <div class="items-center gap-3 mb-2">
@@ -101,7 +101,6 @@
                         </div>
                         <p class="text-3xl text-[#081F5C] font-bold mb-2">{{ $job->title }}</p>
                     </div>
-                
                     <!-- Div 2 - Always at the bottom -->
                     <div class="mt-auto">
                         <p class="text-sm text-[#081F5C] gap-2 flex items-center">
@@ -116,11 +115,18 @@
                         <p class="text-sm text-[#081F5C] mb-3">
                             Deadline: <strong class="text-red-500">{{ \Carbon\Carbon::parse($job->deadline)->format('d F Y') }}</strong>
                         </p>
-                        <a href="{{ route('students.showJobDetail', ['id' => auth()->user()->student->id_student, 'id_job' => $job->id_job]) }}" 
-                           class="inline-block bg-[#081F5C] text-[#FEFCFF] text-sm px-4 py-2 rounded-lg hover:bg-[#0a2a85] transition-colors">
-                            More Information →
-                        </a>
+                        <div class="flex justify-between">
+                            <a href="{{ route('students.showJobDetail', ['id' => auth()->user()->student->id_student, 'id_job' => $job->id_job]) }}" 
+                               class="inline-block bg-[#081F5C] text-[#FEFCFF] text-sm px-4 py-2 rounded-lg hover:bg-[#0a2a85] transition-colors">
+                                More Information →
+                            </a>
+                        </div>
                     </div>
+                    @if($job->status == 'verified')
+                        <span class="absolute top-8 right-0 bg-green-400 text-white text-xs font-medium px-3 py-1 rounded-s-full shadow">
+                            Mitra
+                        </span>
+                    @endif
                 </div>
                 @endforeach
             </section>

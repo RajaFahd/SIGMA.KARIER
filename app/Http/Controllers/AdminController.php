@@ -446,7 +446,14 @@ class AdminController extends Controller
             }
         });
 
-        $jobs = $q->orderBy('created_at', 'desc')->paginate(9);
+        $jobs = $q
+            ->orderByRaw("CASE 
+                            WHEN status = 'verified' THEN 1 
+                            WHEN status = 'pending' THEN 2 
+                            ELSE 3 
+                          END")
+            ->orderBy('created_at', 'desc')
+            ->paginate(9);
         return view('admin.job', compact('jobs', 'admin'));
     }
 

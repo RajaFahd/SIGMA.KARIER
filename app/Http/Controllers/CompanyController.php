@@ -42,7 +42,7 @@ class CompanyController extends Controller
                                ->orWhere('position', 'like', '%'.$search.'%');
                          });
         })
-        ->get();
+        ->paginate(9);
 
         return view('company.connection', compact('company', 'students', 'search'));
     }

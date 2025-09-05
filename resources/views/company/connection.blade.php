@@ -69,10 +69,10 @@
                         <div>
                             <div class="flex justify-start gap-4">
                                 <div class="h-16 w-16 rounded-full overflow-hidden mb-4">
-                                    @if($student->first() && $student->first()->img)
+                                    @if($student && $student->img)
                                         <img src="{{ asset('storage/' . ($student->img ?? 'default.jpg')) }}" alt="Foto {{ $student->full_name }}" class="h-full w-full object-cover">
                                     @else
-                                        <div class="text-4xl h-full w-full object-cover rounded-full bg-gray-200 flex items-center justify-center">
+                                        <div class="text-2xl h-full w-full object-cover rounded-full bg-gray-200 flex items-center justify-center">
                                             <i class="fas fa-user text-gray-500"></i>
                                         </div>
                                     @endif
