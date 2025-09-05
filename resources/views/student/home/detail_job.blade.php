@@ -206,22 +206,34 @@
 
         {{-- Apply Button Section --}}
         <div class="mt-6 px-0">
-            @if($hasApplied)
-                <div class="space-y-3 bg-blue-50 p-4 rounded-lg">
-                    <button disabled class="bg-gray-400 text-white px-6 py-3 rounded-lg text-sm font-medium cursor-not-allowed w-full flex items-center justify-center">
-                        <i class="fas fa-check-circle mr-2"></i> Sudah Apply
-                    </button>
-                    <p class="text-sm text-gray-600 text-center">
-                        Anda sudah mengajukan lamaran untuk pekerjaan ini pada {{ $applicationDate->format('d M Y H:i') }}
-                    </p>
-                </div>
+            @if($job->status == 'verified')
+                @if($hasApplied)
+                    <div class="space-y-3 bg-blue-50 p-4 rounded-lg">
+                        <button disabled class="bg-gray-400 text-white px-6 py-3 rounded-lg text-sm font-medium cursor-not-allowed w-full flex items-center justify-center">
+                            <i class="fas fa-check-circle mr-2"></i> Sudah Apply
+                        </button>
+                        <p class="text-sm text-gray-600 text-center">
+                            Anda sudah mengajukan lamaran untuk pekerjaan ini pada {{ $applicationDate->format('d M Y H:i') }}
+                        </p>
+                    </div>
+                @else
+                    <form action="{{ route('students.applyJob', ['id' => auth()->user()->student->id_student, 'id_job' => $job->id_job]) }}" method="POST">
+                        @csrf
+                        <button type="submit" class="bg-[#081F5C] hover:bg-[#0a2a85] text-white px-6 py-3 rounded-lg text-sm font-medium flex items-center justify-center w-full">
+                            <i class="fas fa-paper-plane mr-2"></i> Apply Sekarang
+                        </button>
+                    </form>
+                @endif
             @else
-                <form action="{{ route('students.applyJob', ['id' => auth()->user()->student->id_student, 'id_job' => $job->id_job]) }}" method="POST">
-                    @csrf
-                    <button type="submit" class="bg-[#081F5C] hover:bg-[#0a2a85] text-white px-6 py-3 rounded-lg text-sm font-medium flex items-center justify-center w-full">
-                        <i class="fas fa-paper-plane mr-2"></i> Apply Sekarang
-                    </button>
-                </form>
+                @php
+                    // ambil link pertama dari desc
+                    preg_match('/(https?:\/\/[^\s]+)/', $job->desc, $matches);
+                    $applyLink = $matches[0] ?? '#';
+                @endphp
+                <a href="{{ $applyLink }}" target="_blank"
+                   class="bg-[#081F5C] hover:bg-[#0a2a85] text-white px-6 py-3 rounded-lg text-sm font-medium flex items-center justify-center w-full text-center">
+                    <i class="fas fa-paper-plane mr-2"></i> Apply Sekarang
+                </a>
             @endif
         </div>
       </div>

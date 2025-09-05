@@ -96,7 +96,7 @@
   </section>
 
   <!-- TESTIMONI -->
-  <section data-aos="fade-up" data-aos-duration="2000" class="w-full px-4 sm:px-8 lg:px-16 py-12">
+  <section data-aos="fade-up" data-aos-duration="2000" class="w-full sm:px-8 lg:px-16 py-12">
     <div class="text-center mb-8">
       <h1 class="text-2xl sm:text-3xl font-medium">
         Apa Kata Mereka Tentang <span class="font-bold">SIGMA?</span>

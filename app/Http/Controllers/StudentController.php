@@ -30,7 +30,7 @@ class StudentController extends Controller
     
         $student = Student::with('user')->where('id_user', auth()->user()->id_user)->first();
     
-        $job_listings = Job_listing::with('company')->where('status', 'verified');
+        $job_listings = Job_listing::with('company');
 
         // Search by title or description
         if ($request->filled('search')) {
