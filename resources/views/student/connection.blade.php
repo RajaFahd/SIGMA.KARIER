@@ -36,7 +36,7 @@
                 <form method="GET" id="search-form" class="w-full lg:w-auto text-center">
                     <div class="flex gap-2 lg:gap-4">
                         <input 
-                            type="text" 
+                            type="text"
                             name="search" 
                             value="{{ request('search') }}" 
                             placeholder="Search company..." 

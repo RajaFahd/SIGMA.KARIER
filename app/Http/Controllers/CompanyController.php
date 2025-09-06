@@ -312,16 +312,29 @@ class CompanyController extends Controller
 
         return redirect()->route('companies.showProfile', $id)->with('success', 'Profile updated successfully!');
     }
-    public function showConnectionProfile($id)
+    public function showConnectionProfile(Request $request, $id)
     {
         // Verify the authenticated company matches the requested profile
         if (auth()->user()->company->id_company != $id) {
             abort(403, 'Unauthorized access');
         }
-
+        $company = Company::with('user')->where('id_user', auth()->user()->id_user)->first();
+        // Dapatkan parameter search dari request
+        $search = $request->input('search');
         // Get all connections for this company with company data
-        $connections = Connection::with('student')
+        $connections = Connection::with(['student', 'student.field'])
             ->where('id_company', $id)
+            ->when($search, function ($query) use ($search) {
+                $query->whereHas('student', function ($q) use ($search) {
+                    $q->where('full_name', 'like', '%'.$search.'%')
+                      ->orWhere('university', 'like', '%'.$search.'%')
+                      ->orWhere('address', 'like', '%'.$search.'%')
+                      ->orWhereHas('field', function ($q2) use ($search) {
+                          $q2->where('skill', 'like', '%'.$search.'%')
+                             ->orWhere('position', 'like', '%'.$search.'%');
+                      });
+                });
+            })
             ->orderBy('created_at', 'desc')
             ->get();
 

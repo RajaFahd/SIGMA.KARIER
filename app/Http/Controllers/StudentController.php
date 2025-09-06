@@ -714,19 +714,28 @@ class StudentController extends Controller
         return view('student.profile.mentorship', compact('student', 'mentorships'));
     }
 
-    public function showConnectionProfile($id)
+    public function showConnectionProfile(Request $request, $id)
     {
         // Verify the authenticated student matches the requested profile
         if (Auth::user()->student->id_student != $id) {
             abort(403, 'Unauthorized access');
         }
+        // Ambil data student + mentorship (via pivot)
+        $student = Student::with('user')->where('id_user', auth()->user()->id_user)->first();
 
+        $search = $request->input('search');
         // Get all connections for this student with company data
         $connections = Connection::with('company')
             ->where('id_student', $id)
+            ->when($search, function ($query) use ($search) {
+                $query->whereHas('company', function ($q) use ($search) {
+                    $q->where('name', 'like', '%'.$search.'%')
+                      ->orWhere('industry', 'like', '%'.$search.'%')
+                      ->orWhere('address', 'like', '%'.$search.'%');
+                });
+            })
             ->orderBy('created_at', 'desc')
             ->get();
-
         return view('student.profile.connection', [
             'connections' => $connections,
             'student' => Auth::user()->student

@@ -56,7 +56,24 @@
                         Showing {{ count($connections) }} connection(s)
                     </div>
                 </div>
-
+                <div class="mb-4">
+                    <!-- Search Form -->
+                    <form method="GET" id="search-form" class="w-full lg:w-auto text-center">
+                        <div class="flex gap-2 lg:gap-4">
+                            <input 
+                                type="text" 
+                                name="search" 
+                                value="{{ request('search') }}" 
+                                placeholder="Search company..." 
+                                class="flex h-10 lg:h-12 border-1 border-[#081F5C] rounded-full px-4 py-2 text-sm lg:text-base" 
+                                id="search-input"
+                            />
+                            <button type="submit" class="text-[#081F5C] text-lg lg:text-2xl my-auto">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </button>                    
+                        </div>
+                    </form>                    
+                </div>
                 <!-- Desktop Table -->
                 <div class="hidden lg:block bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                     <!-- Table Header -->
