@@ -217,7 +217,7 @@ class AdminController extends Controller
             }
         });
     
-        $students = $query->orderBy('created_at', 'desc')->paginate(9);
+        $students = $query->orderBy('id_student', 'desc')->paginate(9);
         return view('admin.student', compact('students', 'admin'));
     }
 
