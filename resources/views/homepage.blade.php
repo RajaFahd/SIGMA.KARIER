@@ -175,12 +175,12 @@
   </section>
 
   <!-- MITRA -->
-  <section data-aos="fade-up" data-aos-duration="2000" class="py-12 px-4 sm:px-8 lg:px-16">
+  <section class="pt-12 px-4 sm:px-8 lg:px-16">
     <div class="max-w-6xl mx-auto">
-      <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-center mb-8">
+      <h2 data-aos="fade-right" data-aos-duration="2000" class="text-xl sm:text-2xl md:text-3xl font-extrabold text-center mb-8">
         MITRA PERUSAHAAN
       </h2>
-      <div class="flex flex-wrap justify-center items-center gap-4">
+      <div data-aos="fade-left" data-aos-duration="2000" class="flex flex-wrap justify-center items-center gap-4 dark:bg-[#FEFCFF] rounded-t-xl p-4">
         @forelse($mitras as $mitra)
           <img src="{{ asset('storage/'.$mitra->img) }}" alt="Mitra Logo" class="h-10 sm:h-12 md:h-14">
         @empty

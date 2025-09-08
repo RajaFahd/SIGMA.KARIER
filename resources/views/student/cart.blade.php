@@ -61,9 +61,9 @@
                 <h1 class="text-3xl font-bold mb-8">Your Cart</h1>
             
                 @if($cartItems->isEmpty())
-                    <div class="bg-white rounded-lg shadow-md p-6 text-center">
-                        <i class="fas fa-shopping-cart text-5xl text-gray-300 mb-4"></i>
-                        <h3 class="text-xl font-medium text-gray-700 mb-2">Your cart is empty</h3>
+                    <div class="bg-white dark:bg-gray-800 dark:text-[#FEFCFF] rounded-lg shadow-md p-6 text-center">
+                        <i class="fas fa-shopping-cart text-5xl text-gray-500 mb-4"></i>
+                        <h3 class="text-xl font-medium text-gray-700 dark:text-gray-300 mb-2">Your cart is empty</h3>
                         <p class="text-gray-500 mb-6">Add some mentorship or class to get started</p>
                     </div>
                 @else
