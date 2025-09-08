@@ -4,11 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="{{ asset('logo/logo_s.png') }}" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class', // aktifkan dark mode berbasis class
+      }
+    </script>
     <style>
       body {
         font-family: 'Poppins', sans-serif;
@@ -16,7 +21,7 @@
     </style>
     <title>SIGMA-Student</title>
 </head>
-<body class="bg-[#FEFCFF] font-['Poppins']">
+<body class="bg-[#FEFCFF] text-[#081F5C] dark:bg-gray-950 dark:text-[#FEFCFF]">
     <div class="flex">
         @include('student.template.sidebar')
         <main class="flex-1 pb-6 ml-0 lg:ml-64">
@@ -25,9 +30,9 @@
                 <h1 class="text-xl lg:text-2xl font-bold mb-4 lg:mb-6">Pembayaran</h1>
 
                 <!-- Table untuk Desktop -->
-                <div class="hidden lg:block bg-white shadow rounded-lg overflow-hidden">
+                <div class="hidden lg:block bg-white dark:bg-gray-700 shadow rounded-lg overflow-hidden">
                     <table class="w-full table-auto">
-                        <thead class="bg-gray-200">
+                        <thead class="bg-gray-200 dark:bg-gray-800">
                             <tr>
                                 <th class="w-[30%] p-3 text-left">Items</th>
                                 <th class="w-[15%] p-3 text-left">Total Price</th>
@@ -40,7 +45,7 @@
                             @foreach($payments as $payment)
                                 <tr class="border-b">
                                     <td class="p-3">
-                                        <div class="text-sm text-gray-500 max-w-xs">
+                                        <div class="text-sm text-gray-500 dark:text-gray-300 max-w-xs">
                                             @foreach(explode(',', $itemsList) as $item)
                                                 • {{ trim($item) }}<br>
                                             @endforeach
@@ -61,10 +66,10 @@
                                             <form action="{{ route('students.updatePaymentMethod', ['id' => $student->id_student, 'id_payment' => $payment->id_payment]) }}" method="POST">
                                                 @csrf
                                                 @method('PUT')
-                                                <select name="methode" class="border rounded px-2 py-1 text-sm">
-                                                    <option value="bank" {{ $payment->methode === 'bank' ? 'selected' : '' }}>Bank</option>
-                                                    <option value="e-wallet" {{ $payment->methode === 'e-wallet' ? 'selected' : '' }}>E-Wallet</option>
-                                                    <option value="qris" {{ $payment->methode === 'qris' ? 'selected' : '' }}>QRIS</option>
+                                                <select name="methode" class="border rounded px-2 py-1 text-sm bg-transparent">
+                                                    <option class="bg-white dark:bg-gray-700" value="bank" {{ $payment->methode === 'bank' ? 'selected' : '' }}>Bank</option>
+                                                    <option class="bg-white dark:bg-gray-700" value="e-wallet" {{ $payment->methode === 'e-wallet' ? 'selected' : '' }}>E-Wallet</option>
+                                                    <option class="bg-white dark:bg-gray-700" value="qris" {{ $payment->methode === 'qris' ? 'selected' : '' }}>QRIS</option>
                                                 </select>
                                                 <button type="submit" class="ml-2 bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600 text-sm">
                                                     Simpan
@@ -118,12 +123,12 @@
                 <!-- Cards untuk Mobile -->
                 <div class="lg:hidden space-y-4">
                     @foreach($payments as $payment)
-                        <div class="bg-white shadow rounded-lg p-4">
+                        <div class="bg-white dark:bg-gray-800 dark:text-[#FEFCFF] shadow rounded-lg p-4">
                             <div class="space-y-3">
                                 <!-- Items -->
                                 <div>
-                                    <h3 class="font-semibold text-gray-700 mb-1">Items:</h3>
-                                    <div class="text-sm text-gray-600 pl-2">
+                                    <h3 class="font-semibold mb-1">Items:</h3>
+                                    <div class="text-sm pl-2">
                                         @foreach(explode(',', $itemsList) as $item)
                                             • {{ trim($item) }}<br>
                                         @endforeach
@@ -132,13 +137,13 @@
                                             
                                 <!-- Total Price -->
                                 <div>
-                                    <h3 class="font-semibold text-gray-700">Total Price:</h3>
-                                    <p class="text-sm text-gray-600">Rp {{ number_format($payment->amount, 0, ',', '.') }}</p>
+                                    <h3 class="font-semibold">Total Price:</h3>
+                                    <p class="text-sm">Rp {{ number_format($payment->amount, 0, ',', '.') }}</p>
                                 </div>
                                             
                                 <!-- Status -->
                                 <div>
-                                    <h3 class="font-semibold text-gray-700">Status:</h3>
+                                    <h3 class="font-semibold">Status:</h3>
                                     <span class="font-semibold py-1 px-3 rounded-full text-xs
                                         {{ $payment->status === 'pending' ? 'bg-yellow-200 text-yellow-800' : '' }}
                                         {{ $payment->status === 'paid' ? 'bg-green-200 text-green-800' : '' }}
@@ -150,15 +155,15 @@
                                             
                                 <!-- Metode -->
                                 <div>
-                                    <h3 class="font-semibold text-gray-700">Metode:</h3>
+                                    <h3 class="font-semibold">Metode:</h3>
                                     @if ($payment->status === 'pending')
                                         <form action="{{ route('students.updatePaymentMethod', ['id' => $student->id_student, 'id_payment' => $payment->id_payment]) }}" method="POST" class="mt-2">
                                             @csrf
                                             @method('PUT')
-                                            <select name="methode" class="w-full border rounded px-2 py-1 text-sm mb-2">
-                                                <option value="bank" {{ $payment->methode === 'bank' ? 'selected' : '' }}>Bank</option>
-                                                <option value="e-wallet" {{ $payment->methode === 'e-wallet' ? 'selected' : '' }}>E-Wallet</option>
-                                                <option value="qris" {{ $payment->methode === 'qris' ? 'selected' : '' }}>QRIS</option>
+                                            <select name="methode" class="w-full border rounded px-2 py-1 text-sm mb-2 bg-transparent">
+                                                <option class="bg-white dark:bg-gray-800" value="bank" {{ $payment->methode === 'bank' ? 'selected' : '' }}>Bank</option>
+                                                <option class="bg-white dark:bg-gray-800" value="e-wallet" {{ $payment->methode === 'e-wallet' ? 'selected' : '' }}>E-Wallet</option>
+                                                <option class="bg-white dark:bg-gray-800" value="qris" {{ $payment->methode === 'qris' ? 'selected' : '' }}>QRIS</option>
                                             </select>
                                             <button type="submit" class="w-full bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600 text-sm">
                                                 Simpan Metode
@@ -204,13 +209,13 @@
             </div>
                                         
             <!-- Riwayat Transaksi -->
-            <div class="mt-8 lg:mt-10 bg-white rounded-lg overflow-hidden px-4 lg:px-6">
+            <div class="mt-8 lg:mt-10 bg-white dark:bg-gray-950 dark:text-[#FEFCFF] rounded-lg overflow-hidden mx-4 lg:mx-6">
                 <h2 class="text-lg lg:text-xl font-bold p-4 border-b">Riwayat Transaksi</h2>
                                         
                 <!-- Desktop Table -->
                 <div class="hidden lg:block">
                     <table class="w-full table-auto">
-                        <thead class="bg-gray-200">
+                        <thead class="bg-gray-200 dark:bg-gray-800">
                             <tr>
                                 <th class="w-[40%] p-3 text-left">Items</th>
                                 <th class="w-[20%] p-3 text-left">Total Price</th>
@@ -220,9 +225,9 @@
                         </thead>
                         <tbody>
                             @forelse($histories as $history)
-                                <tr class="border-b bg-gray-50">
+                                <tr class="border-b bg-gray-50 dark:bg-gray-700">
                                     <td class="p-3">
-                                        <div class="text-sm text-gray-500 max-w-xs">
+                                        <div class="text-sm max-w-xs">
                                             @foreach(explode(',', $history->name_item) as $item)
                                                 • {{ trim($item) }}<br>
                                             @endforeach
@@ -242,7 +247,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="p-3 text-center text-gray-500">Tidak ada riwayat transaksi.</td>
+                                    <td colspan="5" class="p-3 text-center text-gray-500 dark:bg-gray-300">Tidak ada riwayat transaksi.</td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -252,12 +257,12 @@
                 <!-- Mobile Cards -->
                 <div class="lg:hidden space-y-4 p-4">
                     @forelse($histories as $history)
-                        <div class="bg-gray-50 rounded-lg p-4 shadow">
+                        <div class="bg-gray-50 dark:bg-gray-800 dark:text-[#FEFCFF] rounded-lg p-4 shadow">
                             <div class="space-y-3">
                                 <!-- Items -->
                                 <div>
-                                    <h3 class="font-semibold text-gray-700 mb-1">Items:</h3>
-                                    <div class="text-sm text-gray-600 pl-2">
+                                    <h3 class="font-semibold mb-1">Items:</h3>
+                                    <div class="text-sm pl-2">
                                         @foreach(explode(',', $history->name_item) as $item)
                                             • {{ trim($item) }}<br>
                                         @endforeach
@@ -266,13 +271,13 @@
                                         
                                 <!-- Total Price -->
                                 <div>
-                                    <h3 class="font-semibold text-gray-700">Total Price:</h3>
-                                    <p class="text-sm text-gray-600">Rp {{ number_format($history->total_payment, 0, ',', '.') }}</p>
+                                    <h3 class="font-semibold">Total Price:</h3>
+                                    <p class="text-sm">Rp {{ number_format($history->total_payment, 0, ',', '.') }}</p>
                                 </div>
                                         
                                 <!-- Status -->
                                 <div>
-                                    <h3 class="font-semibold text-gray-700">Status:</h3>
+                                    <h3 class="font-semibold">Status:</h3>
                                     <span class="font-semibold py-1 px-3 rounded-full text-xs
                                         {{ $history->status === 'pending' ? 'bg-yellow-200 text-yellow-800' : '' }}
                                         {{ $history->status === 'paid' ? 'bg-green-200 text-green-800' : '' }}
@@ -284,13 +289,13 @@
                                         
                                 <!-- Metode -->
                                 <div>
-                                    <h3 class="font-semibold text-gray-700">Metode:</h3>
-                                    <p class="text-sm text-gray-600">{{ $history->methode }}</p>
+                                    <h3 class="font-semibold">Metode:</h3>
+                                    <p class="text-sm">{{ $history->methode }}</p>
                                 </div>
                             </div>
                         </div>
                     @empty
-                        <div class="text-center text-gray-500 py-4">
+                        <div class="text-center text-gray-500 dark:text-gray-300 py-4">
                             Tidak ada riwayat transaksi.
                         </div>
                     @endforelse
@@ -299,6 +304,24 @@
         </main>
     </div>
     <script>
+    const darkToggle = document.querySelector("#dark-toggle");
+    const html = document.documentElement;
+    // Cek preferensi user di localStorage
+    if (localStorage.getItem("theme") === "dark") {
+      html.classList.add("dark");
+      darkToggle.checked = true; // sinkron toggle
+    }
+
+    // Event toggle
+    darkToggle.addEventListener("change", function () {
+      if (this.checked) {
+        html.classList.add("dark");
+        localStorage.setItem("theme", "dark");
+      } else {
+        html.classList.remove("dark");
+        localStorage.setItem("theme", "light");
+      }
+    });
     document.querySelectorAll('form[action*="destroyPayment"]').forEach(form => {
         form.addEventListener('submit', function(e) {
             e.preventDefault();

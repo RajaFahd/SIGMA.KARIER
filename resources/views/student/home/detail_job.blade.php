@@ -4,11 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" href="{{ asset('logo/logo_s.png') }}" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class', // aktifkan dark mode berbasis class
+    }
+  </script>
   <style>
     body {
       font-family: 'Poppins', sans-serif;
@@ -16,7 +21,7 @@
   </style>
   <title>SIGMA-Student</title>
 </head>
-<body class="bg-[#FEFCFF]">
+<body class="bg-[#FEFCFF] text-[#081F5C] dark:bg-gray-950 dark:text-[#FEFCFF]">
   <div class="flex">
     @include('student.template.sidebar')
 
@@ -122,16 +127,16 @@
         {{-- Header --}}
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
             <div>
-                <h1 class="text-xl lg:text-3xl font-semibold text-[#081F5C]">Job Detail</h1>
-                <p class="text-sm text-gray-600">ID: {{ $job->id_job }}</p>
+                <h1 class="text-xl lg:text-3xl font-semibold">Job Detail</h1>
+                <p class="text-sm text-gray-600 dark:text-gray-300">ID: {{ $job->id_job }}</p>
             </div>
-            <a href="{{ route('students.showHome', ['id'=>$student->id_student]) }}" class="text-sm px-4 py-2 bg-gray-200 rounded-md hover:bg-gray-300 w-full sm:w-auto text-center">
+            <a href="{{ route('students.showHome', ['id'=>$student->id_student]) }}" class="text-sm px-4 py-2 bg-gray-200 dark:bg-gray-800 rounded-md hover:bg-gray-300 dark:hover:bg-gray-700 w-full sm:w-auto text-center">
                 ← Back
             </a>
         </div>
 
         {{-- Detail Card --}}
-        <div class="bg-white rounded-xl shadow-md p-4 lg:p-6 grid grid-cols-1 gap-6 text-[#081F5C]">
+        <div class="bg-white rounded-xl shadow-md p-4 lg:p-6 grid grid-cols-1 gap-6 text-[#081F5C] dark:bg-gray-800 dark:text-[#FEFCFF]">
             <!-- Company Info -->
             <div class="flex items-center gap-3 mb-4">
                 @if($job->company->img)
@@ -141,7 +146,7 @@
                         <i class="fas fa-building text-gray-500 text-sm lg:text-base"></i>
                     </div>
                 @endif
-                <h3 class="font-semibold text-lg lg:text-2xl text-[#081F5C]">{{ $job->company->name ?? 'No Company' }}</h3>
+                <h3 class="font-semibold text-lg lg:text-2xl">{{ $job->company->name ?? 'No Company' }}</h3>
             </div>
 
             <!-- Job Details Grid -->
@@ -149,40 +154,40 @@
                 <!-- Left Column - Basic Info -->
                 <div class="space-y-3 text-sm lg:text-base">
                     <div>
-                        <p class="font-semibold text-[#081F5C]">Title:</p>
-                        <p class="text-gray-800">{{ $job->title }}</p>
+                        <p class="font-semibold">Title:</p>
+                        <p class="text-gray-800 dark:text-gray-200">{{ $job->title }}</p>
                     </div>
                     <div>
-                        <p class="font-semibold text-[#081F5C]">Company:</p>
-                        <p class="text-gray-800">{{ $job->company->name ?? '-' }}</p>
+                        <p class="font-semibold">Company:</p>
+                        <p class="text-gray-800 dark:text-gray-200">{{ $job->company->name ?? '-' }}</p>
                     </div>
                     <div>
-                        <p class="font-semibold text-[#081F5C]">Location:</p>
-                        <p class="text-gray-800">{{ $job->location }}</p>
+                        <p class="font-semibold">Location:</p>
+                        <p class="text-gray-800 dark:text-gray-200">{{ $job->location }}</p>
                     </div>
                     <div>
-                        <p class="font-semibold text-[#081F5C]">Work Type:</p>
-                        <p class="text-gray-800">{{ ucfirst($job->type_work) }}</p>
+                        <p class="font-semibold">Work Type:</p>
+                        <p class="text-gray-800 dark:text-gray-200">{{ ucfirst($job->type_work) }}</p>
                     </div>
                 </div>
 
                 <!-- Right Column - Additional Info -->
                 <div class="space-y-3 text-sm lg:text-base">
                     <div>
-                        <p class="font-semibold text-[#081F5C]">Paid Type:</p>
-                        <p class="text-gray-800">{{ ucfirst($job->type_paid) }}</p>
+                        <p class="font-semibold">Paid Type:</p>
+                        <p class="text-gray-800 dark:text-gray-200">{{ ucfirst($job->type_paid) }}</p>
                     </div>
                     <div>
-                        <p class="font-semibold text-[#081F5C]">Quota:</p>
-                        <p class="text-gray-800">{{ $job->quota ?? '-' }}</p>
+                        <p class="font-semibold">Quota:</p>
+                        <p class="text-gray-800 dark:text-gray-200">{{ $job->quota ?? '-' }}</p>
                     </div>
                     <div>
-                        <p class="font-semibold text-[#081F5C]">Deadline:</p>
-                        <p class="text-gray-800">{{ \Carbon\Carbon::parse($job->deadline)->format('d M Y H:i') }}</p>
+                        <p class="font-semibold">Deadline:</p>
+                        <p class="text-gray-800 dark:text-gray-200">{{ \Carbon\Carbon::parse($job->deadline)->format('d M Y H:i') }}</p>
                     </div>
                     <div>
-                        <p class="font-semibold text-[#081F5C]">Created At:</p>
-                        <p class="text-gray-800">{{ \Carbon\Carbon::parse($job->created_at)->format('d M Y H:i') }}</p>
+                        <p class="font-semibold">Created At:</p>
+                        <p class="text-gray-800 dark:text-gray-200">{{ \Carbon\Carbon::parse($job->created_at)->format('d M Y H:i') }}</p>
                     </div>
                 </div>
             </div>
@@ -190,14 +195,14 @@
             <!-- Description and Requirements -->
             <div class="space-y-6 text-sm lg:text-base">
                 <div>
-                    <h2 class="text-lg lg:text-xl font-semibold mb-2 text-[#081F5C]">Description</h2>
-                    <p class="text-gray-800 whitespace-pre-line leading-relaxed text-sm lg:text-base">
+                    <h2 class="text-lg lg:text-xl font-semibold mb-2">Description</h2>
+                    <p class="text-gray-800 dark:text-gray-200 whitespace-pre-line leading-relaxed text-sm lg:text-base">
                         {!! $job->desc !!}
                     </p>
                 </div>
                 <div>
-                    <h2 class="text-lg lg:text-xl font-semibold mb-2 text-[#081F5C]">Requirements</h2>
-                    <p class="text-gray-800 whitespace-pre-line leading-relaxed text-sm lg:text-base">
+                    <h2 class="text-lg lg:text-xl font-semibold mb-2">Requirements</h2>
+                    <p class="text-gray-800 dark:text-gray-200 whitespace-pre-line leading-relaxed text-sm lg:text-base">
                         {{ $job->requirement }}
                     </p>
                 </div>
@@ -219,7 +224,7 @@
                 @else
                     <form action="{{ route('students.applyJob', ['id' => auth()->user()->student->id_student, 'id_job' => $job->id_job]) }}" method="POST">
                         @csrf
-                        <button type="submit" class="bg-[#081F5C] hover:bg-[#0a2a85] text-white px-6 py-3 rounded-lg text-sm font-medium flex items-center justify-center w-full">
+                        <button type="submit" class="bg-[#081F5C] hover:bg-[#0a2a85] dark:bg-blue-500 dark:hover:bg-blue-700 text-white px-6 py-3 rounded-lg text-sm font-medium flex items-center justify-center w-full">
                             <i class="fas fa-paper-plane mr-2"></i> Apply Sekarang
                         </button>
                     </form>
@@ -239,5 +244,25 @@
       </div>
     </main>
   </div>
+  <script>
+      const darkToggle = document.querySelector("#dark-toggle");
+      const html = document.documentElement;
+      // Cek preferensi user di localStorage
+      if (localStorage.getItem("theme") === "dark") {
+        html.classList.add("dark");
+        darkToggle.checked = true; // sinkron toggle
+      }
+  
+      // Event toggle
+      darkToggle.addEventListener("change", function () {
+        if (this.checked) {
+          html.classList.add("dark");
+          localStorage.setItem("theme", "dark");
+        } else {
+          html.classList.remove("dark");
+          localStorage.setItem("theme", "light");
+        }
+      });
+  </script>
 </body>
 </html>

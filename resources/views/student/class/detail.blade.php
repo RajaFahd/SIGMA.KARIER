@@ -4,11 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" href="{{ asset('logo/logo_s.png') }}" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class', // aktifkan dark mode berbasis class
+    }
+  </script>
   <style>
     body {
       font-family: 'Poppins', sans-serif;
@@ -16,7 +21,7 @@
   </style>
   <title>SIGMA-Student</title>
 </head>
-<body class="bg-[#FEFCFF]">
+<body class="bg-[#FEFCFF] text-[#081F5C] dark:bg-gray-950 dark:text-[#FEFCFF]">
   <div class="flex">
     @include('student.template.sidebar')
 
@@ -101,16 +106,16 @@
         {{-- Header --}}
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
             <div>
-                <h1 class="text-xl lg:text-3xl font-semibold text-[#081F5C]">Class Detail</h1>
-                <p class="text-sm text-gray-600">ID: {{ $class->id_class }}</p>
+                <h1 class="text-xl lg:text-3xl font-semibold">Class Detail</h1>
+                <p class="text-sm text-gray-600 dark:text-gray-300">ID: {{ $class->id_class }}</p>
             </div>
-            <a href="{{ route('students.showClass', ['id'=>$student->id_student]) }}" class="text-sm px-4 py-2 bg-gray-200 rounded-md hover:bg-gray-300 w-full sm:w-auto text-center">
+            <a href="{{ route('students.showClass', ['id'=>$student->id_student]) }}" class="text-sm px-4 py-2 bg-gray-200 rounded-md hover:bg-gray-300 dark:bg-gray-800 dark:hover:bg-gray-700 w-full sm:w-auto text-center">
                 ← Back
             </a>
         </div>
 
         {{-- Detail Card --}}
-        <div class="bg-white rounded-xl shadow-md p-4 lg:p-6 grid grid-cols-1 gap-6 text-[#081F5C]">
+        <div class="bg-white dark:bg-gray-800 dark:text-[#FEFCFF] rounded-xl shadow-md p-4 lg:p-6 grid grid-cols-1 gap-6 text-[#081F5C]">
             <div class="flex flex-col sm:flex-row space-y-4 sm:space-x-4">
                 <!-- Class Image -->
                 <div class="flex justify-center">
@@ -125,12 +130,12 @@
 
                 <!-- Class Title -->
                 <div class="text-center space-y-4">
-                    <h2 class="text-2xl lg:text-3xl font-bold text-[#081F5C]">{{ $class->title }}</h2>
+                    <h2 class="text-2xl lg:text-3xl font-bold">{{ $class->title }}</h2>
                     <div class="flex items-center">
-                        <i class="fas fa-tag text-[#081F5C] mr-3"></i>
+                        <i class="fas fa-tag mr-3"></i>
                         <div class="text-left text-md sm:text-lg lg:text-xl">
-                            <p class="font-semibold text-[#081F5C]">Price:</p>
-                            <p class="text-gray-800">Rp {{ number_format($class->price, 0, ',', '.') }}</p>
+                            <p class="font-semibold">Price:</p>
+                            <p class="text-gray-800 dark:text-gray-300">Rp {{ number_format($class->price, 0, ',', '.') }}</p>
                         </div>
                     </div>
                 </div>
@@ -139,8 +144,8 @@
             <!-- Description -->
             <div class="text-sm lg:text-base">
                 <div>
-                    <h2 class="text-lg lg:text-xl font-semibold text-[#081F5C]">Description</h2>
-                    <p class="text-gray-800 whitespace-pre-line leading-relaxed text-sm lg:text-base">
+                    <h2 class="text-lg lg:text-xl font-semibold">Description</h2>
+                    <p class="text-gray-800 dark:text-gray-300 whitespace-pre-line leading-relaxed text-sm lg:text-base">
                         {{ $class->description ?? 'No description available.' }}
                     </p>
                 </div>
@@ -174,7 +179,7 @@
                     @csrf
                     <input type="hidden" name="item_id" value="{{ $class->id_class }}">
                     <input type="hidden" name="item_type" value="class">
-                    <button type="submit" class="bg-[#081F5C] hover:bg-[#0a2a85] text-white px-6 py-3 rounded-lg text-sm font-medium flex items-center justify-center w-full">
+                    <button type="submit" class="bg-[#081F5C] hover:bg-[#0a2a85] dark:bg-blue-500 dark:hover:bg-blue-700 text-white px-6 py-3 rounded-lg text-sm font-medium flex items-center justify-center w-full">
                         <i class="fas fa-cart-plus mr-2"></i> Add to Cart
                     </button>
                 </form>
@@ -252,6 +257,26 @@
             });
         }
     });
+  </script>
+  <script>
+      const darkToggle = document.querySelector("#dark-toggle");
+      const html = document.documentElement;
+      // Cek preferensi user di localStorage
+      if (localStorage.getItem("theme") === "dark") {
+        html.classList.add("dark");
+        darkToggle.checked = true; // sinkron toggle
+      }
+  
+      // Event toggle
+      darkToggle.addEventListener("change", function () {
+        if (this.checked) {
+          html.classList.add("dark");
+          localStorage.setItem("theme", "dark");
+        } else {
+          html.classList.remove("dark");
+          localStorage.setItem("theme", "light");
+        }
+      });     
   </script>
 </body>
 </html>

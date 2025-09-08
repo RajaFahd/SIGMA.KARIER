@@ -4,14 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="{{ asset('logo/logo_s.png') }}" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class', // aktifkan dark mode berbasis class
+      }
+    </script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
     <title>SIGMA-Student</title>
 </head>
-<body class="bg-gray-50 font-['Poppins']">
+<body class="bg-[#FEFCFF] text-[#081F5C] dark:bg-gray-950 dark:text-[#FEFCFF]">
     <div class="flex">
         @include('student.template.sidebar')
         
@@ -27,16 +37,16 @@
             <div class="max-w-6xl mx-auto px-4 lg:px-6">
                 <!-- Header -->
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 my-6 lg:my-8">
-                    <h1 class="text-xl lg:text-2xl font-bold text-gray-800">My Job Applications</h1>
-                    <div class="text-sm text-gray-500">
+                    <h1 class="text-xl lg:text-2xl font-bold">My Job Applications</h1>
+                    <div class="text-sm text-gray-500 dark:text-gray-300">
                         Showing {{ count($applications) }} application(s)
                     </div>
                 </div>
 
                 <!-- Desktop Table -->
-                <div class="hidden lg:block bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="hidden lg:block bg-white dark:bg-gray-700 dark:text-[#FEFCFF] rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                     <!-- Table Header -->
-                    <div class="grid grid-cols-12 bg-gray-50 px-6 py-4 text-sm font-medium text-gray-500 uppercase tracking-wider">
+                    <div class="grid grid-cols-12 bg-gray-50 dark:bg-gray-800 px-6 py-4 text-sm font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                         <div class="col-span-4">Position</div>
                         <div class="col-span-4">Company</div>
                         <div class="col-span-2">Date Applied</div>
@@ -47,14 +57,14 @@
                     <!-- Applications List -->
                     <div class="divide-y divide-gray-200">
                         @foreach ($applications as $app)
-                        <div class="grid grid-cols-12 px-6 py-4 hover:bg-gray-50 transition-colors duration-150">
+                        <div class="grid grid-cols-12 px-6 py-4 hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors duration-150">
                             <div class="col-span-4 flex items-center" onclick="window.location='{{ route('students.showJobDetail', ['id' => auth()->user()->student->id_student, 'id_job' => $app->id_job]) }}'">
                                 <div class="flex-shrink-0 h-10 w-10 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
                                     <i class="fas fa-briefcase text-blue-600"></i>
                                 </div>
                                 <div>
-                                    <div class="font-medium text-gray-900">{{ $app->job_listing->title }}</div>
-                                    <div class="text-sm text-gray-500">{{ $app->job_listing->job_type }}</div>
+                                    <div class="font-medium text-gray-900 dark:text-gray-50">{{ $app->job_listing->title }}</div>
+                                    <div class="text-sm text-gray-500 dark:text-gray-300">{{ $app->job_listing->job_type }}</div>
                                 </div>
                             </div>
                             <div class="col-span-4 flex items-center" onclick="window.location='{{ route('students.showJobDetail', ['id' => auth()->user()->student->id_student, 'id_job' => $app->id_job]) }}'">
@@ -65,9 +75,9 @@
                                     <i class="fas fa-building text-gray-400"></i>
                                     @endif
                                 </div>
-                                <div class="text-gray-900">{{ $app->company->name }}</div>
+                                <div class="text-gray-900 dark:text-gray-100">{{ $app->company->name }}</div>
                             </div>
-                            <div class="col-span-2 text-gray-500 text-sm flex items-center" onclick="window.location='{{ route('students.showJobDetail', ['id' => auth()->user()->student->id_student, 'id_job' => $app->id_job]) }}'">
+                            <div class="col-span-2 text-gray-500 dark:text-gray-300 text-sm flex items-center" onclick="window.location='{{ route('students.showJobDetail', ['id' => auth()->user()->student->id_student, 'id_job' => $app->id_job]) }}'">
                                 {{ $app->applied_at->format('M d, Y') }}
                             </div>
                             <div class="col-span-1 flex items-center justify-center" onclick="window.location='{{ route('students.showJobDetail', ['id' => auth()->user()->student->id_student, 'id_job' => $app->id_job]) }}'">
@@ -158,12 +168,12 @@
                             
                 <!-- Empty State -->
                 @if(count($applications) === 0)
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 lg:p-12 text-center">
-                    <div class="mx-auto h-16 w-16 lg:h-24 lg:w-24 text-gray-400 mb-4">
+                <div class="bg-white dark:bg-gray-700 rounded-xl shadow-sm border border-gray-200 p-6 lg:p-12 text-center">
+                    <div class="mx-auto h-16 w-16 lg:h-24 lg:w-24 text-gray-400 dark:text-gray-200 mb-4">
                         <i class="fas fa-file-alt text-3xl lg:text-5xl"></i>
                     </div>
-                    <h3 class="text-base lg:text-lg font-medium text-gray-900 mb-1">No applications yet</h3>
-                    <p class="text-gray-500 mb-4 lg:mb-6 text-sm lg:text-base">You haven't applied to any jobs yet.</p>
+                    <h3 class="text-base lg:text-lg font-medium text-gray-900 dark:text-gray-100 mb-1">No applications yet</h3>
+                    <p class="text-gray-500 dark:text-gray-300 mb-4 lg:mb-6 text-sm lg:text-base">You haven't applied to any jobs yet.</p>
                     <a href="{{ route('students.showHome', ['id' => $student->id_student]) }}" 
                        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                         Browse Jobs
@@ -173,5 +183,25 @@
             </div>
         </main>
     </div>
+    <script>
+        const darkToggle = document.querySelector("#dark-toggle");
+        const html = document.documentElement;
+        // Cek preferensi user di localStorage
+        if (localStorage.getItem("theme") === "dark") {
+          html.classList.add("dark");
+          darkToggle.checked = true; // sinkron toggle
+        }
+    
+        // Event toggle
+        darkToggle.addEventListener("change", function () {
+          if (this.checked) {
+            html.classList.add("dark");
+            localStorage.setItem("theme", "dark");
+          } else {
+            html.classList.remove("dark");
+            localStorage.setItem("theme", "light");
+          }
+        });       
+    </script>
 </body>
 </html>

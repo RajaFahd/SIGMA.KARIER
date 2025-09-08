@@ -4,11 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="{{ asset('logo/logo_s.png') }}" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class', // aktifkan dark mode berbasis class
+      }
+    </script>
     <style>
       body {
         font-family: 'Poppins', sans-serif;
@@ -16,7 +21,7 @@
     </style>
     <title>SIGMA-Student</title>
 </head>
-<body class="bg-[#FEFCFF]">
+<body class="bg-[#FEFCFF] text-[#081F5C] dark:bg-gray-950 dark:text-[#FEFCFF]">
     <div class="flex">
         @include('student.template.sidebar')
         <!-- Main Content -->
@@ -25,7 +30,7 @@
             @include('student.template.navbar')
             
             <!-- Hero Section -->
-            <section class="w-auto lg:w-full bg-[#FEFCFF] text-[#081F5C] px-6 py-6">
+            <section class="w-auto lg:w-full bg-[#FEFCFF] text-[#081F5C] px-6 py-6 dark:bg-gray-950 dark:text-[#FEFCFF]">
                 <div class="flex justify-between items-center w-full">
                     <div class="max-w-2xl">
                         <h1 class="text-lg lg:text-4xl font-medium leading-snug">
@@ -48,12 +53,12 @@
                     <div class="flex items-center gap-4 justify-end w-full">
                         <div class="relative">
                             <!-- Filter Button -->
-                            <button type="button" id="filter-button" class="inline-flex justify-center text-2xl lg:text-4xl py-2 text-[#081F5C] focus:outline-none">
+                            <button type="button" id="filter-button" class="inline-flex justify-center text-2xl lg:text-4xl py-2 focus:outline-none">
                                 <i class="fa-solid fa-filter"></i>
                             </button>
 
                             <!-- Filter Dropdown -->
-                            <div id="filter-dropdown" class="w-64 text-lg lg:text-xl fixed lg:absolute left-1/2 transform -translate-x-1/2 lg:left-0 lg:transform-none mt-2 bg-[#FEFCFF] border border-[#081F5C] rounded-lg shadow-lg p-4 hidden z-50 lg:z-10">
+                            <div id="filter-dropdown" class="w-64 text-lg lg:text-xl fixed lg:absolute left-1/2 transform -translate-x-1/2 lg:left-0 lg:transform-none mt-2 text-[#081F5C] bg-[#FEFCFF] border border-[#081F5C] rounded-lg shadow-lg p-4 hidden z-50 lg:z-10">
                                 <label class="block mb-2">Choose Filter:</label>
                                 <select name="type" id="filter-select" class="w-full border px-2 py-1 rounded mb-2 bg-[#FEFCFF] text-[#081F5C]">
                                     <option disabled selected value="">-- Choose Filter --</option>
@@ -71,8 +76,8 @@
 
                         <!-- Search Bar -->
                         <div class="flex items-center gap-2">
-                            <input type="text" name="search" value="{{ request('search') }}" placeholder="Search..." class="w-32 lg:w-full border-2 border-[#081F5C] rounded-full px-3 py-2 lg:px-4 lg:py-2 text-sm lg:text-base" />
-                            <button type="button" id="search-button" class="text-[#081F5C] text-2xl lg:text-4xl">
+                            <input type="text" name="search" value="{{ request('search') }}" placeholder="Search..." class="w-32 lg:w-full border-2 border-[#081F5C] dark:border-[#FEFCFF] bg-transparent rounded-full px-3 py-2 lg:px-4 lg:py-2 text-sm lg:text-base" />
+                            <button type="button" id="search-button" class="text-2xl lg:text-4xl">
                                 <i class="fa-solid fa-magnifying-glass"></i>
                             </button>
                         </div>
@@ -86,38 +91,38 @@
             </form>
             <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-6">
                 @foreach ($job_listings as $job)
-                <div class="relative bg-[#FEFCFF] rounded-2xl shadow-md p-6 flex flex-col h-full">
+                <div class="relative bg-[#FEFCFF] text-[#081F5C] rounded-2xl shadow-md p-6 flex flex-col h-full dark:bg-gray-800 dark:text-[#FEFCFF]">
                     <!-- Div 1 - Always at the top -->
                     <div class="mb-4">
                         <div class="items-center gap-3 mb-2">
                             @if($job->company->img)
                                 <img src="{{ asset('storage/' . ($job->company->img ?? 'default-img.png')) }}" alt="Company Logo" class="h-10 w-auto mb-2">
                             @else
-                                <div class="h-10 w-auto rounded-md bg-gray-200 flex items-center justify-center mb-2">
+                                <div class="h-10 w-20 rounded-md bg-gray-200 flex items-center justify-center mb-2">
                                     <i class="fas fa-font-awesome text-gray-500"></i>
                                 </div>
                             @endif
-                            <h3 class="font-semibold text-2xl text-[#081F5C]">{{ $job->company->name ?? 'No Company' }}</h3>
+                            <h3 class="font-semibold text-2xl">{{ $job->company->name ?? 'No Company' }}</h3>
                         </div>
-                        <p class="text-3xl text-[#081F5C] font-bold mb-2">{{ $job->title }}</p>
+                        <p class="text-3xl font-bold mb-2">{{ $job->title }}</p>
                     </div>
                     <!-- Div 2 - Always at the bottom -->
                     <div class="mt-auto">
-                        <p class="text-sm text-[#081F5C] gap-2 flex items-center">
+                        <p class="text-sm gap-2 flex items-center">
                             <i class="fa-solid fa-location-dot"></i>
                             <span>{{ $job->location }}</span>
                         </p>
                         <div class="flex flex-wrap gap-2 my-3">
-                            <span class="text-xs bg-[#081F5C] text-[#FEFCFF] px-2 py-1 rounded-full">{{ $job->type_work }}</span>
-                            <span class="text-xs bg-[#081F5C] text-[#FEFCFF] px-2 py-1 rounded-full">{{ $job->type_paid }}</span>
-                            <span class="text-xs bg-[#081F5C] text-[#FEFCFF] px-2 py-1 rounded-full">{{ $job->quota }} quota</span>
+                            <span class="text-xs bg-[#081F5C] text-[#FEFCFF] dark:bg-gray-950 px-2 py-1 rounded-full">{{ $job->type_work }}</span>
+                            <span class="text-xs bg-[#081F5C] text-[#FEFCFF] dark:bg-gray-950 px-2 py-1 rounded-full">{{ $job->type_paid }}</span>
+                            <span class="text-xs bg-[#081F5C] text-[#FEFCFF] dark:bg-gray-950 px-2 py-1 rounded-full">{{ $job->quota }} quota</span>
                         </div>
-                        <p class="text-sm text-[#081F5C] mb-3">
+                        <p class="text-sm mb-3">
                             Deadline: <strong class="text-red-500">{{ \Carbon\Carbon::parse($job->deadline)->format('d F Y') }}</strong>
                         </p>
                         <div class="flex justify-between">
                             <a href="{{ route('students.showJobDetail', ['id' => auth()->user()->student->id_student, 'id_job' => $job->id_job]) }}" 
-                               class="inline-block bg-[#081F5C] text-[#FEFCFF] text-sm px-4 py-2 rounded-lg hover:bg-[#0a2a85] transition-colors">
+                               class="inline-block bg-[#081F5C] text-[#FEFCFF] dark:bg-gray-950 text-sm px-4 py-2 rounded-lg hover:bg-[#0a2a85] transition-colors">
                                 More Information →
                             </a>
                         </div>
@@ -146,6 +151,24 @@
       const filtersInput = document.getElementById('filters-input');
       const searchButton = document.getElementById('search-button');
       const filterForm = document.getElementById('filter-form');
+      const darkToggle = document.querySelector("#dark-toggle");
+      const html = document.documentElement;
+      // Cek preferensi user di localStorage
+      if (localStorage.getItem("theme") === "dark") {
+        html.classList.add("dark");
+        darkToggle.checked = true; // sinkron toggle
+      }
+  
+      // Event toggle
+      darkToggle.addEventListener("change", function () {
+        if (this.checked) {
+          html.classList.add("dark");
+          localStorage.setItem("theme", "dark");
+        } else {
+          html.classList.remove("dark");
+          localStorage.setItem("theme", "light");
+        }
+      });
       // Toggle dropdown
       filterButton.addEventListener('click', () => {
         filterDropdown.classList.toggle('hidden');

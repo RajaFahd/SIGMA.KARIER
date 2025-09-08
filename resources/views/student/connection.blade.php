@@ -4,11 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="{{ asset('logo/logo_s.png') }}" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class', // aktifkan dark mode berbasis class
+      }
+    </script>
     <style>
       body {
         font-family: 'Poppins', sans-serif;
@@ -16,7 +21,7 @@
     </style>
     <title>SIGMA-Student</title>
 </head>
-<body class="bg-[#FEFCFF] font-['Poppins']">
+<body class="bg-[#FEFCFF] text-[#081F5C] dark:bg-gray-950 dark:text-[#FEFCFF]">
     <div class="flex">
         @include('student.template.sidebar')
         <main class="flex-1 pb-6 ml-0 lg:ml-64">
@@ -28,8 +33,8 @@
             <section class="flex flex-col lg:flex-row lg:justify-between gap-4 mt-8 px-6">
                 <!-- Title Section -->
                 <div class="text-center lg:text-left">
-                    <h1 class="text-2xl font-bold text-[#081F5C]">Connection</h1>
-                    <h2 class="text-xl font-medium text-[#081F5C]">View all your connections</h2>
+                    <h1 class="text-2xl font-bold">Connection</h1>
+                    <h2 class="text-xl font-medium">View all your connections</h2>
                 </div>
 
                 <!-- Search Form -->
@@ -40,10 +45,10 @@
                             name="search" 
                             value="{{ request('search') }}" 
                             placeholder="Search company..." 
-                            class="flex h-10 lg:h-12 border-2 border-[#081F5C] rounded-full px-4 py-2 text-sm lg:text-base" 
+                            class="flex h-10 lg:h-12 border-2 border-[#081F5C] dark:border-[#FEFCFF] dark:bg-transparent rounded-full px-4 py-2 text-sm lg:text-base" 
                             id="search-input"
                         />
-                        <button type="submit" class="text-[#081F5C] text-2xl lg:text-4xl my-auto">
+                        <button type="submit" class="text-[#081F5C] dark:text-[#FEFCFF] text-2xl lg:text-4xl my-auto">
                             <i class="fa-solid fa-magnifying-glass"></i>
                         </button>                    
                     </div>
@@ -52,7 +57,7 @@
 
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 mt-6 px-6">
                 @foreach ($companies as $company)
-                    <div class="bg-[#FEFCFF] rounded-2xl shadow-lg p-4 lg:p-6 flex flex-col justify-between">
+                    <div class="bg-[#FEFCFF] dark:bg-gray-800 rounded-2xl shadow-lg p-4 lg:p-6 flex flex-col justify-between">
                         <div>
                             <!-- Company Logo -->
                             <div class="flex items-center gap-3 mb-3">
@@ -63,31 +68,31 @@
                                         <i class="fas fa-building text-gray-500 text-sm lg:text-base"></i>
                                     </div>
                                 @endif
-                                <h3 class="text-lg lg:text-2xl font-semibold text-[#081F5C]">
+                                <h3 class="text-lg lg:text-2xl font-semibold">
                                     {{ $company->name ?? 'No Company' }}
                                 </h3>
                             </div>
 
                             <!-- Industry Tag -->
-                            <span class="inline-block text-xs bg-[#081F5C] text-[#FEFCFF] px-2 lg:px-3 py-1 rounded-full mb-2">
+                            <span class="inline-block text-xs bg-[#081F5C] dark:bg-gray-950 text-[#FEFCFF] px-2 lg:px-3 py-1 rounded-full mb-2">
                                 {{ $company->industry }}
                             </span>
 
                             <!-- Location -->
-                            <p class="text-sm lg:text-md text-[#081F5C] mb-2 flex items-center gap-2">
+                            <p class="text-sm lg:text-md mb-2 flex items-center gap-2">
                                 <i class="fa-solid fa-location-dot text-xs lg:text-sm"></i>
                                 <span class="truncate">{{ $company->address }}</span>
                             </p>
 
                             <!-- Description -->
-                            <p class="text-xs lg:text-sm text-[#081F5C] mb-3 line-clamp-3">
+                            <p class="text-xs lg:text-sm mb-3 line-clamp-3">
                                 {{ Str::limit($company->desc, 120) }}
                             </p>
                         </div>
                         
                         <!-- Add Connection Button -->
                         <div class="mt-3 lg:mt-4">
-                            <a href="{{ route('students.showDetailCompany', ['id' => $student->id_student, 'id_company' => $company->id_company]) }}" class="text-blue-600 text-sm underline">Detail</a>
+                            <a href="{{ route('students.showDetailCompany', ['id' => $student->id_student, 'id_company' => $company->id_company]) }}" class="text-blue-600 dark:text-blue-400 text-sm underline">Detail</a>
                             <form method="POST" action="{{ route('students.createConnection', ['id' => $student->id_student, 'companyId' => $company->id_company]) }}" 
                                   class="connection-form" 
                                   data-company-id="{{ $company->id_company }}">
@@ -95,7 +100,7 @@
                                 <input type="hidden" name="requested_by" value="student">
                                 <button 
                                     type="submit"
-                                    class="w-full bg-[#081F5C] text-[#FEFCFF] py-2 px-3 lg:px-4 rounded-full hover:bg-[#0a2c7c] transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-sm lg:text-base mt-4"
+                                    class="w-full bg-[#081F5C] dark:bg-blue-500 dark:hover:bg-blue-700 text-[#FEFCFF] py-2 px-3 lg:px-4 rounded-full hover:bg-[#0a2c7c] transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-sm lg:text-base mt-4"
                                 >
                                     <span class="submit-text">Add Connection</span>
                                     <span class="loading-text hidden items-center justify-center">
@@ -126,8 +131,7 @@
                     const companyId = this.dataset.companyId;
                     const button = this.querySelector('button[type="submit"]');
                     const submitText = this.querySelector('.submit-text');
-                    const loadingText = this.querySelector('.loading-text');
-                    
+                    const loadingText = this.querySelector('.loading-text');      
                     // Show loading state
                     button.disabled = true;
                     submitText.classList.add('hidden');
@@ -202,7 +206,26 @@
             }
         });
     </script>
-
+    <script>
+        const darkToggle = document.querySelector("#dark-toggle");
+        const html = document.documentElement;
+        // Cek preferensi user di localStorage
+        if (localStorage.getItem("theme") === "dark") {
+          html.classList.add("dark");
+          darkToggle.checked = true; // sinkron toggle
+        }
+    
+        // Event toggle
+        darkToggle.addEventListener("change", function () {
+          if (this.checked) {
+            html.classList.add("dark");
+            localStorage.setItem("theme", "dark");
+          } else {
+            html.classList.remove("dark");
+            localStorage.setItem("theme", "light");
+          }
+        });     
+    </script>
     <style>
         @keyframes slideIn {
             from { transform: translateX(100%); opacity: 0; }

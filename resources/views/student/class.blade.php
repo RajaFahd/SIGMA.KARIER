@@ -3,34 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="{{ asset('logo/logo_s.png') }}" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class', // aktifkan dark mode berbasis class
+      }
+    </script>
     <title>SIGMA-Student</title>
     <style>
       body { font-family: 'Poppins', sans-serif; }
     </style>
 </head>
-<body class="bg-[#FEFCFF]">
+<body class="bg-[#FEFCFF] text-[#081F5C] dark:bg-gray-950 dark:text-[#FEFCFF]">
     <div class="flex">
         @include('student.template.sidebar')
         
-        <main class="flex-1 ml-0 lg:ml-64 pb-6 bg-[#FEFCFF] min-h-screen">
+        <main class="flex-1 ml-0 lg:ml-64 pb-6 min-h-screen">
             @include('student.template.navbar')
 
             <!-- Alert Container -->
             <div id="alertContainer" class="fixed top-4 right-4 z-50 w-full max-w-xs"></div>
 
-            <h2 class="text-3xl font-bold text-[#002157] my-6 px-6">
+            <h2 class="text-3xl font-bold my-6 px-6">
                 Available Classes
             </h2>
 
             <!-- Grid Card Class -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-6">
                 @forelse($classes as $class)
-                    <div class="bg-white rounded-xl shadow-md p-4 flex flex-col">
+                    <div class="bg-white dark:bg-gray-800 dark:text-[#FEFCFF] rounded-xl shadow-md p-4 flex flex-col">
                         @if($class->img)
                             <img src="{{ $class->img ? asset('storage/' . $class->img) : 'https://via.placeholder.com/250x150' }}" alt="Class Image" class="w-full h-48 object-cover rounded-lg mb-3">
                         @else
@@ -39,13 +44,13 @@
                             </div>
                         @endif
 
-                        <h3 class="text-lg font-semibold text-[#002157] mb-2">{{ $class->title }}</h3>
-                        <p class="text-sm text-gray-600 flex-1">
+                        <h3 class="text-lg font-semibold text-[#081F5C] dark:text-[#FEFCFF] mb-2">{{ $class->title }}</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 flex-1">
                             {{ Str::limit($class->description, 100) }}
                         </p>
-                        <a href="{{ route('students.showDetailClass', ['id' => $student->id_student, 'id_class' => $class->id_class]) }}" class="text-blue-600 text-sm underline">Detail</a>
+                        <a href="{{ route('students.showDetailClass', ['id' => $student->id_student, 'id_class' => $class->id_class]) }}" class="text-blue-600 dark:text-blue-300 text-sm underline">Detail</a>
                         <div class="mt-4">
-                            <p class="text-sm text-gray-600">
+                            <p class="text-sm text-gray-600 dark:text-gray-300">
                                 <i class="fas fa-money-bill-wave mr-2"></i>
                                 Rp {{ number_format($class->price, 0, ',', '.') }}
                             </p>
@@ -54,7 +59,7 @@
                         <!-- Add to Cart -->
                         <button 
                             onclick="addToCart('{{ $class->id_class }}', 'class', event)" 
-                            class="mt-4 bg-[#002157] hover:bg-[#001530] text-white font-bold py-2 px-4 rounded-lg text-sm flex items-center justify-center">
+                            class="mt-4 bg-[#002157] hover:bg-[#001530] dark:bg-blue-500 dark:hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg text-sm flex items-center justify-center">
                             <i class="fas fa-cart-plus mr-2"></i> Add to Cart
                         </button>
                     </div>
@@ -78,6 +83,24 @@
     </div>
 
     <script>
+        const darkToggle = document.querySelector("#dark-toggle");
+        const html = document.documentElement;
+        // Cek preferensi user di localStorage
+        if (localStorage.getItem("theme") === "dark") {
+          html.classList.add("dark");
+          darkToggle.checked = true; // sinkron toggle
+        }
+    
+        // Event toggle
+        darkToggle.addEventListener("change", function () {
+          if (this.checked) {
+            html.classList.add("dark");
+            localStorage.setItem("theme", "dark");
+          } else {
+            html.classList.remove("dark");
+            localStorage.setItem("theme", "light");
+          }
+        }); 
         function showAlert(type, message) {
             const alertContainer = document.getElementById('alertContainer');
             const alert = document.createElement('div');

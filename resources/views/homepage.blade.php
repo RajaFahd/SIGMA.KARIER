@@ -3,18 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <link rel="icon" href="{{ asset('logo/logo_s.png') }}" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class', // aktifkan dark mode berbasis class
+    }
+  </script>
   <style>
     body { font-family: 'Poppins', sans-serif; }
   </style>
   <title>SIGMA</title>
 </head>
-<body class="bg-[#FEFCFF] text-[#081F5C]">
+<body class="bg-[#FEFCFF] text-[#081F5C] dark:bg-gray-950 dark:text-[#FEFCFF]">
 
   @include('template.navbar')
 
@@ -27,7 +32,7 @@
       <h2 class="text-xl sm:text-2xl lg:text-3xl mb-12">
         Satu <span class="font-bold">Klik</span> Langsung <span class="font-bold">Praktik</span>
       </h2>
-      <a href="signin" class="inline-block text-base sm:text-lg lg:text-xl font-semibold text-[#FEFCFF] bg-[#081F5C] rounded-full px-6 sm:px-8 py-3 sm:py-4">
+      <a href="signin" class="inline-block text-base sm:text-lg lg:text-xl font-semibold text-[#FEFCFF] bg-[#081F5C] dark:bg-blue-500 rounded-full px-6 sm:px-8 py-3 sm:py-4">
         Get Started for Free
       </a>
     </div>
@@ -51,16 +56,16 @@
 
   <!-- VISI & MISI -->
   <section class="w-full min-h-screen px-4 sm:px-8 lg:px-16 py-8 flex flex-col items-center gap-12">
-    <div data-aos="fade-up" data-aos-duration="2000" class="relative max-w-4xl bg-[#081F5C] border-2 rounded-2xl p-6 pt-12">
-      <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-[#051133] border-2 border-[#FEFCFF] px-6 py-2 rounded-xl font-bold text-[#FEFCFF] text-lg sm:text-xl">
+    <div data-aos="fade-up" data-aos-duration="2000" class="relative max-w-4xl bg-[#081F5C] dark:bg-gray-700 border-2 rounded-2xl p-6 pt-12">
+      <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-[#051133] dark:bg-gray-800 border-2 border-[#FEFCFF] px-6 py-2 rounded-xl font-bold text-[#FEFCFF] text-lg sm:text-xl">
         Visi
       </div>
       <p class="text-[#FEFCFF] text-base sm:text-lg leading-relaxed text-justify">
         Menjadi platform unggulan dan mitra strategis dalam pengembangan karier, menciptakan ekosistem magang yang terintegrasi dan berkelanjutan di Indonesia.
       </p>
     </div>
-    <div data-aos="fade-up" data-aos-duration="2000" class="relative max-w-4xl bg-[#081F5C] border-2 rounded-2xl p-6 pt-12">
-      <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-[#051133] border-2 border-[#FEFCFF] px-6 py-2 rounded-xl font-bold text-[#FEFCFF] text-lg sm:text-xl">
+    <div data-aos="fade-up" data-aos-duration="2000" class="relative max-w-4xl bg-[#081F5C] dark:bg-gray-700 border-2 rounded-2xl p-6 pt-12">
+      <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-[#051133] dark:bg-gray-800 border-2 border-[#FEFCFF] px-6 py-2 rounded-xl font-bold text-[#FEFCFF] text-lg sm:text-xl">
         Misi
       </div>
       <ol class="list-decimal list-inside text-[#FEFCFF] text-base sm:text-lg leading-relaxed space-y-2">
@@ -190,6 +195,14 @@
   @include('template.footer')
 
   <script>
+    const html = document.documentElement;
+        
+    // Cek preferensi user di localStorage
+    if (localStorage.getItem("theme") === "dark") {
+      html.classList.add("dark");
+    } else {
+      html.classList.remove("dark");
+    }
     function toggleFaq(index) {
       const answer = document.getElementById('answer-' + index);
       const icon = document.getElementById('icon-' + index);

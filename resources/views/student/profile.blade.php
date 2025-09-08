@@ -4,11 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="{{ asset('logo/logo_s.png') }}" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class', // aktifkan dark mode berbasis class
+      }
+    </script>
     <style>
       body {
         font-family: 'Poppins', sans-serif;
@@ -16,14 +21,14 @@
     </style>
     <title>SIGMA-Student</title>
 </head>
-<body class="bg-[#FEFCFF]">
+<body class="bg-[#FEFCFF] text-[#081F5C] dark:bg-gray-950 dark:text-[#FEFCFF]">
     <div class="flex">
         @include('student.template.sidebar')
         <!-- Main Content -->
         <main class="flex-1 pb-6 ml-0 lg:ml-64">
             @include('student.template.navbar')
             <!-- Welcome Box -->
-            <div class="bg-[#081F5C] text-[#FEFCFF] rounded-lg mx-4 lg:mx-6 p-4 lg:p-6 mt-6">
+            <div class="bg-[#081F5C] dark:bg-gray-800 text-[#FEFCFF] rounded-lg mx-4 lg:mx-6 p-4 lg:p-6 mt-6">
                 <h3 class="text-lg lg:text-xl font-semibold">Hai, {{ $student->full_name }}!</h3>
                 <p class="text-xs lg:text-sm mt-1">"Ready to start your journey with mentorship and internship from Sigma?"</p>
             </div>
@@ -31,7 +36,7 @@
             <!-- Profile Section -->
             <div class="mt-6 lg:mt-8 flex flex-col lg:flex-row gap-4 lg:gap-6 px-4 lg:px-6">
                 <!-- Profile Info -->
-                <div class="w-full lg:w-1/4 text-center text-[#081F5C]">
+                <div class="w-full lg:w-1/4 text-center">
                     <div class="w-20 h-20 lg:w-24 lg:h-24 rounded-full overflow-hidden bg-gray-200 flex justify-center items-center mx-auto">
                         @if($student->img)
                             <img src="{{ asset('storage/' . ($student->img ?? 'default.jpg')) }}" alt="Foto {{ $student->full_name }}" class="rounded-full w-20 h-20 lg:w-24 lg:h-24 object-cover mx-auto">
@@ -42,11 +47,11 @@
                         @endif
                     </div>
                     <p class="font-semibold mt-2 text-sm lg:text-base">{{ $student->full_name }}</p>
-                    <a href="{{ route('students.editProfile', ['id' => $student->id_student]) }}" class="bg-[#081F5C] text-[#FEFCFF] mt-2 inline-block px-3 lg:px-4 py-1 rounded-lg text-sm lg:text-base">Update</a>
+                    <a href="{{ route('students.editProfile', ['id' => $student->id_student]) }}" class="bg-[#081F5C] dark:bg-blue-500 text-[#FEFCFF] mt-2 inline-block px-3 lg:px-4 py-1 rounded-lg text-sm lg:text-base">Update</a>
                 </div>
 
                 <!-- Profile Description -->
-                <div class="w-full lg:w-3/4 text-[#081F5C]">
+                <div class="w-full lg:w-3/4">
                     <div class="flex justify-around lg:justify-start lg:gap-10 mt-4">
                         <div class="text-center lg:text-start">
                             <a href="{{ route('students.profileApply', ['id' => $student->id_student]) }}" class="flex flex-col items-center lg:items-start">
@@ -76,9 +81,9 @@
             </div>
 
             <!-- Information Section -->
-            <div class="mt-6 lg:mt-10 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6 text-sm text-[#081F5C] px-4 lg:px-6">
+            <div class="mt-6 lg:mt-10 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6 text-sm px-4 lg:px-6">
                 <div class="space-y-2">
-                    <h5 class="font-bold text-[#081F5C] mb-3 text-base lg:text-lg">INFORMATION</h5>
+                    <h5 class="font-bold mb-3 text-base lg:text-lg">INFORMATION</h5>
                     <p class="text-xs lg:text-sm"><strong>Nama Lengkap:</strong> {{ $student->full_name }}</p>
                     <p class="text-xs lg:text-sm"><strong>Jenis Kelamin:</strong> {{ ucfirst($student->gender) }}</p>
                     <p class="text-xs lg:text-sm"><strong>Tanggal Lahir:</strong> {{ \Carbon\Carbon::parse($student->birth_date)->format('d F Y') }}</p>
@@ -88,7 +93,7 @@
                     @php $sosmed = json_decode($student->sosmed, true); @endphp
                     <p class="text-xs lg:text-sm"><strong>Social Media:</strong>
                         @if($student->sosmed)
-                            <a href="{{ $student->sosmed }}" class="text-blue-600 underline text-xs lg:text-sm">LinkedIn</a>
+                            <a href="{{ $student->sosmed }}" class="text-blue-600 dark:text-blue-300 underline text-xs lg:text-sm">LinkedIn</a>
                         @endif
                     </p>
                 </div>
@@ -118,32 +123,32 @@
                     <p class="text-xs lg:text-sm"><strong>Keahlian:</strong></p>
                     <div class="flex flex-wrap gap-1 lg:gap-2">
                         @forelse ($skills as $skill)
-                            <span class="bg-gray-200 px-2 py-1 rounded text-xs">{{ $skill }}</span>
+                            <span class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded text-xs">{{ $skill }}</span>
                         @empty
-                            <span class="text-gray-500 italic text-xs">Belum ada data</span>
+                            <span class="text-gray-500 dark:text-gray-300 italic text-xs">Belum ada data</span>
                         @endforelse
                     </div>
                     
                     <p class="text-xs lg:text-sm"><strong>Position:</strong></p>
                     <div class="flex flex-wrap gap-1 lg:gap-2">
                         @forelse ($positions as $position)
-                            <span class="bg-gray-200 px-2 py-1 rounded text-xs">{{ $position }}</span>
+                            <span class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded text-xs">{{ $position }}</span>
                         @empty
-                            <span class="text-gray-500 italic text-xs">Belum ada data</span>
+                            <span class="text-gray-500 dark:text-gray-300 italic text-xs">Belum ada data</span>
                         @endforelse
                     </div>
                     
                     <!-- CV dan Portofolio -->
                     <p class="text-xs lg:text-sm"><strong>Curriculum Vitae:</strong>
                         @if($student->cv)
-                            <a href="{{ asset('storage/' . $student->cv) }}" class="ml-1 lg:ml-2 text-blue-600 underline text-xs lg:text-sm">Lihat CV</a>
+                            <a href="{{ asset('storage/' . $student->cv) }}" class="ml-1 lg:ml-2 text-blue-600 dark:text-blue-300 underline text-xs lg:text-sm">Lihat CV</a>
                         @else
                             <span class="text-gray-500 italic text-xs">Tidak ada CV</span>
                         @endif
                     </p>
                     <p class="text-xs lg:text-sm"><strong>Portfolio:</strong>
                         @if($student->portfolio)
-                            <a href="{{ asset('storage/' . $student->portfolio) }}" class="ml-1 lg:ml-2 text-blue-600 underline text-xs lg:text-sm">Lihat Portofolio</a>
+                            <a href="{{ asset('storage/' . $student->portfolio) }}" class="ml-1 lg:ml-2 text-blue-600 dark:text-blue-300 underline text-xs lg:text-sm">Lihat Portofolio</a>
                         @else
                             <span class="text-gray-500 italic text-xs">Tidak ada portofolio</span>
                         @endif
@@ -151,6 +156,26 @@
                 </div>
             </div>
         </main>
-    </div>
+    </div>  
+    <script>
+        const darkToggle = document.querySelector("#dark-toggle");
+        const html = document.documentElement;
+        // Cek preferensi user di localStorage
+        if (localStorage.getItem("theme") === "dark") {
+          html.classList.add("dark");
+          darkToggle.checked = true; // sinkron toggle
+        }
+    
+        // Event toggle
+        darkToggle.addEventListener("change", function () {
+          if (this.checked) {
+            html.classList.add("dark");
+            localStorage.setItem("theme", "dark");
+          } else {
+            html.classList.remove("dark");
+            localStorage.setItem("theme", "light");
+          }
+        });
+    </script>
 </body>
 </html>
