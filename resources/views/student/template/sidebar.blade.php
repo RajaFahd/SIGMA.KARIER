@@ -9,7 +9,7 @@
         class="fixed inset-0 bg-transparent z-40 transition-opacity duration-300"
         x-transition.opacity>
     </div>
-    <aside class="dark:bg-gray-950 dark:text-[#FEFCFF] w-64 bg-[#FEFCFF] h-screen shadow-md p-6 flex flex-col justify-between fixed top-0 left-0 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out overflow-y-auto"
+    <aside class="dark:bg-gray-950 dark:text-[#FEFCFF] w-64 bg-[#FEFCFF] h-screen shadow-lg dark:shadow-gray-500 p-6 flex flex-col justify-between fixed top-0 left-0 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out overflow-y-auto"
            id="sidebar" 
            :class="{ '-translate-x-full': !open }">
         <!-- Bagian atas -->

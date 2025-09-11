@@ -4,14 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="{{ asset('logo/logo_s.png') }}" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class', // aktifkan dark mode berbasis class
+      }
+    </script>
+    <style>
+      body {
+        font-family: 'Poppins', sans-serif;
+      }
+    </style>
     <title>SIGMA-Company</title>
 </head>
-<body class="bg-gray-50 font-['Poppins']">
+<body class="bg-[#FEFCFF] text-[#081F5C] dark:bg-gray-950 dark:text-[#FEFCFF]">
     <div class="flex">
         @include('company.template.sidebar')
         
@@ -51,8 +61,8 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
                 <!-- Header -->
                 <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center my-6 sm:my-8 gap-2">
-                    <h1 class="text-xl sm:text-2xl font-bold text-gray-800">Student Connections</h1>
-                    <div class="text-sm text-gray-500">
+                    <h1 class="text-xl sm:text-2xl font-bold">Student Connections</h1>
+                    <div class="text-sm text-gray-500 dark:text-gray-300">
                         Showing {{ $connections->count() }} connection(s)
                     </div>
                 </div>
@@ -64,20 +74,20 @@
                             name="search" 
                             placeholder="Search student..." 
                             value="{{ request('search') }}"
-                            class="flex-1 lg:flex-none h-10 lg:h-12 border-1 border-[#081F5C] rounded-full px-4 py-2 text-sm lg:text-base"
+                            class="flex-1 lg:flex-none h-10 lg:h-12 bg-transparent border-2 border-[#081F5C] dark:border-[#FEFCFF] rounded-full px-4 py-2 text-sm lg:text-base"
                         />
                         <button 
                             type="submit" 
-                            class="text-[#081F5C] text-lg lg:text-2xl my-auto"
+                            class="text-[#081F5C] dark:text-[#FEFCFF] text-lg lg:text-2xl my-auto"
                         >
                             <i class="fa-solid fa-magnifying-glass"></i>
                         </button>
                     </form>
                 </div>           
                 <!-- Desktop Table -->
-                <div class="hidden md:block bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="hidden md:block bg-white dark:bg-gray-700 rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                     <!-- Table Header -->
-                    <div class="grid grid-cols-12 bg-gray-50 px-6 py-4 text-sm font-medium text-gray-500 uppercase tracking-wider">
+                    <div class="grid grid-cols-12 bg-gray-50 dark:bg-gray-800 px-6 py-4 text-sm font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                         <div class="col-span-6">Student</div>
                         <div class="col-span-4">Status</div>
                         <div class="col-span-2 text-right">Action</div>
@@ -86,7 +96,7 @@
                     <!-- Table Rows -->
                     <div class="divide-y divide-gray-200">
                         @foreach ($connections as $connection)
-                        <div class="grid grid-cols-12 px-6 py-4 hover:bg-gray-50 transition-colors duration-150">
+                        <div class="grid grid-cols-12 px-6 py-4 hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors duration-150">
                             <!-- Student -->
                             <div class="col-span-6 flex items-center">
                                 <div class="flex-shrink-0 h-10 w-10 bg-gray-100 rounded-full flex items-center justify-center mr-4 overflow-hidden">
@@ -97,9 +107,9 @@
                                     @endif
                                 </div>
                                 <div>
-                                    <div class="font-medium text-gray-900">{{ $connection->student->full_name }}</div>
-                                    <div class="text-sm text-gray-500">{{ $connection->student->university }}</div>
-                                    <a href="{{ route('companies.showDetail', ['id' => $company->id_company, 'studentId' => $connection->student->id_student]) }}" class="text-blue-600">Detail</a>
+                                    <div class="font-medium text-gray-900 dark:text-gray-50">{{ $connection->student->full_name }}</div>
+                                    <div class="text-sm text-gray-500 dark:text-gray-300">{{ $connection->student->university }}</div>
+                                    <a href="{{ route('companies.showDetail', ['id' => $company->id_company, 'studentId' => $connection->student->id_student]) }}" class="text-blue-600 dark:text-blue-300">Detail</a>
                                 </div>
                             </div>
             
@@ -125,7 +135,7 @@
                                     <form method="POST" action="{{ route('companies.acceptConnection', ['id' => $company->id_company, 'connection' => $connection->id_connection]) }}">
                                         @csrf
                                         @method('PATCH')
-                                        <button type="submit" class="text-green-600 hover:text-green-900">
+                                        <button type="submit" class="text-green-600 dark:text-green-300 dark:hover:text-green-400 hover:text-green-900">
                                             <i class="fas fa-check"></i> Accept
                                         </button>
                                     </form>
@@ -174,7 +184,7 @@
                 <!-- Mobile Cards -->
                 <div class="space-y-4 md:hidden">
                     @foreach ($connections as $connection)
-                    <div class="bg-white rounded-lg shadow border border-gray-200 p-4">
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow border border-gray-200 p-4">
                         <div class="flex items-center gap-4">
                             <div class="h-12 w-12 rounded-full bg-gray-100 flex items-center justify-center overflow-hidden">
                                 @if($connection->student->img)
@@ -184,9 +194,9 @@
                                 @endif
                             </div>
                             <div>
-                                <div class="font-medium text-gray-900">{{ $connection->student->full_name }}</div>
-                                <div class="text-sm text-gray-500">{{ $connection->student->university }}</div>
-                                <a href="{{ route('companies.showDetail', ['id' => $company->id_company, 'studentId' => $connection->student->id_student]) }}" class="text-blue-600 text-sm">Detail</a>
+                                <div class="font-medium text-gray-900 dark:text-gray-100">{{ $connection->student->full_name }}</div>
+                                <div class="text-sm text-gray-500 dark:text-gray-300">{{ $connection->student->university }}</div>
+                                <a href="{{ route('companies.showDetail', ['id' => $company->id_company, 'studentId' => $connection->student->id_student]) }}" class="text-blue-600 dark:text-blue-300 text-sm">Detail</a>
                             </div>
                         </div>
                         <div class="mt-3 flex justify-between items-center">
@@ -248,12 +258,12 @@
             
                 <!-- Empty State -->
                 @if($connections->count() === 0)
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 text-center">
+                <div class="bg-white dark:bg-gray-700 rounded-xl shadow-sm border border-gray-200 p-8 text-center">
                     <div class="mx-auto h-16 w-16 text-gray-400 mb-4">
                         <i class="fas fa-user-graduate text-4xl"></i>
                     </div>
-                    <h3 class="text-lg font-medium text-gray-900 mb-1">No student connections yet</h3>
-                    <p class="text-gray-500 mb-6">You haven't received any connection requests from students yet.</p>
+                    <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100 mb-1">No student connections yet</h3>
+                    <p class="text-gray-500 dark:text-gray-300 mb-6">You haven't received any connection requests from students yet.</p>
                     <a href="{{ route('companies.showConnection', ['id' => $company->id_company]) }}" class="inline-flex items-center px-4 py-2 text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700">
                         Browse Students
                     </a>
@@ -262,5 +272,24 @@
             </div>
         </main>
     </div>
+    <script>
+      const darkToggle = document.querySelector("#dark-toggle");
+      const html = document.documentElement;
+      // Cek preferensi user di localStorage
+      if (localStorage.getItem("theme") === "dark") {
+        html.classList.add("dark");
+        darkToggle.checked = true; // sinkron toggle
+      }
+      // Event toggle
+      darkToggle.addEventListener("change", function () {
+        if (this.checked) {
+          html.classList.add("dark");
+          localStorage.setItem("theme", "dark");
+        } else {
+          html.classList.remove("dark");
+          localStorage.setItem("theme", "light");
+        }
+      });
+    </script>
 </body>
 </html>

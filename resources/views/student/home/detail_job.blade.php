@@ -236,7 +236,7 @@
                     $applyLink = isset($matches[0]) ? rtrim($matches[0], '"') : '#';
                 @endphp
                 <a href="{{ $applyLink }}" target="_blank"
-                   class="bg-[#081F5C] hover:bg-[#0a2a85] text-white px-6 py-3 rounded-lg text-sm font-medium flex items-center justify-center w-full text-center">
+                   class="bg-[#081F5C] hover:bg-[#0a2a85] dark:bg-blue-500 dark:hover:bg-blue-700 text-white px-6 py-3 rounded-lg text-sm font-medium flex items-center justify-center w-full text-center">
                     <i class="fas fa-paper-plane mr-2"></i> Apply Sekarang
                 </a>
             @endif

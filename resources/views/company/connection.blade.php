@@ -4,11 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="{{ asset('logo/logo_s.png') }}" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class', // aktifkan dark mode berbasis class
+      }
+    </script>
     <style>
       body {
         font-family: 'Poppins', sans-serif;
@@ -16,7 +21,7 @@
     </style>
     <title>SIGMA-Company</title>
 </head>
-<body class="bg-[#FEFCFF] font-['Poppins']">
+<body class="bg-[#FEFCFF] text-[#081F5C] dark:bg-gray-950 dark:text-[#FEFCFF]">
     <div class="flex">
         @include('company.template.sidebar')
         
@@ -41,11 +46,11 @@
                         name="search" 
                         placeholder="Search student..." 
                         value="{{ request('search') }}"
-                        class="flex-1 lg:flex-none h-10 lg:h-12 border-2 border-[#081F5C] rounded-full px-4 py-2 text-sm lg:text-base"
+                        class="flex-1 lg:flex-none h-10 lg:h-12 border-2 border-[#081F5C] dark:border-[#FEFCFF] bg-transparent rounded-full px-4 py-2 text-sm lg:text-base"
                     />
                     <button 
                         type="submit" 
-                        class="text-[#081F5C] text-2xl lg:text-3xl my-auto"
+                        class="text-[#081F5C] dark:text-[#FEFCFF] text-2xl lg:text-3xl my-auto"
                     >
                         <i class="fa-solid fa-magnifying-glass"></i>
                     </button>
@@ -65,7 +70,7 @@
 
             <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6 px-6">
                 @forelse ($students as $student)
-                    <div class="bg-white rounded-2xl shadow-lg p-6 flex flex-col justify-between">
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 flex flex-col justify-between">
                         <div>
                             <div class="flex justify-start gap-4">
                                 <div class="h-16 w-16 rounded-full overflow-hidden mb-4">
@@ -77,31 +82,31 @@
                                         </div>
                                     @endif
                                 </div>
-                                <h3 class="text-2xl font-semibold text-[#081F5C] mb-1">
+                                <h3 class="text-2xl font-semibold mb-1">
                                     {{ $student->full_name }}
                                 </h3>
                             </div>
-                            <span class="inline-block text-xs bg-[#081F5C] text-white px-3 py-1 rounded-full mb-2">
+                            <span class="inline-block text-xs bg-[#081F5C] text-white dark:bg-gray-950 dark:text-[#FEFCFF]  px-3 py-1 rounded-full mb-2">
                                 {{ $student->university }}
                             </span>
 
                             @if($student->field && $student->field->isNotEmpty())
                                 <div class="mt-2">
                                     <span class="text-sm font-semibold">Positions: </span>
-                                    <span class="text-sm text-gray-600">
+                                    <span class="text-sm text-gray-600 dark:text-gray-300">
                                         {{ $student->field->first()->position }}
                                     </span>
                                 </div>
                             @endif
 
-                            <div class="flex items-center text-sm text-[#081F5C] mb-2 gap-1">
+                            <div class="flex items-center text-sm text-[#081F5C] dark:text-[#FEFCFF] mb-2 gap-1">
                                 <i class="fa-solid fa-location-dot"></i>
                                 <span>{{ $student->address }}</span>
                             </div>
                         </div>
 
                         <div class="mt-4 flex justify-between">
-                            <a href="{{ route('companies.showDetail', ['id' => $company->id_company, 'studentId' => $student->id_student]) }}" class="my-auto text-blue-600 underline">View Detail</a>
+                            <a href="{{ route('companies.showDetail', ['id' => $company->id_company, 'studentId' => $student->id_student]) }}" class="my-auto text-blue-600 dark:text-blue-300 underline">View Detail</a>
                             
                             <form method="POST" 
                                   action="{{ route('companies.createConnection', ['id' => $company->id_company, 'studentId' => $student->id_student]) }}" 
@@ -111,7 +116,7 @@
                                 <input type="hidden" name="requested_by" value="company">
                                 <button 
                                     type="submit"
-                                    class="w-full bg-[#081F5C] text-white py-2 px-4 rounded-full hover:bg-[#0a2c7c] transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                                    class="w-full bg-[#081F5C] dark:bg-blue-500 text-white py-2 px-4 rounded-full hover:bg-[#0a2c7c] dark:hover:bg-blue-700 transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                     <span class="submit-text">Add Connection</span>
                                     <span class="loading-text hidden items-center justify-center">
@@ -124,7 +129,7 @@
                 @empty
                     <div class="col-span-full text-center py-12">
                         @if(request('search'))
-                            <p class="text-gray-500 text-lg">Pencarian tidak ditemukan</p>
+                            <p class="text-gray-500 dark:text-gray-300 text-lg">Pencarian tidak ditemukan</p>
                             <a href="{{ route('companies.showConnection', ['id' => $company->id_company]) }}" 
                                class="text-white mt-2 inline-block bg-blue-600 rounded-full px-4 py-2">
                                 Clear search
@@ -145,6 +150,24 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const alertContainer = document.getElementById('alertContainer');
+            const darkToggle = document.querySelector("#dark-toggle");
+            const html = document.documentElement;
+            // Cek preferensi user di localStorage
+            if (localStorage.getItem("theme") === "dark") {
+              html.classList.add("dark");
+              darkToggle.checked = true; // sinkron toggle
+            }
+
+            // Event toggle
+            darkToggle.addEventListener("change", function () {
+              if (this.checked) {
+                html.classList.add("dark");
+                localStorage.setItem("theme", "dark");
+              } else {
+                html.classList.remove("dark");
+                localStorage.setItem("theme", "light");
+              }
+            });
             
             // Handle form submissions
             document.querySelectorAll('.connection-form').forEach(form => {

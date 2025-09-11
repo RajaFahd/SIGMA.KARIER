@@ -7,6 +7,7 @@ use App\Models\Student;
 use App\Models\Mentor;
 use App\Models\Company;
 use App\Models\Admin;
+use GuzzleHttp\Client;
 use App\Jobs\SendEmailJob;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
@@ -203,9 +204,35 @@ class UserController extends Controller
     public function sendResetLinkEmail(Request $request)
     {
         $request->validate(['email' => 'required|email']);
-        SendEmailJob::dispatch($request->email);
+        $client = new Client();
 
-        return back();
+        $response = $client->post('https://api.brevo.com/v3/smtp/email', [
+            'verify' => false,
+            'headers' => [
+                'accept' => 'application/json',
+                'api-key' => env('BREVO_API_KEY'),
+                'content-type' => 'application/json',
+            ],
+            'json' => [
+                "sender" => [
+                    "name" => "SIGMA Karier",
+                    "email" => "sigma.karier@gmail.com"
+                ],
+                "to" => [
+                    [
+                        "email" => "rajafahd1885@gmail.com",
+                        "name" => "Raja Fahd"
+                    ]
+                ],
+                "subject" => "Reset Password",
+                "htmlContent" => "<h1>Hello Raja!</h1><p>Ini contoh email via Brevo API 🚀</p>"
+            ],
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'response' => json_decode($response->getBody(), true)
+        ]);
     }
 
     // Form Reset Password

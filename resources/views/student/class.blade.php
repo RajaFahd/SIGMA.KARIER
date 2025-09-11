@@ -65,10 +65,10 @@
                     </div>
                 @empty
                     <div class="col-span-full text-center py-12">
-                        <div class="bg-white p-8 rounded-xl shadow-sm max-w-md mx-auto">
+                        <div class="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-sm max-w-md mx-auto">
                             <i class="fas fa-calendar-times text-5xl text-gray-300 mb-4"></i>
-                            <h3 class="text-xl font-medium text-gray-700 mb-2">No Classes Available</h3>
-                            <p class="text-gray-500">There are currently no classes available</p>
+                            <h3 class="text-xl font-medium text-gray-700 dark:text-gray-200 mb-2">No Classes Available</h3>
+                            <p class="text-gray-500 dark:text-gray-400 mb-6">There are currently no classes available</p>
                         </div>
                     </div>
                 @endforelse
