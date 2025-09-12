@@ -9,7 +9,7 @@
         class="fixed inset-0 bg-transparent z-40 transition-opacity duration-300"
         x-transition.opacity>
     </div>
-    <aside class="w-64 bg-[#FEFCFF] h-screen shadow-lg dark:shadow-gray-500 p-6 flex flex-col justify-between fixed top-0 left-0 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out overflow-y-auto"
+    <aside class="dark:bg-gray-950 dark:text-[#FEFCFF] w-64 bg-[#FEFCFF] h-screen shadow-lg dark:shadow-gray-500 p-6 flex flex-col justify-between fixed top-0 left-0 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out overflow-y-auto"
            id="sidebar" 
            :class="{ '-translate-x-full': !open }">
         <!-- Bagian atas -->
@@ -18,21 +18,21 @@
                 $id = request()->route('id');
             @endphp
             <a href="{{ route('mentors.showHome', $id) }}">
-                <img class="h-10 lg:h-12 mb-8 lg:mb-12" src="{{ asset('logo/logo_side.png') }}" alt="SIGMA Logo">
+                <img class="h-10 lg:h-12 mb-8 lg:mb-12 dark:brightness-0 dark:invert" src="{{ asset('logo/logo_side.png') }}" alt="SIGMA Logo">
             </a>
-            <nav class="flex flex-col gap-6 text-base lg:text-xl font-bold text-[#081F5C]">
-                <a href="{{ route('mentors.showHome', $id) }}" class="py-1 lg:py-2 rounded-lg flex {{ request()->is("mentor/{$id}/home") ? 'bg-[#081F5C] text-[#FEFCFF]' : 'hover:bg-[#081F5C] hover:text-[#FEFCFF]' }}"><i class="w-1/4 text-center fa-solid fa-house h-4 text-sm lg:text-base"></i>Home</a>
-                <a href="{{ route('mentors.showMentorship', $id) }}" class="py-1 lg:py-2 rounded-lg flex {{ request()->is("mentor/{$id}/mentorship") ? 'bg-[#081F5C] text-[#FEFCFF]' : 'hover:bg-[#081F5C] hover:text-[#FEFCFF]' }}"><i class="w-1/4 text-center fa-solid fa-people-arrows h-4 text-sm lg:text-base"></i>Mentorship</a>
-                <a href="{{ route('mentors.showClass', $id) }}" class="py-1 lg:py-2 rounded-lg flex {{ request()->is("mentor/{$id}/class") ? 'bg-[#081F5C] text-[#FEFCFF]' : 'hover:bg-[#081F5C] hover:text-[#FEFCFF]' }}"><i class="w-1/4 text-center fa-solid fa-chalkboard-user h-4 text-sm lg:text-base"></i>Class</a>
-                <a href="{{ route('mentors.showHonor', $id) }}" class="py-1 lg:py-2 rounded-lg flex {{ request()->is("mentor/{$id}/honor") ? 'bg-[#081F5C] text-[#FEFCFF]' : 'hover:bg-[#081F5C] hover:text-[#FEFCFF]' }}"><i class="w-1/4 text-center fa-solid fa-arrows-down-to-people h-4 text-sm lg:text-base"></i>Honor</a>
-                <a href="{{ route('mentors.showProfile', $id) }}" class="py-1 lg:py-2 rounded-lg flex {{ request()->is("mentor/{$id}/profile") ? 'bg-[#081F5C] text-[#FEFCFF]' : 'hover:bg-[#081F5C] hover:text-[#FEFCFF]' }}"><i class="w-1/4 text-center fa-solid fa-user h-4 text-sm lg:text-base"></i>Profile</a>
+            <nav class="flex flex-col gap-6 text-base lg:text-xl font-bold text-[#081F5C] dark:text-[#FEFCFF]">
+                <a href="{{ route('mentors.showHome', $id) }}" class="py-1 lg:py-2 rounded-lg flex {{ request()->is("mentor/{$id}/home") ? 'bg-[#081F5C] text-[#FEFCFF] dark:bg-gray-800 dark:text-[#FEFCFF]' : 'hover:bg-[#081F5C] hover:text-[#FEFCFF] dark:hover:bg-gray-800 dark:hover:text-[#FEFCFF]' }}"><i class="w-1/4 text-center fa-solid fa-house h-4 text-sm lg:text-base"></i>Home</a>
+                <a href="{{ route('mentors.showMentorship', $id) }}" class="py-1 lg:py-2 rounded-lg flex {{ request()->is("mentor/{$id}/mentorship") ? 'bg-[#081F5C] text-[#FEFCFF] dark:bg-gray-800 dark:text-[#FEFCFF]' : 'hover:bg-[#081F5C] hover:text-[#FEFCFF] dark:hover:bg-gray-800 dark:hover:text-[#FEFCFF]' }}"><i class="w-1/4 text-center fa-solid fa-people-arrows h-4 text-sm lg:text-base"></i>Mentorship</a>
+                <a href="{{ route('mentors.showClass', $id) }}" class="py-1 lg:py-2 rounded-lg flex {{ request()->is("mentor/{$id}/class") ? 'bg-[#081F5C] text-[#FEFCFF] dark:bg-gray-800 dark:text-[#FEFCFF]' : 'hover:bg-[#081F5C] hover:text-[#FEFCFF] dark:hover:bg-gray-800 dark:hover:text-[#FEFCFF]' }}"><i class="w-1/4 text-center fa-solid fa-chalkboard-user h-4 text-sm lg:text-base"></i>Class</a>
+                <a href="{{ route('mentors.showHonor', $id) }}" class="py-1 lg:py-2 rounded-lg flex {{ request()->is("mentor/{$id}/honor") ? 'bg-[#081F5C] text-[#FEFCFF] dark:bg-gray-800 dark:text-[#FEFCFF]' : 'hover:bg-[#081F5C] hover:text-[#FEFCFF] dark:hover:bg-gray-800 dark:hover:text-[#FEFCFF]' }}"><i class="w-1/4 text-center fa-solid fa-arrows-down-to-people h-4 text-sm lg:text-base"></i>Honor</a>
+                <a href="{{ route('mentors.showProfile', $id) }}" class="py-1 lg:py-2 rounded-lg flex {{ request()->is("mentor/{$id}/profile") ? 'bg-[#081F5C] text-[#FEFCFF] dark:bg-gray-800 dark:text-[#FEFCFF]' : 'hover:bg-[#081F5C] hover:text-[#FEFCFF] dark:hover:bg-gray-800 dark:hover:text-[#FEFCFF]' }}"><i class="w-1/4 text-center fa-solid fa-user h-4 text-sm lg:text-base"></i>Profile</a>
             </nav>
         </div>
 
         <!-- Bagian bawah -->
-        <div class="bg-[#081F5C] rounded-2xl w-40 lg:w-48 h-40 lg:h-48 p-4 lg:p-6 text-center relative mx-auto">
+        <div class="bg-[#081F5C] dark:bg-gray-800 rounded-2xl w-40 lg:w-48 h-40 lg:h-48 p-4 lg:p-6 text-center relative mx-auto">
             <div class="absolute -top-8 lg:-top-10 left-1/2 transform -translate-x-1/2 bg-[#FFF3B0] w-16 lg:w-20 h-16 lg:h-20 rounded-full flex items-center justify-center">
-                <i class="fa-solid fa-circle-question text-[#081F5C] text-4xl lg:text-5xl"></i>
+                <i class="fa-solid fa-circle-question text-[#081F5C] dark:text-gray-950 text-4xl lg:text-5xl"></i>
             </div>
 
             <p class="mt-8 lg:mt-10 text-sm lg:text-lg font-bold text-[#FEFCFF]">HELP CENTER</p>
