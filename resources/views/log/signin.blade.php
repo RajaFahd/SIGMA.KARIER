@@ -29,10 +29,18 @@
 </head>
 <body class="bg-[#FEFCFF] text-[#081F5C] dark:bg-gray-950 dark:text-[#FEFCFF]">
     @include('template.navbar')
-    @if(session('success'))
-      <div id="successAlert" class="alert alert-success fixed top-4 right-4 px-4 py-3 rounded shadow-md z-50 bg-green-100 text-green-700">
-          {{ session('success') }}
-      </div>
+    @if (session('success'))
+        <div class="m-4 rounded-lg bg-green-100 border border-green-400 text-green-700 px-4 py-3">
+            <strong class="font-bold">Berhasil! 🎉</strong>
+            <span class="block sm:inline">{{ session('success') }}</span>
+        </div>
+    @endif
+
+    @if (session('error'))
+        <div class="m-4 rounded-lg bg-red-100 border border-red-400 text-red-700 px-4 py-3">
+            <strong class="font-bold">Gagal! 😢</strong>
+            <span class="block sm:inline">{{ session('error') }}</span>
+        </div>
     @endif
     <section class="min-h-screen flex items-center justify-center pb-24 px-4 text-[#081F5C]">
       <div class="max-w-md w-full bg-[#FEFCFF] dark:bg-gray-800 dark:text-[#FEFCFF] rounded-2xl shadow-lg dark:shadow-gray-600 p-8">

@@ -9,11 +9,14 @@ use App\Models\Company;
 use App\Models\Admin;
 use GuzzleHttp\Client;
 use App\Jobs\SendEmailJob;
+use App\Services\GmailService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
 {
@@ -65,13 +68,13 @@ class UserController extends Controller
         
             if (!$user->is_active) {
                 Auth::logout();
-                return redirect('/signin')->withErrors(['email' => 'Akun tidak aktif.']);
+                return redirect('/signin')->with('error', 'Akun tidak aktif.');
             }
         
             return $this->redirectByRole($user);
         }
     
-        return redirect('/signin')->withErrors(['email' => 'Email atau password salah.']);
+        return redirect('/signin')->with('error', 'Email atau password salah.');
     }
     
     /**
@@ -201,39 +204,46 @@ class UserController extends Controller
         return view('log.forgot');
     }
     // Kirim email reset password
-    public function sendResetLinkEmail(Request $request)
+    public function sendResetLinkEmail(Request $request, GmailService $gmail)
     {
         $request->validate(['email' => 'required|email']);
-        $client = new Client();
 
-        $response = $client->post('https://api.brevo.com/v3/smtp/email', [
-            'verify' => false,
-            'headers' => [
-                'accept' => 'application/json',
-                'api-key' => env('BREVO_API_KEY'),
-                'content-type' => 'application/json',
-            ],
-            'json' => [
-                "sender" => [
-                    "name" => "SIGMA Karier",
-                    "email" => "sigma.karier@gmail.com"
-                ],
-                "to" => [
-                    [
-                        "email" => "rajafahd1885@gmail.com",
-                        "name" => "Raja Fahd"
-                    ]
-                ],
-                "subject" => "Reset Password",
-                "htmlContent" => "<h1>Hello Raja!</h1><p>Ini contoh email via Brevo API 🚀</p>"
-            ],
+        $user = User::where('email', $request->email)->firstOrFail();
+
+        // buat token reset password
+        $token = Password::createToken($user);
+
+        // generate URL reset password sesuai route
+        $resetUrl = route('password.reset', [
+            'token' => $token,
+            'email' => $request->email
         ]);
 
-        return response()->json([
-            'status' => 'success',
-            'response' => json_decode($response->getBody(), true)
-        ]);
+        // isi email
+        $subject = "Reset Password - SIGMA Karier";
+        $bodyHtml = "
+            <h2>Halo {$user->name} 👋</h2>
+            <p>Kami menerima permintaan untuk reset password akunmu.</p>
+            <p>Klik tombol di bawah ini untuk melanjutkan:</p>
+            <p>
+                <a href='{$resetUrl}' 
+                   style='display:inline-block;background:#4CAF50;color:#fff;
+                          padding:10px 20px;text-decoration:none;border-radius:5px;'>
+                    Reset Password
+                </a>
+            </p>
+            <br>
+            <p>Jika kamu tidak meminta reset password, abaikan email ini.</p>
+            <p>Terima kasih,<br><b>Tim SIGMA Karier</b></p>
+        ";
+
+        // kirim email via Gmail API
+        $gmail->sendMail($request->email, $subject, $bodyHtml);
+
+        return redirect()->route('login')
+            ->with('success', 'Link reset password berhasil dikirim ke email kamu');
     }
+
 
     // Form Reset Password
     public function showResetPasswordForm($token)
